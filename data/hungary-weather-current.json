@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T20:07:29.826867+00:00",
+  "generated_at": "2026-11-29T01:18:26.662905+00:00",
   "source": "MET Norway Locationforecast",
   "source_url": "https://api.met.no/",
   "license": "CC BY 4.0",
@@ -9,63 +9,9 @@
       "name": "デブレツェン",
       "latitude": 47.5316,
       "longitude": 21.6273,
-      "provider_updated_at": "2026-11-28T19:19:13Z",
-      "fetched_at": "2026-11-28T20:07:30.540182+00:00",
+      "provider_updated_at": "2026-11-28T23:18:18Z",
+      "fetched_at": "2026-11-29T01:18:27.292062+00:00",
       "hours": [
-        {
-          "time": "2026-11-28T19:00:00Z",
-          "temperature": 1.4,
-          "wind_ms": 6.5,
-          "humidity": 65.4,
-          "symbol": "partlycloudy_night",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T20:00:00Z",
-          "temperature": 0.8,
-          "wind_ms": 6.4,
-          "humidity": 65.8,
-          "symbol": "partlycloudy_night",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T21:00:00Z",
-          "temperature": 0.2,
-          "wind_ms": 6.2,
-          "humidity": 66.7,
-          "symbol": "partlycloudy_night",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T22:00:00Z",
-          "temperature": -0.3,
-          "wind_ms": 6.3,
-          "humidity": 66.1,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T23:00:00Z",
-          "temperature": -0.8,
-          "wind_ms": 6.3,
-          "humidity": 64.4,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-29T00:00:00Z",
-          "temperature": -1.4,
-          "wind_ms": 6.2,
-          "humidity": 62.5,
-          "symbol": "partlycloudy_night",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
         {
           "time": "2026-11-29T01:00:00Z",
           "temperature": -2.1,
@@ -602,24 +548,24 @@
           "temperature": 1.8,
           "wind_ms": 1.4,
           "humidity": 32.1,
-          "symbol": "fair_day",
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-01T18:00:00Z",
           "temperature": -3.6,
-          "wind_ms": 0.8,
-          "humidity": 52.5,
-          "symbol": "clearsky_night",
+          "wind_ms": 1.1,
+          "humidity": 47.8,
+          "symbol": "fair_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T00:00:00Z",
           "temperature": -5.3,
-          "wind_ms": 0.3,
-          "humidity": 60.2,
+          "wind_ms": 0.6,
+          "humidity": 52.9,
           "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
@@ -627,36 +573,90 @@
         {
           "time": "2026-12-02T06:00:00Z",
           "temperature": -7.0,
-          "wind_ms": 0.5,
-          "humidity": 73.6,
+          "wind_ms": 0.2,
+          "humidity": 64.3,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T12:00:00Z",
-          "temperature": 3.1,
-          "wind_ms": 0.9,
-          "humidity": 30.6,
-          "symbol": "fair_day",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 6
-        },
-        {
-          "time": "2026-12-02T18:00:00Z",
-          "temperature": -2.8,
-          "wind_ms": 0.6,
-          "humidity": 41.2,
+          "temperature": 2.6,
+          "wind_ms": 0.8,
+          "humidity": 26.6,
           "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
+          "time": "2026-12-02T18:00:00Z",
+          "temperature": -2.7,
+          "wind_ms": 0.2,
+          "humidity": 41.4,
+          "symbol": "clearsky_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
           "time": "2026-12-03T00:00:00Z",
-          "temperature": -4.7,
+          "temperature": -5.0,
+          "wind_ms": 0.5,
+          "humidity": 51.4,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T06:00:00Z",
+          "temperature": -5.8,
           "wind_ms": 0.1,
-          "humidity": 47.3,
-          "symbol": "fair_night",
+          "humidity": 57.5,
+          "symbol": "fair_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T12:00:00Z",
+          "temperature": 3.2,
+          "wind_ms": 1.2,
+          "humidity": 27.8,
+          "symbol": "partlycloudy_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T18:00:00Z",
+          "temperature": -2.3,
+          "wind_ms": 0.8,
+          "humidity": 46.2,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T00:00:00Z",
+          "temperature": -4.5,
+          "wind_ms": 0.5,
+          "humidity": 53.1,
+          "symbol": "clearsky_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T06:00:00Z",
+          "temperature": -0.8,
+          "wind_ms": 2.0,
+          "humidity": 44.8,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T12:00:00Z",
+          "temperature": 3.8,
+          "wind_ms": 3.2,
+          "humidity": 68.9,
+          "symbol": "fair_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         }
@@ -666,63 +666,9 @@
       "name": "ブダペスト",
       "latitude": 47.4979,
       "longitude": 19.0402,
-      "provider_updated_at": "2026-11-28T19:19:19Z",
-      "fetched_at": "2026-11-28T20:07:30.534829+00:00",
+      "provider_updated_at": "2026-11-28T23:18:19Z",
+      "fetched_at": "2026-11-29T01:18:27.307809+00:00",
       "hours": [
-        {
-          "time": "2026-11-28T19:00:00Z",
-          "temperature": 0.6,
-          "wind_ms": 3.2,
-          "humidity": 80.1,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T20:00:00Z",
-          "temperature": 0.2,
-          "wind_ms": 3.2,
-          "humidity": 80.6,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T21:00:00Z",
-          "temperature": -0.1,
-          "wind_ms": 2.9,
-          "humidity": 80.6,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T22:00:00Z",
-          "temperature": -0.4,
-          "wind_ms": 2.8,
-          "humidity": 80.8,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T23:00:00Z",
-          "temperature": -0.5,
-          "wind_ms": 2.7,
-          "humidity": 80.4,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-29T00:00:00Z",
-          "temperature": -0.7,
-          "wind_ms": 2.8,
-          "humidity": 81.8,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
         {
           "time": "2026-11-29T01:00:00Z",
           "temperature": -1.3,
@@ -1259,61 +1205,115 @@
           "temperature": 0.2,
           "wind_ms": 0.6,
           "humidity": 52.2,
-          "symbol": "partlycloudy_day",
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-01T18:00:00Z",
-          "temperature": -3.1,
+          "temperature": -3.2,
           "wind_ms": 0.2,
-          "humidity": 56.7,
-          "symbol": "fair_night",
+          "humidity": 64.4,
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T00:00:00Z",
-          "temperature": -5.1,
+          "temperature": -5.3,
           "wind_ms": 0.2,
-          "humidity": 69.1,
+          "humidity": 77.3,
           "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T06:00:00Z",
-          "temperature": -6.3,
-          "wind_ms": 0.2,
-          "humidity": 76.3,
+          "temperature": -6.7,
+          "wind_ms": 0.5,
+          "humidity": 80.3,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T12:00:00Z",
-          "temperature": 1.7,
-          "wind_ms": 0.5,
-          "humidity": 41.9,
-          "symbol": "clearsky_day",
+          "temperature": 1.2,
+          "wind_ms": 0.6,
+          "humidity": 45.4,
+          "symbol": "partlycloudy_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T18:00:00Z",
-          "temperature": -2.8,
-          "wind_ms": 0.4,
-          "humidity": 59.7,
-          "symbol": "fair_night",
+          "temperature": -3.2,
+          "wind_ms": 0.6,
+          "humidity": 62.7,
+          "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-03T00:00:00Z",
-          "temperature": -4.9,
-          "wind_ms": 0.4,
-          "humidity": 69.2,
+          "temperature": -5.7,
+          "wind_ms": 0.3,
+          "humidity": 73.0,
           "symbol": "fair_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T06:00:00Z",
+          "temperature": -7.0,
+          "wind_ms": 0.6,
+          "humidity": 75.5,
+          "symbol": "partlycloudy_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T12:00:00Z",
+          "temperature": 2.1,
+          "wind_ms": 1.3,
+          "humidity": 37.5,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T18:00:00Z",
+          "temperature": -3.9,
+          "wind_ms": 2.1,
+          "humidity": 62.9,
+          "symbol": "partlycloudy_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T00:00:00Z",
+          "temperature": -5.6,
+          "wind_ms": 2.1,
+          "humidity": 77.2,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T06:00:00Z",
+          "temperature": -7.1,
+          "wind_ms": 1.3,
+          "humidity": 77.5,
+          "symbol": "clearsky_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T12:00:00Z",
+          "temperature": 3.9,
+          "wind_ms": 1.2,
+          "humidity": 51.7,
+          "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         }
@@ -1323,63 +1323,9 @@
       "name": "セゲド",
       "latitude": 46.253,
       "longitude": 20.1414,
-      "provider_updated_at": "2026-11-28T19:19:19Z",
-      "fetched_at": "2026-11-28T20:07:31.029807+00:00",
+      "provider_updated_at": "2026-11-28T23:19:28Z",
+      "fetched_at": "2026-11-29T01:18:27.740796+00:00",
       "hours": [
-        {
-          "time": "2026-11-28T19:00:00Z",
-          "temperature": 2.9,
-          "wind_ms": 5.0,
-          "humidity": 77.8,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T20:00:00Z",
-          "temperature": 2.6,
-          "wind_ms": 4.8,
-          "humidity": 76.5,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T21:00:00Z",
-          "temperature": 2.3,
-          "wind_ms": 4.9,
-          "humidity": 75.7,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T22:00:00Z",
-          "temperature": 2.0,
-          "wind_ms": 4.9,
-          "humidity": 74.1,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T23:00:00Z",
-          "temperature": 1.6,
-          "wind_ms": 4.4,
-          "humidity": 75.8,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-29T00:00:00Z",
-          "temperature": 1.4,
-          "wind_ms": 4.2,
-          "humidity": 76.6,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
         {
           "time": "2026-11-29T01:00:00Z",
           "temperature": 1.4,
@@ -1916,61 +1862,115 @@
           "temperature": 1.4,
           "wind_ms": 0.4,
           "humidity": 48.4,
-          "symbol": "clearsky_day",
+          "symbol": "partlycloudy_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-01T18:00:00Z",
-          "temperature": -2.6,
-          "wind_ms": 0.5,
-          "humidity": 78.9,
-          "symbol": "fair_night",
+          "temperature": -2.5,
+          "wind_ms": 0.6,
+          "humidity": 78.1,
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T00:00:00Z",
           "temperature": -3.9,
-          "wind_ms": 0.2,
-          "humidity": 89.6,
+          "wind_ms": 0.3,
+          "humidity": 87.0,
           "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T06:00:00Z",
-          "temperature": -5.3,
-          "wind_ms": 0.6,
-          "humidity": 92.9,
+          "temperature": -5.4,
+          "wind_ms": 0.5,
+          "humidity": 92.0,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T12:00:00Z",
-          "temperature": 2.7,
-          "wind_ms": 0.8,
-          "humidity": 37.8,
+          "temperature": 2.6,
+          "wind_ms": 0.6,
+          "humidity": 41.5,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T18:00:00Z",
-          "temperature": -2.3,
-          "wind_ms": 0.3,
-          "humidity": 68.7,
+          "temperature": -2.4,
+          "wind_ms": 0.5,
+          "humidity": 70.1,
           "symbol": "partlycloudy_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-03T00:00:00Z",
-          "temperature": -3.8,
-          "wind_ms": 0.5,
-          "humidity": 81.9,
+          "temperature": -4.1,
+          "wind_ms": 0.4,
+          "humidity": 84.8,
+          "symbol": "fair_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T06:00:00Z",
+          "temperature": -5.4,
+          "wind_ms": 0.7,
+          "humidity": 82.7,
           "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T12:00:00Z",
+          "temperature": 3.3,
+          "wind_ms": 1.3,
+          "humidity": 34.0,
+          "symbol": "clearsky_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T18:00:00Z",
+          "temperature": -2.6,
+          "wind_ms": 1.8,
+          "humidity": 59.1,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T00:00:00Z",
+          "temperature": -4.5,
+          "wind_ms": 1.5,
+          "humidity": 73.6,
+          "symbol": "clearsky_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T06:00:00Z",
+          "temperature": -6.8,
+          "wind_ms": 1.4,
+          "humidity": 83.8,
+          "symbol": "clearsky_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T12:00:00Z",
+          "temperature": 2.2,
+          "wind_ms": 1.3,
+          "humidity": 39.8,
+          "symbol": "partlycloudy_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         }
@@ -1980,54 +1980,9 @@
       "name": "ペーチ",
       "latitude": 46.0727,
       "longitude": 18.2323,
-      "provider_updated_at": "2026-11-28T19:19:13Z",
-      "fetched_at": "2026-11-28T20:07:31.141157+00:00",
+      "provider_updated_at": "2026-11-28T23:18:19Z",
+      "fetched_at": "2026-11-29T01:18:27.950707+00:00",
       "hours": [
-        {
-          "time": "2026-11-28T19:00:00Z",
-          "temperature": 2.3,
-          "wind_ms": 4.3,
-          "humidity": 84.9,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T20:00:00Z",
-          "temperature": 2.1,
-          "wind_ms": 4.4,
-          "humidity": 84.5,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T21:00:00Z",
-          "temperature": 1.7,
-          "wind_ms": 4.4,
-          "humidity": 85.8,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T22:00:00Z",
-          "temperature": 1.5,
-          "wind_ms": 4.3,
-          "humidity": 86.7,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T23:00:00Z",
-          "temperature": 1.2,
-          "wind_ms": 3.9,
-          "humidity": 84.6,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
         {
           "time": "2026-11-29T00:00:00Z",
           "temperature": 0.9,
@@ -2573,15 +2528,15 @@
           "temperature": 1.1,
           "wind_ms": 2.9,
           "humidity": 47.5,
-          "symbol": "fair_day",
+          "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-01T18:00:00Z",
           "temperature": -2.7,
-          "wind_ms": 2.7,
-          "humidity": 72.3,
+          "wind_ms": 2.8,
+          "humidity": 69.5,
           "symbol": "partlycloudy_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
@@ -2589,44 +2544,89 @@
         {
           "time": "2026-12-02T00:00:00Z",
           "temperature": -4.1,
-          "wind_ms": 1.7,
-          "humidity": 80.5,
-          "symbol": "clearsky_night",
+          "wind_ms": 1.6,
+          "humidity": 80.0,
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T06:00:00Z",
-          "temperature": -4.5,
+          "temperature": -5.1,
           "wind_ms": 1.3,
-          "humidity": 77.8,
+          "humidity": 82.4,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T12:00:00Z",
-          "temperature": 2.8,
-          "wind_ms": 1.4,
-          "humidity": 37.6,
+          "temperature": 2.1,
+          "wind_ms": 1.9,
+          "humidity": 36.3,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T18:00:00Z",
-          "temperature": -2.8,
-          "wind_ms": 1.4,
-          "humidity": 67.1,
-          "symbol": "clearsky_night",
+          "temperature": -2.9,
+          "wind_ms": 1.1,
+          "humidity": 64.1,
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-03T00:00:00Z",
-          "temperature": -2.7,
+          "temperature": -3.2,
+          "wind_ms": 0.8,
+          "humidity": 65.6,
+          "symbol": "clearsky_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T06:00:00Z",
+          "temperature": -4.7,
           "wind_ms": 0.7,
-          "humidity": 62.8,
+          "humidity": 71.2,
+          "symbol": "partlycloudy_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T12:00:00Z",
+          "temperature": 4.2,
+          "wind_ms": 0.6,
+          "humidity": 32.2,
+          "symbol": "clearsky_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T18:00:00Z",
+          "temperature": -2.4,
+          "wind_ms": 1.4,
+          "humidity": 51.6,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T00:00:00Z",
+          "temperature": -3.9,
+          "wind_ms": 1.8,
+          "humidity": 79.0,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T06:00:00Z",
+          "temperature": -5.0,
+          "wind_ms": 1.2,
+          "humidity": 87.5,
           "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
@@ -2637,54 +2637,9 @@
       "name": "ジェール",
       "latitude": 47.6875,
       "longitude": 17.6504,
-      "provider_updated_at": "2026-11-28T19:19:13Z",
-      "fetched_at": "2026-11-28T20:07:31.525953+00:00",
+      "provider_updated_at": "2026-11-28T23:19:28Z",
+      "fetched_at": "2026-11-29T01:18:28.478091+00:00",
       "hours": [
-        {
-          "time": "2026-11-28T19:00:00Z",
-          "temperature": 0.4,
-          "wind_ms": 2.8,
-          "humidity": 92.0,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T20:00:00Z",
-          "temperature": 0.5,
-          "wind_ms": 2.5,
-          "humidity": 91.0,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T21:00:00Z",
-          "temperature": 0.3,
-          "wind_ms": 2.2,
-          "humidity": 90.9,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T22:00:00Z",
-          "temperature": 0.2,
-          "wind_ms": 2.0,
-          "humidity": 90.9,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
-        {
-          "time": "2026-11-28T23:00:00Z",
-          "temperature": -0.1,
-          "wind_ms": 1.9,
-          "humidity": 90.1,
-          "symbol": "cloudy",
-          "precipitation_mm": 0.0,
-          "precipitation_period_hours": 1
-        },
         {
           "time": "2026-11-29T00:00:00Z",
           "temperature": 0.2,
@@ -3230,61 +3185,106 @@
           "temperature": 2.0,
           "wind_ms": 3.1,
           "humidity": 40.3,
-          "symbol": "partlycloudy_day",
+          "symbol": "cloudy",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-01T18:00:00Z",
-          "temperature": -3.4,
-          "wind_ms": 2.4,
-          "humidity": 71.6,
+          "temperature": -3.2,
+          "wind_ms": 2.6,
+          "humidity": 65.2,
           "symbol": "partlycloudy_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T00:00:00Z",
-          "temperature": -4.8,
-          "wind_ms": 1.8,
-          "humidity": 78.1,
+          "temperature": -4.7,
+          "wind_ms": 2.2,
+          "humidity": 73.1,
           "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T06:00:00Z",
-          "temperature": -6.3,
-          "wind_ms": 1.6,
-          "humidity": 79.9,
+          "temperature": -6.0,
+          "wind_ms": 2.2,
+          "humidity": 74.3,
           "symbol": "clearsky_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T12:00:00Z",
-          "temperature": 2.7,
-          "wind_ms": 1.4,
-          "humidity": 36.2,
-          "symbol": "clearsky_day",
+          "temperature": 2.6,
+          "wind_ms": 1.5,
+          "humidity": 37.1,
+          "symbol": "fair_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-02T18:00:00Z",
-          "temperature": -3.5,
-          "wind_ms": 2.6,
-          "humidity": 60.9,
+          "temperature": -3.8,
+          "wind_ms": 2.2,
+          "humidity": 59.4,
           "symbol": "clearsky_night",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         },
         {
           "time": "2026-12-03T00:00:00Z",
-          "temperature": -4.5,
-          "wind_ms": 1.9,
-          "humidity": 69.6,
-          "symbol": "fair_night",
+          "temperature": -5.8,
+          "wind_ms": 1.7,
+          "humidity": 73.8,
+          "symbol": "clearsky_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T06:00:00Z",
+          "temperature": -8.4,
+          "wind_ms": 1.6,
+          "humidity": 79.2,
+          "symbol": "clearsky_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T12:00:00Z",
+          "temperature": -2.5,
+          "wind_ms": 2.1,
+          "humidity": 59.5,
+          "symbol": "fair_day",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-03T18:00:00Z",
+          "temperature": -6.2,
+          "wind_ms": 2.1,
+          "humidity": 81.9,
+          "symbol": "cloudy",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T00:00:00Z",
+          "temperature": -4.9,
+          "wind_ms": 1.7,
+          "humidity": 77.4,
+          "symbol": "partlycloudy_night",
+          "precipitation_mm": 0.0,
+          "precipitation_period_hours": 6
+        },
+        {
+          "time": "2026-12-04T06:00:00Z",
+          "temperature": 0.4,
+          "wind_ms": 3.2,
+          "humidity": 91.9,
+          "symbol": "partlycloudy_day",
           "precipitation_mm": 0.0,
           "precipitation_period_hours": 6
         }

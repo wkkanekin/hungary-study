@@ -156,8 +156,8 @@
     "date": null
   },
   "https://tobitate-mext.jasso.go.jp/news/540_00001.html": {
-    "fingerprint": "dbbf77a37aedee6482d8f03277266f968f6f49c418d6350585ab4cb2b4ea39c0",
-    "date": "2026-11-02"
+    "fingerprint": "0ff003343f1ae44047291bc02bad35baf4fcb0a4a4a8ad35efca32c5004ff424",
+    "date": "2026-11-30"
   },
   "https://ryugaku.jasso.go.jp/scholarship/search/data_00272.html": {
     "date": "2026-10-08",
@@ -334,5 +334,9 @@
   "https://ryugaku.jasso.go.jp/scholarship/search/data_00108.html": {
     "date": "2026-11-18",
     "baseline": true
+  },
+  "https://ryugaku.jasso.go.jp/scholarship/search/data_00188.html": {
+    "fingerprint": "89f93b127bc9fc42f326beb1c262cd96a43d9f2707768e008208ab3bea157787",
+    "date": "2026-12-01"
   }
 }

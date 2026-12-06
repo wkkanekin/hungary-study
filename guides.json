@@ -1,5 +1,18 @@
 [
   {
+    "id": "stipendium-hungaricum-2027",
+    "enabled": true,
+    "featured": true,
+    "homePick": true,
+    "comingSoon": false,
+    "title": "2027年度ハンガリー政府奨学金はいつ始まる？大学公式情報と出願準備",
+    "description": "12月6日確認。4大学の校舎写真付きで募集案内を比較。政権交代後の見直しと未確認情報を整理し、今できる出願準備を紹介します。",
+    "category": "奨学金",
+    "url": "guide-stipendium-hungaricum-2027.html",
+    "date": "2026-12-06",
+    "thumbnail": "images/scholarship-university/mate-campus.webp"
+  },
+  {
     "id": "hungary-living-cost",
     "enabled": true,
     "featured": false,

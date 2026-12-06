@@ -25,6 +25,40 @@ STATS = re.compile(r"statistics|statistical|applicants|number of.*students|annua
                    r"統計|学生数|在学生数|応募.*採用|実績一覧|statisztik", re.I)
 BLOCK = re.compile(r"高校生|高校等教員|日本語教育|外国人留学生.*日本|"
                    r"diaspora|peregrinum|discovereu|ceepus", re.I)
+EDITORIAL_BLOCK = re.compile(
+    r"ご?支援のお願い|寄付|寄附|募金|協賛|支援企業|企業向け|企業の皆|"
+    r"教職員向け|教員向け|高校等向け|実施希望校|出張授業|拠点形成|越境Night|"
+    r"fundrais|donat|sponsor|for (?:teachers|educators|corporate partners)", re.I)
+APPLICANT_NOTICE = re.compile(
+    r"募集開始|募集要項|応募|申請|締切|締め切り|応募資格|応募条件|FAQ|"
+    r"application|eligibility|deadline|call for", re.I)
+
+
+def relevant_notice(title, url="", supplement=False):
+    """Applicant decisions only; never corporate appeals or institutional notices."""
+    if EDITORIAL_BLOCK.search(title):
+        return False
+    if supplement or "tobitate-mext.jasso.go.jp" in url or "トビタテ" in title:
+        return bool(APPLICANT_NOTICE.search(title))
+    return True
+
+
+def curate_items(items, blocked=(), supplemental_limit=2):
+    """Reapply editorial policy to saved news, including during source outages."""
+    ordered = sorted(items, key=lambda x: (x["publishedAt"], x.get("priority", 1), x["url"]), reverse=True)
+    selected, supplemental_count = [], 0
+    for item in ordered:
+        title = item.get("sourceTitle") or item["title"]
+        url = canonical(item["url"])
+        if url in blocked or not relevant_notice(title, url):
+            continue
+        # The same programme may also arrive through JASSO's scholarship listings.
+        if "tobitate-mext.jasso.go.jp" in url or "トビタテ" in title:
+            if supplemental_count >= supplemental_limit:
+                continue
+            supplemental_count += 1
+        selected.append(item)
+    return selected[:100]
 
 
 def clean(value):
@@ -104,6 +138,8 @@ def candidates(soup, source):
         url = canonical(urljoin(source["url"], anchor.get("href", "")))
         if not safe_url(url, source["hosts"]) or not title or not TOPICS.search(title) or BLOCK.search(title):
             continue
+        if not relevant_notice(title, url, source.get("supplement", False)):
+            continue
         if source.get("link_pattern") and not re.search(source["link_pattern"], url):
             continue
         items[url] = {"url": url, "title": title, "date": node_date(card)}
@@ -116,7 +152,8 @@ def candidates(soup, source):
             title = clean(a.get_text(" ", strip=True))
             url = canonical(urljoin(source["url"], a["href"]))
             dt = dd.find_previous_sibling("dt")
-            if safe_url(url, source["hosts"]) and TOPICS.search(title) and not BLOCK.search(title):
+            if (safe_url(url, source["hosts"]) and TOPICS.search(title)
+                    and not BLOCK.search(title) and relevant_notice(title, url)):
                 items[url] = {"url": url, "title": title, "date": parse_date(dt.get_text()) if dt else None}
     return list(items.values())
 
@@ -213,6 +250,8 @@ def collect_source(source, today, old_state, old_items, blocked, dry_run=False):
             raise ValueError("News selector matched no entries")
     for entry in entries[:30]:
         url, title = entry["url"], entry["title"]
+        if not relevant_notice(title, url, source.get("supplement", False)):
+            continue
         previous = old_state.get(url)
         listing_date = entry["date"]
         # Baseline old news without fetching the entire history.
@@ -301,7 +340,7 @@ def run(root, today, dry_run=False):
         for entry in changes:
             old_items[entry["url"]] = entry
         errors.extend(source_errors)
-    ordered = sorted(old_items.values(), key=lambda x: (x["publishedAt"], x.get("priority", 1), x["url"]), reverse=True)[:100]
+    ordered = curate_items(old_items.values(), blocked, config.get("supplemental_max_items", 2))
     if not dry_run:
         write_json(root / "official-news.json", ordered)
         write_json(state_path, old_state)
@@ -311,7 +350,7 @@ def run(root, today, dry_run=False):
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if not dry_run:
         write_json(root / "scripts/official-news-status.json", report)
-    # Partial failures preserve all previous items and are visible in Actions.
+    # Partial failures preserve eligible previous items and are visible in Actions.
     for error in errors:
         print("::warning::" + error.replace("\n", " "), file=sys.stderr)
     return 1 if successes == 0 else 0

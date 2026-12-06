@@ -1,5 +1,6 @@
 {
   "blocked_urls": [],
+  "supplemental_max_items": 2,
   "sources": [
     {
       "name": "Stipendium Hungaricum公式",

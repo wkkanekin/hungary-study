@@ -25,6 +25,42 @@ def article(day="2026-10-05", words="Scholarship application details are on this
 
 
 class NewsTests(unittest.TestCase):
+    def test_irrelevant_notices_are_excluded_before_fetch(self):
+        source = dict(SOURCE, supplement=True)
+        for title in [
+            "【拠点形成支援事業】各地域の留学事業のご紹介・ご支援のお願い",
+            "【大学等教職員向け】2027年度募集に関する情報",
+            "トビタテ生と支援企業が集まる越境Night 参加者募集",
+            "留学JAPANへの寄附型自動販売機設置",
+            "留学イベントのお知らせ",
+        ]:
+            with self.subTest(title=title):
+                self.assertEqual(news.candidates(listing(title=title), source), [])
+        for title in ["2027年度 応募資格・募集要項", "第19期オンライン応募申請システム", "応募希望学生向け相談会"]:
+            self.assertEqual(len(news.candidates(listing(title=title), source)), 1)
+
+    def test_saved_irrelevant_items_removed_even_when_fetch_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            news.write_json(root / "official-news-sources.json", {"sources": [SOURCE]})
+            items = [{"url": URL, "title": "SH募集開始", "publishedAt": "2026-10-01"},
+                     {"url": URL + "donate", "title": "留学事業へのご支援のお願い", "publishedAt": "2026-10-05"}]
+            news.write_json(root / "official-news.json", items)
+            with patch.object(news, "fetch", side_effect=OSError("502")):
+                news.run(root, date(2026, 10, 5))
+            self.assertEqual(json.loads((root / "official-news.json").read_text()), items[:1])
+
+    def test_supplemental_limit_applies_across_sources(self):
+        items = [{"url": f"https://tobitate-mext.jasso.go.jp/news/{i}.html",
+                  "title": "トビタテ応募条件", "publishedAt": f"2026-10-0{i}"} for i in range(1, 4)]
+        items += [{"url": "https://ryugaku.jasso.go.jp/scholarship/search/data_1.html",
+                   "title": "トビタテ応募準備", "publishedAt": "2026-10-01"},
+                  {"url": URL, "title": "SH募集開始", "publishedAt": "2026-10-01"}]
+        selected = news.curate_items(items)
+        self.assertEqual(len(selected), 3)
+        self.assertIn(items[-1], selected)
+        self.assertEqual(news.curate_items(selected), selected)
+
     def test_jasso_destination_and_degree_filters(self):
         for country, course, expected in [
             ("限定なし", "大学学部", True), ("ハンガリー", "大学院修士", True),

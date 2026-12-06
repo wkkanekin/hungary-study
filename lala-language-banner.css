@@ -1,0 +1,99 @@
+.lalaLanguageBanner {
+  box-sizing: border-box;
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 1100;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border: 1px solid #dce2e7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 16px rgb(15 23 42 / 9%);
+  color: #263238;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: var(--lala-reveal, 0);
+  transform: translateX(calc((1 - var(--lala-reveal, 0)) * 48px));
+  pointer-events: none;
+  visibility: hidden;
+}
+.lalaLanguageBanner[data-visible] {
+  visibility: visible;
+  pointer-events: auto;
+}
+.lalaLanguageBanner[hidden] { display: none !important; }
+.lalaLanguageBanner__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 24px;
+}
+.lalaLanguageBanner__logo {
+  display: block;
+  width: 58px;
+  height: 34px;
+  flex: 0 0 58px;
+  object-fit: contain;
+}
+.lalaLanguageBanner__name {
+  color: #263238;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.lalaLanguageBanner__title {
+  display: block;
+  margin: 10px 0 3px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.lalaLanguageBanner__text { margin: 0 0 7px; font-size: 14px; }
+.lalaLanguageBanner__link,
+.lalaLanguageBanner__link:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: #245640;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lalaLanguageBanner__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #68747b;
+  font: 24px/1 sans-serif;
+  cursor: pointer;
+}
+.lalaLanguageBanner__close:hover { background: #f4f6f7; }
+.lalaLanguageBanner :focus-visible {
+  outline: 2px solid #245640;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .lalaLanguageBanner {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 260px;
+    padding: 12px 14px;
+  }
+  .lalaLanguageBanner__title { margin-top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lalaLanguageBanner { transform: none; }
+}

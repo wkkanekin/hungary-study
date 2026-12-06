@@ -2348,3 +2348,19 @@ details p{
   }
 
 }
+
+/* Keep navigation flags small, including inside article image layouts. */
+img.labFlag {
+  box-sizing: border-box;
+  display: inline-block !important;
+  width: 18px !important;
+  height: 12px !important;
+  min-width: 18px;
+  max-width: 18px !important;
+  min-height: 12px;
+  max-height: 12px !important;
+  flex: 0 0 18px !important;
+  object-fit: contain;
+  margin: 0 6px 0 0 !important;
+  vertical-align: -1px !important;
+}

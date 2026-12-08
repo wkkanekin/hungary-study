@@ -21,6 +21,11 @@ def profile(p):
 <div class="linkList" aria-label="{e(p['name'])}の関連リンク">{links}</div><div class="studentActions"><a class="btn primary" data-zoom-student="{e(p['id'])}" href="zoom-consult.html?student={e(p['id'])}">Zoomで相談する<span class="srOnly">：{e(p['name'])}</span></a><a class="btn lineConsultBtn" href="arrival-support.html?student={e(p['id'])}">LINEで相談する<span class="srOnly">：{e(p['name'])}</span></a></div><p class="consultStatus" data-booking-status="{e(p['id'])}">Zoom予約受付は準備中です。</p></article>'''
 
 students = json.loads((ROOT/'students.json').read_text(encoding='utf-8'))
+# Keep representatives and other operators ahead of the other student profiles.
+students.sort(key=lambda student: (
+    not student.get('role', '').startswith('代表運営者'),
+    '運営者' not in student.get('role', ''),
+))
 columns = json.loads((ROOT/'columns.json').read_text(encoding='utf-8'))
 assert len({s['id'] for s in students}) == len(students), 'Student IDs must be unique'
 assert len({c['id'] for c in columns}) == len(columns), 'Column IDs must be unique'

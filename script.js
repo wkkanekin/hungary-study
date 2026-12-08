@@ -147,13 +147,21 @@ const hitCountEl = document.getElementById("hitCount");
  }
 
 
+function operatorsFirst(list) {
+ return [...list].sort((a, b) => Number(isOperator(b)) - Number(isOperator(a)));
+}
+
+function isOperator(student) {
+ return student.id === "kaneko" || String(student.role ?? "").includes("運営者");
+}
+
 function getRecentStudents(max = 3) {
  const pool = students.filter((s) => !!s.enabled);
  for (let i = pool.length - 1; i > 0; i--) {
    const j = Math.floor(Math.random() * (i + 1));
    [pool[i], pool[j]] = [pool[j], pool[i]];
  }
- return pool.slice(0, max);
+ return operatorsFirst(pool).slice(0, max);
 }
 
 function shortText(value, max = 92) {
@@ -584,7 +592,7 @@ async function loadColumns() {
  }
  showNoResults(false);
 
- list.forEach((stu) => {
+ operatorsFirst(list).forEach((stu) => {
  const disabled = !isEnabled(stu);
 
  const stipBadge = stu?.stipendium?.has

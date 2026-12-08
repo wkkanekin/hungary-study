@@ -15,6 +15,7 @@
 <link href="/germany/basics-guide.css" rel="stylesheet"/>
 <link href="poland.css" rel="stylesheet"/>
 <link rel="stylesheet" href="/lala-language-banner.css?v=20261206">
+<script defer src="/lab-contact.js"></script>
 </head>
 <body>
 <a class="skipLink" href="#main">本文へ移動</a>
@@ -252,13 +253,10 @@
 <p class="consultStatus">ポーランド留学ラボの相談受付は準備中です。</p>
 </article>
 </div>
-<div class="sectionActions"><a class="btn whiteBtn" href="#contact">現役生登録について</a></div>
+<div class="sectionActions"><a class="btn whiteBtn" href="#contact" data-contact-student>現役生登録について</a></div>
 </section>
 <section class="section" id="faq"><h2 class="secTitle">よくある質問（FAQ）</h2><div class="faqCard"><details class="faqItem"><summary class="faqQ">留学エージェントや無料相談と何が違うのですか？</summary><div class="faqA"><p>ポーランドの大学で学ぶ学生自身の出願・授業・生活の経験を聞けるサービスです。手続きの代行や書類添削は扱っていません。</p></div></details><details class="faqItem"><summary class="faqQ">まだ出願するか決めていませんが、相談しても大丈夫ですか？</summary><div class="faqA"><p>出願するか迷っている段階でも、開設後は相談できます。学費、大学選び、英語で学ぶ生活など、気になる点から相談できます。</p></div></details><details class="faqItem"><summary class="faqQ">どの現役生が対応するか選べますか？</summary><div class="faqA"><p>現役生一覧で大学、専攻、相談テーマを確認できます。開設後の相談相手はプロフィールから選べます。</p></div></details><details class="faqItem"><summary class="faqQ">面談ではどんなことを相談できますか？</summary><div class="faqA"><p>大学・専攻選び、出願準備、語学、授業、生活費、住まいなどです。各現役生のプロフィールに相談できる分野を記載しています。</p></div></details><details class="faqItem"><summary class="faqQ">医学部の相談はできますか？</summary><div class="faqA"><p>医学部の体験相談は、担当できる現役生がプロフィール一覧に掲載された時点で案内します。大学一覧では医学系の大学も探せます。</p></div></details><details class="faqItem"><summary class="faqQ">なぜ有料なのですか？</summary><div class="faqA"><p>現役生が相談の準備と対応に時間を確保できるよう、相談は有料です。料金はサービス・料金欄に掲載しています。</p></div></details><details class="faqItem"><summary class="faqQ">なぜ料金がドル（USD）表記なのですか？</summary><div class="faqA"><p>Zoom面談の掲載価格は25 USDです。円換算は為替レートやカード会社によって変わります。LINE相談は円で表示しています。</p></div></details><details class="faqItem"><summary class="faqQ">支払い方法は？</summary><div class="faqA"><p>ポーランド版の相談受付は準備中です。支払い方法は受付開始時に案内します。</p></div></details><details class="faqItem"><summary class="faqQ">キャンセルや日程変更はできますか？返金はありますか？</summary><div class="faqA"><p>ポーランド版の相談受付は準備中です。変更・キャンセル・返金の条件は受付開始時に案内します。</p></div></details></div></section>
-<section class="section" id="contact">
-<h2 class="secTitle">お問い合わせ・現役生登録</h2>
-<div class="card contactCard"><p>ポーランドの大学・大学院で正規留学中の方で、経験を志願者に届けたい方は運営までご連絡ください。提携・取材のお問い合わせも受け付けています。</p><a class="btn primary" href="/#contact">留学ラボの運営へ問い合わせる</a></div>
-</section>
+<section class="section" id="contact"><h2 class="secTitle">お問い合わせ・現役生登録</h2><p class="introText">サービスの確認、相談後の連絡、現役生登録、提携・取材について受け付けています。</p><div class="card contactCard"><p class="formHelp">相談の予約・申込は各プロフィールの案内からお願いします。LINEの相談前の事前質問は受け付けていません。</p><form id="contactForm" autocomplete="on" data-lab="ポーランド留学ラボ" data-recipient="poland.info@hungarystudy.org"><div class="formGrid"><div class="field full"><label for="inquiryType">用件（必須）</label><select id="inquiryType" name="inquiryType" required><option value="pre">志願者：サービス・申込方法の確認</option><option value="post">志願者：相談後の連絡</option><option value="student">現役生：登録したい</option><option value="partner">提携・取材・運営</option></select></div><div class="field"><label for="cf_name">お名前（必須）</label><input id="cf_name" name="name" autocomplete="name" maxlength="80" required/></div><div class="field"><label for="cf_email">メールアドレス（必須）</label><input id="cf_email" name="email" type="email" autocomplete="email" maxlength="150" required/></div></div><div class="formGrid studentContactFields" id="studentContactFields" hidden><div class="field"><label for="cf_uni">大学名（現役生は必須）</label><input id="cf_uni" name="university" maxlength="160"/></div><div class="field"><label for="cf_year">学年・課程（現役生は必須）</label><input id="cf_year" name="year" maxlength="100" placeholder="例：修士1年・専攻名"/></div></div><div class="field contactMessage"><label for="cf_message">本文（必須）</label><textarea id="cf_message" name="message" rows="7" maxlength="2000" required placeholder="サービスの確認事項、または現役生として相談できるテーマ等"></textarea></div><p class="formHelp" id="contactNote" role="status">用件に合う内容をお知らせください。</p><p class="formHelp" id="contactRecipient">送信先：poland.info@hungarystudy.org</p><button type="submit" class="btn primary" id="contactSubmit">メールを作成する</button><p class="formHelp">入力内容は、この画面から自動送信・保存されません。スマートフォン・PC共通のボタンです。ブラウザーでGmailの作成画面を開きます（Googleへのログインが必要です）。宛先・件名・入力内容は引き継がれます。内容を確認し、ご自身で送信してください。</p></form><noscript><p>JavaScriptが無効の場合は、<a href="mailto:poland.info@hungarystudy.org?subject=ポーランド留学ラボへのお問い合わせ">ポーランド留学ラボへメール</a>でご連絡ください。現役生登録は大学名・学年・課程もお知らせください。</p></noscript></div></section>
 </main>
 <footer class="footer">
 <div class="footerBrand">ポーランド留学ラボ</div>

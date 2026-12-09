@@ -504,5 +504,23 @@
     ],
     "readingTime": "6分",
     "url": "column-yugo-mobile-sim.html"
+  },
+  {
+    "id": "kaneko-venture-cup-chiba",
+    "enabled": true,
+    "title": "ベンチャー・カップ CHIBAで優秀賞をいただきました",
+    "author": "カネコ",
+    "authorId": "kaneko",
+    "university": "Budapest University of Economics and Business",
+    "date": "2026-12-10",
+    "thumbnail": "images/columns/kaneko-venture-cup-chiba-hero.jpg",
+    "summary": "地元・千葉での受賞と、ハンガリー留学ラボを始めたきっかけ。大学院に通いながら活動を続けるカネコが振り返ります。",
+    "tags": [
+      "起業",
+      "海外進学",
+      "一時帰国"
+    ],
+    "readingTime": "2分",
+    "url": "column-kaneko-venture-cup-chiba.html"
   }
 ]

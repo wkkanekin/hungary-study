@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "feed",
+    "name": "在日イタリア大使館",
+    "url": "https://ambtokyo.esteri.it/ja/news/dall_ambasciata/",
+    "hosts": [
+      "ambtokyo.esteri.it"
+    ],
+    "selector": ".card-body",
+    "link_selector": "h5.card-title a[href]",
+    "path_pattern": "^/ja/news/dall_ambasciata/20\\d{2}/\\d{2}/",
+    "topics": "奨学金|大学(入学|出願|進学)|留学ビザ|学生ビザ|イタリアへの留学|ポーランド留学|学位取得",
+    "date_selector": ".category-top span"
+  },
+  {
+    "kind": "watch",
+    "name": "Universitaly",
+    "url": "https://www.universitaly.it/it/studenti-stranieri",
+    "hosts": [
+      "www.universitaly.it"
+    ],
+    "heading": "STUDENTI INTERNAZIONALI",
+    "selector": "main#service",
+    "title": "外国人留学生の事前登録・入学手続きの公式案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "イタリア外務・国際協力省",
+    "url": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
+    "hosts": [
+      "www.esteri.it"
+    ],
+    "heading": "Scholarships for foreign students",
+    "selector": ".entry-content",
+    "title": "イタリア政府奨学金（MAECI）の公式案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "在日イタリア大使館",
+    "url": "https://ambtokyo.esteri.it/ja/italia-e-giappone/cooperazione-culturale/studiare-in-italia-e-in-giappone/",
+    "hosts": [
+      "ambtokyo.esteri.it"
+    ],
+    "heading": "イタリアへの留学",
+    "selector": "article .entry-content",
+    "title": "日本からイタリアに留学する際の公式案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "ミラノ工科大学",
+    "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines",
+    "hosts": [
+      "www.polimi.it"
+    ],
+    "heading": "Deadlines",
+    "selector": "main#page-content",
+    "title": "外国の学位で出願する修士課程の募集日程が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "パドヴァ大学",
+    "url": "https://www.unipd.it/en/studiare-inglese-come-fare-domanda",
+    "hosts": [
+      "www.unipd.it"
+    ],
+    "heading": "Study in English",
+    "selector": "main",
+    "title": "英語課程の出願案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "JASSO",
+    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
+    "hosts": [
+      "www.jasso.go.jp"
+    ],
+    "heading": "学部学位取得",
+    "selector": "main",
+    "title": "海外大学の学士取得を支援する奨学金案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "JASSO",
+    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
+    "hosts": [
+      "www.jasso.go.jp"
+    ],
+    "heading": "大学院学位取得",
+    "selector": "main",
+    "title": "海外大学院の学位取得を支援する奨学金案内が更新されました"
+  }
+]

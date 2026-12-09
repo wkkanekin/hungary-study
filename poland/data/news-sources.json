@@ -1,72 +1,128 @@
 [
   {
-    "name": "NAWA修士奨学金",
-    "url": "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme",
-    "kind": "watch",
+    "kind": "feed",
+    "name": "ポーランド学術交流庁（NAWA）",
+    "url": "https://nawa.gov.pl/en/nawa/news",
     "hosts": [
       "nawa.gov.pl"
     ],
-    "expected_heading": "About the programme",
-    "title": "NAWA修士奨学金の公式案内が更新されました"
+    "selector": ".item[itemprop=blogPost]",
+    "link_selector": ".page-header h2 a[href]",
+    "path_pattern": "^/en/nawa/news/",
+    "topics": "Poland My First Choice|scholarships? for foreign students|qualifications? for university admission"
   },
   {
+    "kind": "feed",
     "name": "在日ポーランド大使館",
-    "url": "https://www.gov.pl/web/nippon/2026-Polish-government-scholarship",
-    "kind": "watch",
+    "url": "https://www.gov.pl/web/nippon/News",
     "hosts": [
       "www.gov.pl"
     ],
-    "expected_heading": "2026",
-    "title": "在日ポーランド大使館の公式案内が更新されました"
+    "selector": ".art-prev li",
+    "link_selector": ".title a[href]",
+    "path_pattern": "^/web/nippon/",
+    "topics": "奨学金|大学(入学|出願|進学)|留学ビザ|学生ビザ|イタリアへの留学|ポーランド留学|学位取得",
+    "date_selector": ".event .date"
   },
   {
-    "name": "JASSO学部",
-    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
-    "kind": "watch",
+    "kind": "feed",
+    "name": "ワルシャワ工科大学",
+    "url": "https://eng.pw.edu.pl/engpw/News",
     "hosts": [
-      "www.jasso.go.jp"
+      "eng.pw.edu.pl"
     ],
-    "expected_heading": "学部学位取得",
-    "title": "JASSO学部の公式案内が更新されました"
+    "selector": ".class-article.float-break",
+    "link_selector": "h3 a[href]",
+    "path_pattern": "^/engpw/News/",
+    "topics": "admission.*(?:degree|international|bachelor|master)|(?:degree|bachelor|master).*admission|scholarship.*(?:international|bachelor|master)",
+    "date_selector": "p.date"
   },
   {
-    "name": "JASSO大学院",
-    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
     "kind": "watch",
+    "name": "ポーランド学術交流庁（NAWA）",
+    "url": "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme",
     "hosts": [
-      "www.jasso.go.jp"
+      "nawa.gov.pl"
     ],
-    "expected_heading": "大学院学位取得",
-    "title": "JASSO大学院の公式案内が更新されました"
+    "heading": "About the programme|Poland My First Choice",
+    "selector": "main .item-page",
+    "title": "日本からも応募できる修士奨学金の公式案内が更新されました"
   },
   {
-    "name": "グダニスク工科大学修士募集",
-    "url": "https://pg.edu.pl/en/node/2713",
     "kind": "watch",
+    "name": "在日ポーランド大使館",
+    "url": "https://www.gov.pl/web/nippon/d-type-national-visa",
+    "hosts": [
+      "www.gov.pl"
+    ],
+    "heading": "D-Type national visa",
+    "selector": "article#main-content",
+    "title": "長期ビザ（Dタイプ）の公式案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "グダニスク工科大学",
+    "url": "https://pg.edu.pl/en/admission/master-studies/dates-and-deadlines",
     "hosts": [
       "pg.edu.pl"
     ],
-    "expected_heading": "Dates and deadlines",
-    "title": "グダニスク工科大学修士募集の公式案内が更新されました"
+    "heading": "Dates and deadlines",
+    "selector": "main table",
+    "title": "外国籍向け修士課程の募集日程が更新されました"
   },
   {
-    "name": "ヤギェウォ大学英語課程",
-    "url": "https://rekrutacja.uj.edu.pl/en/admissions-in-english",
     "kind": "watch",
+    "name": "ヴロツワフ工科大学",
+    "url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/master-studies/",
+    "hosts": [
+      "rekrutacja.pwr.edu.pl"
+    ],
+    "heading": "Master studies",
+    "selector": "main#main-content",
+    "title": "外国籍向け修士課程の募集日程が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "ヤギェウォ大学",
+    "url": "https://rekrutacja.uj.edu.pl/en/admissions-in-english",
     "hosts": [
       "rekrutacja.uj.edu.pl"
     ],
-    "expected_heading": "Admissions",
-    "title": "ヤギェウォ大学英語課程の公式案内が更新されました"
+    "heading": "Admissions",
+    "selector": "main, #content",
+    "title": "英語課程の入学案内が更新されました"
   },
   {
-    "name": "SGH募集情報",
-    "url": "https://www.sgh.waw.pl/en/sgh-admissions-20262027",
     "kind": "watch",
+    "name": "SGHワルシャワ経済大学",
+    "url": "https://www.sgh.waw.pl/en/sgh-admissions-20262027",
     "hosts": [
       "www.sgh.waw.pl"
     ],
-    "expected_heading": "Admissions",
-    "title": "SGH募集情報の公式案内が更新されました"
+    "heading": "Admissions",
+    "selector": "main",
+    "title": "入学案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "JASSO",
+    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
+    "hosts": [
+      "www.jasso.go.jp"
+    ],
+    "heading": "学部学位取得",
+    "selector": "main",
+    "title": "海外大学の学士取得を支援する奨学金案内が更新されました"
+  },
+  {
+    "kind": "watch",
+    "name": "JASSO",
+    "url": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
+    "hosts": [
+      "www.jasso.go.jp"
+    ],
+    "heading": "大学院学位取得",
+    "selector": "main",
+    "title": "海外大学院の学位取得を支援する奨学金案内が更新されました"
   }
 ]

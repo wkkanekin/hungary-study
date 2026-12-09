@@ -1,11 +1,18 @@
 {
   "items": [
     {
+      "title": "ワルシャワ工科大学、英語修士の2027年2月入学日程",
+      "url": "https://eng.pw.edu.pl/engpw/News/Admission-for-Master-s-degree-studies-in-English-is-open",
+      "date": "2026-11-23",
+      "category": "ワルシャワ工科大学",
+      "summary": "新規出願登録は12月7日に終了しました。入学資格を認められた志願者の必要書類のアップロード期限は2027年1月20日です。"
+    },
+    {
       "title": "2027年2月入学の外国籍向け修士募集",
-      "url": "https://pg.edu.pl/en/node/2713",
+      "url": "https://pg.edu.pl/en/admission/master-studies/dates-and-deadlines",
       "date": "2026-11-09",
       "summary": "通常募集の登録と出願料の支払いは2026年12月9日まで。授業は2027年2月22日開始予定です。対象の課程は大学の英語修士一覧で確認できます。",
-      "category": "公式ニュース"
+      "category": "グダニスク工科大学・募集開始"
     },
     {
       "title": "Poland My First Choiceの選考結果を公表",
@@ -29,6 +36,6 @@
       "category": "公式ニュース"
     }
   ],
-  "checkedOn": "2026-11-22",
-  "lastAttempt": "2026-11-22"
+  "checkedOn": "2026-12-09",
+  "lastAttempt": "2026-12-09"
 }

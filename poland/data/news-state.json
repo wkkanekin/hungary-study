@@ -1,30 +1,47 @@
 {
   "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme": {
-    "fingerprint": "83f3cf18ee37ec6ec31eb5bd6e83a0353a0ffd00560c9d4606317e7b6dbcba91",
-    "checkedOn": "2026-11-22"
+    "version": 1,
+    "fingerprint": "e579d3018e31d9d8bc6d61b884da1b4eb42e464ee52243ecd341e1c3d2afbded"
   },
   "https://www.gov.pl/web/nippon/2026-Polish-government-scholarship": {
     "fingerprint": "724a84d20a4a0cd9ab79769e16488290993e45e05251adf4a6669f65dc19edc4",
     "checkedOn": "2026-11-22"
   },
   "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/": {
-    "fingerprint": "4dd0f3850c65965e39bd1ef066ad4cbe2240142dba5f464153f5a9ce7521e276",
-    "checkedOn": "2026-11-22"
+    "version": 1,
+    "fingerprint": "783e33d628ff3244f1be9fb69dc6e29e5f5edfcbc139237b2f8829d544c1e4d3"
   },
   "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/": {
-    "fingerprint": "b4af6aa284338e222cf8f0513ee9a67abe944a814e70fcab6aff0b6558dcc26e",
-    "checkedOn": "2026-11-22"
+    "version": 1,
+    "fingerprint": "ae5c2df06150546009b49a5ddf3d23b002a5be6fbfeae6c637b41db92e769ac4"
   },
   "https://pg.edu.pl/en/node/2713": {
     "fingerprint": "cccfdad2875535078d2533fc5330df3784b778eb14cb3f42e2c464b3df211075",
     "checkedOn": "2026-11-22"
   },
   "https://rekrutacja.uj.edu.pl/en/admissions-in-english": {
-    "fingerprint": "eb6e93b6f9ff396eb4a550711ccd67f26ecac8da54ef83ce3739841f5002a265",
-    "checkedOn": "2026-11-22"
+    "version": 1,
+    "fingerprint": "8685039e118ea57e1f963f96428dbe5add7d9f9e406c672641df7c98b53122e3"
   },
   "https://www.sgh.waw.pl/en/sgh-admissions-20262027": {
-    "fingerprint": "a46817355180c64ff2566ca1032fcb9947b92c52b9102ee8d88517de2faf0da6",
-    "checkedOn": "2026-11-22"
+    "version": 1,
+    "fingerprint": "8d0d23329192f683a6c251b3fe166ac598601ccf5f5d39c28a8f186125ae8ea8"
+  },
+  "https://nawa.gov.pl/en/nawa/news": {
+    "seen": []
+  },
+  "https://www.gov.pl/web/nippon/News": {},
+  "https://eng.pw.edu.pl/engpw/News": {},
+  "https://www.gov.pl/web/nippon/d-type-national-visa": {
+    "version": 1,
+    "fingerprint": "b4241fd705e6192470281c5b72da6104f38b88a0ea172c7c7f5948f20b529eff"
+  },
+  "https://pg.edu.pl/en/admission/master-studies/dates-and-deadlines": {
+    "version": 1,
+    "fingerprint": "bbf13aa86b1285a27258ea9877248e8700c0e2ba9547d886dcdea13a0e54d727"
+  },
+  "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/master-studies/": {
+    "version": 1,
+    "fingerprint": "0376c4bbe8f13af64dc46a11cd9d4ed6fd70ddc5f373fa5d5966d2abb7fb0729"
   }
 }

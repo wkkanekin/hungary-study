@@ -1,47 +1,60 @@
 {
-  "attemptedOn": "2026-11-22",
+  "attemptedOn": "2026-12-09",
   "sources": [
     {
-      "name": "NAWA修士奨学金",
-      "checkedOn": "2026-11-22",
-      "endpoint": "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme",
-      "errors": []
+      "name": "ポーランド学術交流庁（NAWA）",
+      "endpoint": "https://nawa.gov.pl/en/nawa/news",
+      "checkedOn": "2026-12-09"
     },
     {
       "name": "在日ポーランド大使館",
-      "checkedOn": "2026-11-22",
-      "endpoint": "https://www.gov.pl/web/nippon/2026-Polish-government-scholarship",
-      "errors": []
+      "endpoint": "https://www.gov.pl/web/nippon/News",
+      "checkedOn": "2026-12-09"
     },
     {
-      "name": "JASSO学部",
-      "checkedOn": "2026-11-22",
-      "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
-      "errors": []
+      "name": "ワルシャワ工科大学",
+      "endpoint": "https://eng.pw.edu.pl/engpw/News",
+      "checkedOn": "2026-12-09"
     },
     {
-      "name": "JASSO大学院",
-      "checkedOn": "2026-11-22",
-      "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
-      "errors": []
+      "name": "ポーランド学術交流庁（NAWA）",
+      "endpoint": "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme",
+      "checkedOn": "2026-12-09"
     },
     {
-      "name": "グダニスク工科大学修士募集",
-      "checkedOn": "2026-11-22",
-      "endpoint": "https://pg.edu.pl/en/node/2713",
-      "errors": []
+      "name": "在日ポーランド大使館",
+      "endpoint": "https://www.gov.pl/web/nippon/d-type-national-visa",
+      "checkedOn": "2026-12-09"
     },
     {
-      "name": "ヤギェウォ大学英語課程",
-      "checkedOn": "2026-11-22",
+      "name": "グダニスク工科大学",
+      "endpoint": "https://pg.edu.pl/en/admission/master-studies/dates-and-deadlines",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "name": "ヴロツワフ工科大学",
+      "endpoint": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/master-studies/",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "name": "ヤギェウォ大学",
       "endpoint": "https://rekrutacja.uj.edu.pl/en/admissions-in-english",
-      "errors": []
+      "checkedOn": "2026-12-09"
     },
     {
-      "name": "SGH募集情報",
-      "checkedOn": "2026-11-22",
+      "name": "SGHワルシャワ経済大学",
       "endpoint": "https://www.sgh.waw.pl/en/sgh-admissions-20262027",
-      "errors": []
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "name": "JASSO",
+      "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
+      "checkedOn": "2026-12-09"
+    },
+    {
+      "name": "JASSO",
+      "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
+      "checkedOn": "2026-12-09"
     }
   ]
 }

@@ -1,5 +1,12 @@
 window.GERMANY_UPDATES = [
   {
+    "title": "ハンガリー留学ラボ代表の金子欣哉が、第17回「みんなの夢AWARD」の一次選考を通過しました。",
+    "date": "2026-12-09",
+    "url": "https://yumeaward.jp/1037",
+    "category": "お知らせ",
+    "enabled": true
+  },
+  {
     "title": "動画「日本の大学か、ドイツか？学費・奨学金と『卒業後の自由』を考える」を公開しました",
     "date": "2026-10-26",
     "url": "index.html#youtube",

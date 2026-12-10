@@ -1,0 +1,56 @@
+#top .heroCatch,
+#top .heroSubtitle {
+  max-width: 24em;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  color: #081f50;
+}
+
+#top .heroCatch {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.65;
+}
+
+#top .heroSubtitle {
+  max-width: 21em;
+  line-height: 1.75;
+}
+
+#top .heroLead {
+  max-width: 760px;
+  text-align: start;
+  line-height: 1.85;
+}
+
+#top .heroLead p + p {
+  margin-top: 0.9em;
+}
+
+#top .heroTopics a {
+  color: inherit;
+  text-decoration-color: #8799af;
+  text-underline-offset: 0.24em;
+}
+
+#top .heroTopics a:hover,
+#top .heroTopics a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 720px) {
+  #top .heroTopics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 0;
+  }
+
+  #top .heroTopics span {
+    padding-inline: 6px;
+    font-size: clamp(14px, 3.5vw, 16px);
+  }
+
+  #top .heroTopics span:nth-child(even) {
+    border-inline-end: 0;
+  }
+}

@@ -14,6 +14,7 @@ AUTHORS = [
     {"id":"megumi-yamada","name":"山田恵","username":"bratsche_viola"},
     {"id":"airi-kawakita","name":"河北彩里","username":"akunigermany"},
     {"id":"aina","name":"Aina","username":"_poppo_germany_"},
+    {"id":"hiroki-oshio","name":"大塩浩輝","username":"concrete_hsmath"},
 ]
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0 (compatible; GermanyStudyLab/1.0)","Accept":"application/json"})
@@ -47,7 +48,7 @@ def sync_author(a):
             if not title: continue
             desc=plain(p.get("description") or p.get("body") or "")[:180]
             posts.append({"authorId":a["id"],"author":a["name"],"title":title,"date":str(date)[:10],"summary":desc,"image":img,"url":article_url})
-        if not new: break
+        if not new or (isinstance(obj, dict) and obj.get("isLastPage")): break
         time.sleep(.25)
     return posts
 

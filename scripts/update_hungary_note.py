@@ -8,7 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "note-posts.json"
-AUTHORS = [{"id":"kaneko","name":"カネコ","username":"hungarystudy"}]
+AUTHORS = [
+    {"id":"kaneko","name":"カネコ","username":"hungarystudy"},
+    {"id":"anna","name":"アンナ","username":"annadayo2450"},
+]
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0 (compatible; HungaryStudyLab/1.0)","Accept":"application/json"})
     with urllib.request.urlopen(req,timeout=25) as res:
@@ -41,7 +44,7 @@ def sync_author(a):
             if not title: continue
             desc=plain(p.get("description") or p.get("body") or "")[:180]
             posts.append({"authorId":a["id"],"author":a["name"],"title":title,"date":str(date)[:10],"summary":desc,"image":img,"url":article_url})
-        if not new: break
+        if not new or (isinstance(obj, dict) and obj.get("isLastPage")): break
         time.sleep(.25)
     return posts
 

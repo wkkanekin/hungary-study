@@ -203,6 +203,7 @@
  <nav class="topNav" aria-label="メインメニュー">
 <a href="#basics-cards">基本ガイド</a>
 <a href="articles.html">留学ガイド・コラム</a>
+<a href="#note-hub">現役留学生のnote</a>
 <a href="#service">サービス・料金</a>
 <a href="#search">現役生を探す</a>
 <a href="about.html">運営者について</a>
@@ -322,6 +323,27 @@
   <nav class="seo-topics" aria-label="テーマ別の留学ガイド"><a href="guide-university-ranking.html">大学ランキングを比較する</a><a href="guide-hungary-cost-compare.html">家賃・都市別の物価を比較する</a><a href="guide-hungary-food-prices.html">食品・日用品の価格を確認する</a><a href="guide-hungary-safety.html">治安と生活の注意点を読む</a><a href="guide-hungary-d-visa.html">Dビザ・滞在許可を調べる</a><a href="guide-budapest-districts.html">ブダペストの住むエリアを探す</a></nav>
 
 </section>
+<section class="section" id="note-hub"><h2 class="secTitle">現役留学生のnote</h2><p class="introText">ハンガリーで学ぶ現役生が発信する、出願・住まい探し・留学生活の体験談。記事の続きは本人のnoteで読めます。</p><div id="topNoteCards" class="topNoteGrid" aria-live="polite"><p>記事を読み込み中です…</p></div><div class="sectionActions"><a class="btn primary" href="note.html">すべてのnote記事を見る ↗</a></div><style>
+.topNoteGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.topNoteCard{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e1e5eb;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 3px 12px #0000000a}
+.topNoteCard img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef2f5}
+.topNoteCardBody{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.topNoteCardMeta{font-size:13px;color:#536273}
+.topNoteCardTitle{font-size:17px;line-height:1.5;margin:0}
+.topNoteCardSummary{font-size:14px;line-height:1.7;color:#4a5564;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:720px){.topNoteGrid{grid-template-columns:1fr}}
+</style><script>
+(function(){
+const root=document.getElementById('topNoteCards');if(!root)return;
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data/note-posts.json?v='+Math.floor(Date.now()/3600000)).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{
+const posts=Array.isArray(data.posts)?data.posts.filter(p=>p.url&&p.title):[];
+if(!posts.length)throw Error('empty');
+for(let i=posts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[posts[i],posts[j]]=[posts[j],posts[i]]}
+root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtml(p.url)+'" target="_blank" rel="noopener noreferrer">'+(p.image?'<img loading="lazy" src="'+escapeHtml(p.image)+'" alt="">':'')+'<div class="topNoteCardBody"><span class="topNoteCardMeta">'+escapeHtml(p.author)+' · '+escapeHtml(p.date||'')+'</span><h3 class="topNoteCardTitle">'+escapeHtml(p.title)+'</h3><p class="topNoteCardSummary">'+escapeHtml(p.summary||'')+'</p><span>noteで続きを読む ↗</span></div></a>').join('');
+}).catch(()=>{root.innerHTML='<p>note一覧から執筆者のnoteをご覧いただけます。</p>'});
+})();
+</script></section>
 <section class="section" id="articles"><span id="columns"></span>
 <h2 class="secTitle">留学ガイド・現役生コラム</h2>
 <div id="homeArticleList" class="dailyGuideGrid" aria-label="おすすめ記事"><a class="dailyGuideCard articleLinkCard" href="guide-hungary-living-cost.html"><img class="dailyGuideImg" src="images/universities/corvinus-guide-2.jpg" alt="ハンガリー留学の生活費｜大学公式データで6都市を比較" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-25">2026-10-25</time></div><h3 class="dailyGuideCardTitle">ハンガリー留学の生活費｜大学公式データで6都市を比較</h3><p class="dailyGuideCardDesc">ハンガリー留学には毎月いくら必要？ブダペストやデブレツェンなど6都市の住居費と、大学が公表する生活費を日本円で分かりやすく紹介します。</p><span class="btn dailyGuideBtn">記事を読む</span></a><a class="dailyGuideCard articleLinkCard" href="column-yugo-values-growth.html"><img class="dailyGuideImg" src="images/columns/okada-16-study-desk-01.jpg" alt="「海外で働きたい」から「日本最高！」へ？ハンガリー留学で変わった僕の価値観とリアルな成長【デブレツェン大学CS専攻】" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">現役生コラム</span><time class="dailyGuideDate" datetime="2026-10-24">2026-10-24</time></div><h3 class="dailyGuideCardTitle">「海外で働きたい」から「日本最高！」へ？ハンガリー留学で変わった僕の価値観とリアルな成長【デブレツェン大学CS専攻】</h3><p class="dailyGuideCardDesc">ハンガリー留学で変わった価値観と、変わらなかった生活習慣。デブレツェン大学のユウゴが、自己管理、日本への思い、自分の軸について本音で語ります。</p><span class="btn dailyGuideBtn">記事を読む</span></a><a class="dailyGuideCard articleLinkCard" href="guide-erasmus-mundus.html"><img class="dailyGuideImg" src="images/erasmus-mundus/ppke-campus.webp" alt="Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-17">2026-10-17</time></div><h3 class="dailyGuideCardTitle">Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集</h3><p class="dailyGuideCardDesc">共同修士の月額給付、選考実績、日本からの採用統計、SHとの併用と参加課程を公式資料で確認。</p><span class="btn dailyGuideBtn">記事を読む</span></a></div>

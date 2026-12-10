@@ -40,6 +40,7 @@
 <a href="basics.html">留学ガイド</a>
 <a href="universities.html">大学ガイド</a>
 <a href="#rankings">大学ランキング</a>
+<a href="#note-hub">現役留学生のnote</a>
 <a href="#voices">現役生コラム</a>
 <a href="#faq">FAQ</a>
 <a href="#contact">問い合わせ</a>
@@ -109,6 +110,27 @@
 <ul><li><a href="https://www.topuniversities.com/world-university-rankings?countries=pl">QS世界大学ランキング（ポーランド）</a></li><li><a href="https://www.timeshighereducation.com/student/best-universities/best-universities-poland">THE ポーランドの大学ランキング</a></li></ul>
 </div>
 </section>
+<section class="section" id="note-hub"><h2 class="secTitle">現役留学生のnote</h2><p class="introText">ポーランドで学ぶ現役生が発信する、出願・住まい探し・留学生活の体験談。記事の続きは本人のnoteで読めます。</p><div id="topNoteCards" class="topNoteGrid" aria-live="polite"><p>記事を読み込み中です…</p></div><div class="sectionActions"><a class="btn primary" href="note.html">すべてのnote記事を見る ↗</a></div><style>
+.topNoteGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.topNoteCard{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e1e5eb;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 3px 12px #0000000a}
+.topNoteCard img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef2f5}
+.topNoteCardBody{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.topNoteCardMeta{font-size:13px;color:#536273}
+.topNoteCardTitle{font-size:17px;line-height:1.5;margin:0}
+.topNoteCardSummary{font-size:14px;line-height:1.7;color:#4a5564;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:720px){.topNoteGrid{grid-template-columns:1fr}}
+</style><script>
+(function(){
+const root=document.getElementById('topNoteCards');if(!root)return;
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data/note-posts.json?v='+Math.floor(Date.now()/3600000)).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{
+const posts=Array.isArray(data.posts)?data.posts.filter(p=>p.url&&p.title):[];
+if(!posts.length)throw Error('empty');
+for(let i=posts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[posts[i],posts[j]]=[posts[j],posts[i]]}
+root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtml(p.url)+'" target="_blank" rel="noopener noreferrer">'+(p.image?'<img loading="lazy" src="'+escapeHtml(p.image)+'" alt="">':'')+'<div class="topNoteCardBody"><span class="topNoteCardMeta">'+escapeHtml(p.author)+' · '+escapeHtml(p.date||'')+'</span><h3 class="topNoteCardTitle">'+escapeHtml(p.title)+'</h3><p class="topNoteCardSummary">'+escapeHtml(p.summary||'')+'</p><span>noteで続きを読む ↗</span></div></a>').join('');
+}).catch(()=>{root.innerHTML='<p>note一覧から執筆者のnoteをご覧いただけます。</p>'});
+})();
+</script></section>
 <section class="section" id="voices">
 <h2 class="secTitle">現役生コラム・動画</h2>
 <div class="card preparingNotice">ポーランドでの授業や生活、留学準備の体験談を掲載する予定です。</div>

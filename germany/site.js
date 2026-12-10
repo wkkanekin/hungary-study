@@ -72,9 +72,33 @@
   }
   const form = document.getElementById('arrivalForm');
   if (form) {
-    const select = document.getElementById('lineStudent'), plan = document.getElementById('linePlan');
-    consultingStudents.forEach(s => select.add(new Option(s.name, s.id)));
-    if (consultingStudents.some(s => s.id === id)) select.value = id;
+    const choices = document.getElementById('lineStudentChoices');
+    const plan = document.getElementById('linePlan');
+    const selectedId = consultingStudents.find(student => student.id === id)?.id ?? consultingStudents[0]?.id;
+    consultingStudents.forEach(student => {
+      const label = document.createElement('label');
+      label.className = 'lineStudentChoice';
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'student';
+      input.value = student.id;
+      input.required = true;
+      input.defaultChecked = student.id === selectedId;
+
+      const photo = document.createElement('img');
+      photo.className = 'lineStudentAvatar';
+      photo.src = 'images/' + student.photo;
+      photo.alt = '';
+      photo.width = 28;
+      photo.height = 28;
+      photo.loading = 'lazy';
+
+      const name = document.createElement('span');
+      name.textContent = student.name;
+      label.append(input, photo, name);
+      choices.append(label);
+    });
     const email = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(config.lineApplicationEmail || '') ? config.lineApplicationEmail : '';
     const external = https(config.lineApplicationUrl);
     const friend = https(config.lineFriendUrl, ['line.me', 'www.line.me', 'lin.ee']);
@@ -86,11 +110,13 @@
     const add = document.getElementById('lineFriend'); add.hidden = !friend;
     if (friend) add.href = friend;
     function update() {
-      const s = byId.get(select.value), days = plan.value === '10' ? 10 : 30, amount = days === 10 ? 5000 : 15000;
+      const s = byId.get(choices.querySelector('input:checked')?.value);
+      if (!s) return;
+      const days = plan.value === '10' ? 10 : 30, amount = days === 10 ? 5000 : 15000;
       document.getElementById('lineSummary').textContent = s.name + 'さん / ' + days + '日間 / ' + amount.toLocaleString('ja-JP') + '円';
       document.getElementById('lineProfileLink').href = 'index.html#student-' + s.id;
     }
-    select.addEventListener('change', update); plan.addEventListener('change', update); update();
+    choices.addEventListener('change', update); plan.addEventListener('change', update); update();
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!email || !form.reportValidity()) return;

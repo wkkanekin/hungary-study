@@ -1,45 +1,45 @@
 {
-  "attemptedOn": "2026-12-09",
+  "attemptedOn": "2026-12-10",
   "sources": [
     {
       "name": "在日イタリア大使館",
       "endpoint": "https://ambtokyo.esteri.it/ja/news/dall_ambasciata/",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "Universitaly",
       "endpoint": "https://www.universitaly.it/it/studenti-stranieri",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "イタリア外務・国際協力省",
       "endpoint": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "在日イタリア大使館",
       "endpoint": "https://ambtokyo.esteri.it/ja/italia-e-giappone/cooperazione-culturale/studiare-in-italia-e-in-giappone/",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "ミラノ工科大学",
       "endpoint": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "パドヴァ大学",
       "endpoint": "https://www.unipd.it/en/studiare-inglese-come-fare-domanda",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "JASSO",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     },
     {
       "name": "JASSO",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
-      "checkedOn": "2026-12-09"
+      "checkedOn": "2026-12-10"
     }
   ]
 }

@@ -5,8 +5,8 @@
 .articleLinkCard .dailyGuideCategory{white-space:nowrap}
 .articleLinkCard .dailyGuideCardTop{flex-wrap:wrap}
 .articleLinkCard .dailyGuideCardTitle{overflow-wrap:anywhere}
-#articles .dailyGuideGrid{margin-top:24px}
-#articles .sectionActions{display:flex;justify-content:center;margin-top:24px}
+.homeArticleSection .dailyGuideGrid{margin-top:24px}
+.homeArticleSection .sectionActions{display:flex;justify-content:center;margin-top:24px}
 .hungaryHero .heroCatch{font-size:clamp(23px,2.7vw,32px);line-height:1.65;margin:20px auto 12px;max-width:900px;color:#081f50;letter-spacing:0}
 .hungaryHero .heroSubtitle{font-size:clamp(17px,1.9vw,22px);line-height:1.75;max-width:790px;margin:0 auto 18px}
 .hungaryHero .heroLead{text-align:left;line-height:1.85;font-weight:500}
@@ -52,8 +52,8 @@ html body .countryNav{
  .catalogueHeader{padding:22px 16px}
 }
 .hungaryHero .heroCatch,.hungaryHero .heroSubtitle{text-wrap:balance}
-#basics-cards,#articles,#search,#service,#faq,#contact{scroll-margin-top:180px}
-@media(max-width:720px){#basics-cards,#articles,#search,#service,#faq,#contact{scroll-margin-top:16px}}
+#basics-cards,#articles,#columns,#search,#service,#faq,#contact{scroll-margin-top:180px}
+@media(max-width:720px){#basics-cards,#articles,#columns,#search,#service,#faq,#contact{scroll-margin-top:16px}}
 /* Keep the four menu buttons equal even when shared styles load later. */
 html body .topBar .topBarInner .topNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:64px;gap:10px;flex:1 1 100%;width:100%}
 html body .topBar .topBarInner .topNav>a{width:100%;height:100%;min-width:0;margin:0;padding:8px 10px;box-sizing:border-box;font-size:14px;line-height:1.5}

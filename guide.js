@@ -9,8 +9,7 @@
     "大学",
     "出願準備",
     "生活情報",
-    "体験談",
-    "コラム"
+    "体験談"
   ];
 
   const state = {
@@ -245,6 +244,7 @@
     }
 
     state.articles = data
+      .filter(article => article.comingSoon !== true && article.category !== "コラム")
       .map(normalizeArticle)
       .filter(articleIsUsable);
   }

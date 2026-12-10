@@ -44,7 +44,7 @@
 <meta name="twitter:image" content="https://hungarystudy.org/images/ogp-guide-new.png" />  <!-- CSS -->
 
  <link rel="stylesheet" href="style.css?flag-size=20261206-18px" />
-<link rel="stylesheet" href="articles.css?v=20261108-menu" />
+<link rel="stylesheet" href="articles.css?v=20261210-split" />
 <link rel="stylesheet" href="student-reviews.css" />
 <link rel="stylesheet" href="updates.css?v=20261019-red-new" />
 <link rel="stylesheet" href="consultation-flow.css?v=20261010" />
@@ -112,8 +112,8 @@
     {
       "@type": "SiteNavigationElement",
       "position": 2,
-      "name": "留学ガイド・コラム",
-      "url": "https://hungarystudy.org/articles.html"
+      "name": "留学ガイド",
+      "url": "https://hungarystudy.org/guide.html"
     },
     {
       "@type": "SiteNavigationElement",
@@ -197,7 +197,7 @@
   <p>英語で学べる大学の選び方から、奨学金、出願・英語学習、生活費まで。大学の公式情報と現役留学生のコラムをもとに、進学準備から現地生活までの疑問を解消します。</p>
 </div>
 <div class="heroTopics" aria-label="留学ガイドのテーマ"><span><a href="basics-university.html">大学の選び方</a></span><span><a href="basics-scholarship.html">奨学金</a></span><span><a href="guide-hungary-living-cost.html">生活費・家賃</a></span><span><a href="column.html">授業・大学生活</a></span></div>
-<div class="heroActions"><a class="btn primary" href="articles.html">留学ガイド・コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div>
+<div class="heroActions"><a class="btn primary" href="guide.html">留学ガイドを見る</a><a class="btn whiteBtn" href="column.html">現役生コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div>
       </div>
       <p class="heroFoot">留学を、一部の人の特別なものにしない。</p>
     </header>
@@ -210,6 +210,7 @@
 <a href="#students">現役生一覧</a>
 <a href="#service">サービス・料金</a>
 <a href="#youtube">最新動画</a>
+<a href="guide.html">留学ガイド</a>
 <a href="column.html">現役生コラム</a>
 <a href="note.html">現役留学生のnote</a>
 <a href="#basics-cards">ハンガリー留学の全体像</a>
@@ -355,10 +356,23 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
 }).catch(()=>{root.innerHTML='<p>note一覧から執筆者のnoteをご覧いただけます。</p>'});
 })();
 </script></section>
-<section class="section" id="articles"><span id="columns"></span>
-<h2 class="secTitle">留学ガイド・現役生コラム</h2>
-<div id="homeArticleList" class="dailyGuideGrid" aria-label="おすすめ記事"><a class="dailyGuideCard articleLinkCard" href="guide-hungary-living-cost.html"><img class="dailyGuideImg" src="images/universities/corvinus-guide-2.jpg" alt="ハンガリー留学の生活費｜大学公式データで6都市を比較" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-25">2026-10-25</time></div><h3 class="dailyGuideCardTitle">ハンガリー留学の生活費｜大学公式データで6都市を比較</h3><p class="dailyGuideCardDesc">ハンガリー留学には毎月いくら必要？ブダペストやデブレツェンなど6都市の住居費と、大学が公表する生活費を日本円で分かりやすく紹介します。</p><span class="btn dailyGuideBtn">記事を読む</span></a><a class="dailyGuideCard articleLinkCard" href="column-yugo-values-growth.html"><img class="dailyGuideImg" src="images/columns/okada-16-study-desk-01.jpg" alt="「海外で働きたい」から「日本最高！」へ？ハンガリー留学で変わった僕の価値観とリアルな成長【デブレツェン大学CS専攻】" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">現役生コラム</span><time class="dailyGuideDate" datetime="2026-10-24">2026-10-24</time></div><h3 class="dailyGuideCardTitle">「海外で働きたい」から「日本最高！」へ？ハンガリー留学で変わった僕の価値観とリアルな成長【デブレツェン大学CS専攻】</h3><p class="dailyGuideCardDesc">ハンガリー留学で変わった価値観と、変わらなかった生活習慣。デブレツェン大学のユウゴが、自己管理、日本への思い、自分の軸について本音で語ります。</p><span class="btn dailyGuideBtn">記事を読む</span></a><a class="dailyGuideCard articleLinkCard" href="guide-erasmus-mundus.html"><img class="dailyGuideImg" src="images/erasmus-mundus/ppke-campus.webp" alt="Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集" loading="lazy"/><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-17">2026-10-17</time></div><h3 class="dailyGuideCardTitle">Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集</h3><p class="dailyGuideCardDesc">共同修士の月額給付、選考実績、日本からの採用統計、SHとの併用と参加課程を公式資料で確認。</p><span class="btn dailyGuideBtn">記事を読む</span></a></div>
-<div class="sectionActions"><a class="btn primary" href="articles.html">すべての記事を見る</a></div>
+<section class="section homeArticleSection" id="articles">
+<h2 class="secTitle">留学ガイド</h2>
+<div id="homeGuideList" class="dailyGuideGrid" aria-label="留学ガイドの記事">
+<a class="dailyGuideCard articleLinkCard" href="guide-stipendium-hungaricum-2027.html"><img class="dailyGuideImg" src="images/scholarship-university/mate-campus.webp" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-12-06">2026-12-06</time></div><h3 class="dailyGuideCardTitle">ハンガリー政府奨学金、なぜ今年は募集が始まらないの？</h3><p class="dailyGuideCardDesc">例年より募集開始が遅く、不安な方へ。運営元・4大学の案内と、今できる準備を短くまとめました。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+<a class="dailyGuideCard articleLinkCard" href="guide-hungary-living-cost.html"><img class="dailyGuideImg" src="images/universities/corvinus-guide-2.jpg" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-25">2026-10-25</time></div><h3 class="dailyGuideCardTitle">ハンガリー留学の生活費｜大学公式データで6都市を比較</h3><p class="dailyGuideCardDesc">ハンガリー留学には毎月いくら必要？ブダペストやデブレツェンなど6都市の住居費と、大学が公表する生活費を日本円で分かりやすく紹介します。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+<a class="dailyGuideCard articleLinkCard" href="guide-erasmus-mundus.html"><img class="dailyGuideImg" src="images/erasmus-mundus/ppke-campus.webp" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">留学ガイド</span><time class="dailyGuideDate" datetime="2026-10-17">2026-10-17</time></div><h3 class="dailyGuideCardTitle">Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集</h3><p class="dailyGuideCardDesc">共同修士の月額給付、選考実績、日本からの採用統計、SHとの併用と参加課程を公式資料で確認。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+</div>
+<div class="sectionActions"><a class="btn primary" href="guide.html">留学ガイド一覧を見る</a></div>
+</section>
+<section class="section homeArticleSection" id="columns">
+<h2 class="secTitle">現役生コラム</h2>
+<div id="homeColumnList" class="dailyGuideGrid" aria-label="現役生コラムの記事">
+<a class="dailyGuideCard articleLinkCard" href="column-kaneko-venture-cup-chiba.html"><img class="dailyGuideImg" src="images/columns/kaneko-venture-cup-chiba-hero.jpg" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">現役生コラム</span><time class="dailyGuideDate" datetime="2026-12-10">2026-12-10</time></div><h3 class="dailyGuideCardTitle">ベンチャー・カップ CHIBAで優秀賞をいただきました</h3><p class="dailyGuideCardDesc">地元・千葉での受賞と、ハンガリー留学ラボを始めたきっかけ。大学院に通いながら活動を続けるカネコが振り返ります。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+<a class="dailyGuideCard articleLinkCard" href="column-yugo-mobile-sim.html"><img class="dailyGuideImg" src="images/columns/okada-20-airport-smartphone-04.jpg" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">現役生コラム</span><time class="dailyGuideDate" datetime="2026-11-23">2026-11-23</time></div><h3 class="dailyGuideCardTitle">ハンガリー留学のスマホ・SIM事情！渡航初日のネット確保から月800円の通信費まで徹底解説【デブレツェン大学CS専攻】</h3><p class="dailyGuideCardDesc">デブレツェン大学のユウゴが、渡航初日のeSIM、OneのプリペイドSIM、日本の電話番号保管と一時帰国時の通信を体験から紹介します。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+<a class="dailyGuideCard articleLinkCard" href="column-yugo-class-style.html"><img class="dailyGuideImg" src="images/columns/okada-19-lecture-hall-01.jpg" alt="" loading="lazy"><div class="dailyGuideCardTop"><span class="dailyGuideCategory">現役生コラム</span><time class="dailyGuideDate" datetime="2026-11-16">2026-11-16</time></div><h3 class="dailyGuideCardTitle">日本の大学とここが違う！ハンガリーの「授業スタイル」と教科書代0円のリアル【デブレツェン大学CS専攻】</h3><p class="dailyGuideCardDesc">デブレツェン大学CS専攻のユウゴが、講義と演習、出席ルール、TAへの質問、教科書を買わずに学んだ体験を紹介します。</p><span class="btn dailyGuideBtn">記事を読む</span></a>
+</div>
+<div class="sectionActions"><a class="btn primary" href="column.html">現役生コラム一覧を見る</a></div>
 </section>
 <section class="section" id="service"><h2 class="secTitle">サービス・料金</h2><p class="introText">出願準備・語学学習・大学生活・住居探し。<br/>それぞれの現役学生が経験したハンガリー留学のリアルを、ZoomやLINEで相談できます。</p><div class="grid3 pricingGrid"><div class="infoCard zoomCard"><h3>オンラインZoom面談</h3><p class="big">25 USD</p><p class="yenEstimate">約3,800円</p><p class="small">1回40分</p><p class="planDescription">出願や現地生活の疑問を、現役学生と直接話して整理できます。</p></div><div class="infoCard lineCard"><h3>現役生LINE相談</h3><div class="linePricePlans"><div><p class="planLabel">お試し10日間</p><p class="big">5,000円</p></div><div><p class="planLabel">通常30日間</p><p class="big">15,000円</p></div></div><p class="planDescription">現役学生1名と、期間中LINEでじっくり相談できます。</p></div></div><div class="sectionActions"><a class="btn primary" href="#students">相談する現役学生を選ぶ</a></div><p class="priceNote">Zoom面談の円換算額は、為替レートやカード会社によって変わります。</p></section>
 
@@ -977,7 +991,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
   <script src="updates.js?v=20261014-video-news" defer></script>
 
   <script src="student-reviews.js"></script>
-<script src="articles.js?v=20261029" defer></script>
+<script src="articles.js?v=20261210-split" defer></script>
 
 <script src="/lala-language-banner.js?v=20261206" defer></script>
 </body>

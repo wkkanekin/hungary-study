@@ -1,60 +1,60 @@
 {
-  "attemptedOn": "2026-12-10",
+  "attemptedOn": "2026-12-11",
   "sources": [
     {
       "name": "ポーランド学術交流庁（NAWA）",
       "endpoint": "https://nawa.gov.pl/en/nawa/news",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "在日ポーランド大使館",
       "endpoint": "https://www.gov.pl/web/nippon/News",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "ワルシャワ工科大学",
       "endpoint": "https://eng.pw.edu.pl/engpw/News",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "ポーランド学術交流庁（NAWA）",
       "endpoint": "https://nawa.gov.pl/en/students/foreign-students/poland-my-first-choice-programme/about-the-programme",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "在日ポーランド大使館",
       "endpoint": "https://www.gov.pl/web/nippon/d-type-national-visa",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "グダニスク工科大学",
       "endpoint": "https://pg.edu.pl/en/admission/master-studies/dates-and-deadlines",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "ヴロツワフ工科大学",
       "endpoint": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/master-studies/",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "ヤギェウォ大学",
       "endpoint": "https://rekrutacja.uj.edu.pl/en/admissions-in-english",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "SGHワルシャワ経済大学",
       "endpoint": "https://www.sgh.waw.pl/en/sgh-admissions-20262027",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "JASSO",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     },
     {
       "name": "JASSO",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/",
-      "checkedOn": "2026-12-10"
+      "checkedOn": "2026-12-11"
     }
   ]
 }

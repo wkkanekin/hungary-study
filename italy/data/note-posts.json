@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-10T09:19:07.991357+00:00",
+  "updatedAt": "2026-12-11T11:08:18.233241+00:00",
   "posts": [
+    {
+      "authorId": "daisuke",
+      "author": "Daisuke",
+      "title": "【近況報告】フランス・パリから読者の皆様へ",
+      "date": "2026-12-10",
+      "summary": "親愛なる読者の皆様、VIATORE-旅人です。 現在私はフランスのパリ郊外、ボーヴェの空港にいます。 現地時間は10：55分。天気は冬のフランス北部らしくどんよりと重々しい曇り空。今年はヨーロッパも暖冬なのか、例年よりかなり気温が高いですね。いつもなら痺れる寒さなのですが。 これから飛行機でイタリアのボローニャ空港へ、そこから電車でフィレンツェに向かいます。",
+      "image": "https://assets.st-note.com/production/uploads/images/347576340/rectangle_large_type_2_6f32eeaf94178187d2b709c9afa28098.jpeg?fit=bounds&quality=85&width=1280",
+      "url": "https://note.com/sane_hawk5436/n/nb9c6f993a47c"
+    },
     {
       "authorId": "daisuke",
       "author": "Daisuke",

@@ -60,8 +60,34 @@
     <style>
       :host{display:block;margin:16px 0;min-width:0;color:#133f38;font:16px/1.65 system-ui,sans-serif}
       *{box-sizing:border-box}details{border-radius:16px;background:#f2f7f4;overflow:hidden;border:1px solid #d0dfd6}
-      summary{cursor:pointer;background:#133f38;color:white;padding:14px 20px;font-weight:700}
-      strong{color:#ffdb93;font-size:1.3em}small{display:block;font-size:13px}
+      :host{container-type:inline-size}
+      summary{cursor:pointer;list-style:none;color:#fff;background:radial-gradient(ellipse at 85% 150%,#25538a,transparent 62%),#0b2350}
+      summary::-webkit-details-marker{display:none}
+      .offer{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5cqw,88px);padding:26px 4%;line-height:1.4}
+      .ticket{position:relative;background:#ffda80;color:#10264d;border-radius:12px;padding:12px 24px;font-weight:900;white-space:nowrap;line-height:1;font-size:clamp(26px,3cqw,46px);transform:rotate(-3deg)}
+      .ticket:before,.ticket:after{content:"";position:absolute;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#0b2350}
+      .ticket:before{left:-9px}.ticket:after{right:-9px}
+      .ticket strong{font-size:1.85em;letter-spacing:-.06em}
+      .offer-title{display:block;font-weight:800;font-size:clamp(23px,2.6cqw,38px)}
+      .until{color:#ffde94;font-weight:bold;font-size:16px}
+      .offer small{display:block;color:#e2ebfa;font-size:13px;margin-top:5px}
+      .action{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:40px;background:white;color:#10264d;padding:15px 23px;font-weight:700;white-space:nowrap}
+      .action:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+      summary:hover .action{background:#ffdf97}
+      summary:focus-visible{outline:3px solid #ffc84c;outline-offset:-5px}
+      details[open] .action:after{transform:translateY(2px) rotate(225deg)}
+      details[open] .open-label,details:not([open]) .close-label{display:none}
+      @container (max-width:850px){
+        .offer{display:grid;grid-template-columns:auto 1fr;gap:18px 14px;padding:20px 16px}
+        .ticket{font-size:18px;padding:12px 14px;text-align:center}
+        .offer-title{font-size:18px;text-wrap:balance}
+        .until{font-size:13px}.offer small{font-size:12px}
+        .action{grid-column:1/-1;padding:11px;font-size:15px}
+      }
+      @container (max-width:360px){
+        .offer{grid-template-columns:1fr;text-align:center;gap:12px}
+        .ticket{justify-self:center;font-size:22px}
+      }
       section{padding:16px 20px}section+section{border-top:1px solid #ceddd4}
       h3{margin:0 0 6px;font-size:18px}a{color:#116152;font-weight:700}
       select,input,button{font:inherit;border:1px solid #a6bfb6;border-radius:8px;background:white;color:inherit;padding:9px;width:100%;margin:5px 0}
@@ -70,8 +96,17 @@
       code{font:bold 22px monospace;user-select:all}p{margin:6px 0}
     </style>
     <details>
-      <summary>LINE・Zoom 個別相談　<strong>10％OFF</strong>　割引の利用方法を見る
-      <small>2027年3月31日まで ｜ 他の割引・クーポン・優待との併用不可</small></summary>
+      <summary>
+        <span class="offer">
+          <span class="ticket"><strong>10</strong>% OFF</span>
+          <span>
+            <span class="until">2027年3月31日まで</span>
+            <span class="offer-title">LINE・Zoom 個別相談</span>
+            <small>他の割引・クーポン・優待との併用不可</small>
+          </span>
+          <span class="action"><span class="open-label">割引の利用方法を見る</span><span class="close-label">閉じる</span></span>
+        </span>
+      </summary>
       <section><h3>LINE相談 ｜ 全担当者が対象</h3>
       <p>お申し込み時に「10％OFFキャンペーンを見ました」にチェックを入れてください。</p>
       <a href="arrival-support.html">LINE相談を申し込む →</a></section>

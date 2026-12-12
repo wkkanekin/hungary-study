@@ -28,7 +28,44 @@
     return box;
   }
   function addScheduleHelp() {
-    document.querySelector("#students .studentListHeader, #students > h2")?.after(scheduleHelp(script.dataset.country));
+    const section = document.querySelector("#students");
+    if (!section) return;
+    const header = section.querySelector(".studentListHeader");
+    const bar = section.querySelector(".studentFilterBar");
+    const reset = section.querySelector("#showAllStudents, #clearStudentFilter");
+    const style = document.createElement("style");
+    style.textContent = `
+      #students #showAllStudents,#students #clearStudentFilter,
+      #students .studentFilterBar:has(#clearStudentFilter[hidden]){display:none!important}
+      #students .labCountRow{display:flex;justify-content:center;margin:12px auto 16px}
+      #students .labCount{display:inline-flex;align-items:center;justify-content:center;background:#e9efff;border:1px solid #bbceff;color:#123fa1;font:700 16px/1.5 system-ui,sans-serif;padding:12px 16px;border-radius:999px;box-shadow:none}
+      #students button.labCount{cursor:pointer}
+      #students .labCount:hover{background:#dfe9ff}
+    `;
+    section.append(style);
+    const old = section.querySelector("#hitCount");
+    const badge = document.createElement(reset ? "button" : "span");
+    badge.className = "labCount";
+    if (reset) {
+      badge.type = "button";
+      badge.title = "現役生を全員表示";
+      badge.addEventListener("click", () => reset.click());
+    }
+    if (old) {
+      old.hidden = true;
+      old.style.display = "none";
+      old.before(badge);
+      const sync = () => { badge.textContent = old.textContent.trim(); };
+      new MutationObserver(sync).observe(old,{childList:true,subtree:true,characterData:true});
+      sync();
+    } else {
+      const row = document.createElement("div");
+      row.className = "labCountRow";
+      row.append(badge);
+      section.querySelector("h2").after(row);
+      badge.textContent = "全学生：" + section.querySelectorAll(".memberGrid .studentCard").length + "名";
+    }
+    (header || bar || badge.parentElement).after(scheduleHelp(script.dataset.country));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addScheduleHelp, {once:true});
   else addScheduleHelp();

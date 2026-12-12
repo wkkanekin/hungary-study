@@ -166,4 +166,29 @@
     }
   };
   filter();
+
+  function announceOffer() {
+    const pinned = document.querySelector("#updates .awardPinned, #news .awardPinned");
+    if (!pinned || !active()) return;
+    const notice = document.createElement("article");
+    notice.className = "card";
+    notice.style.cssText = "padding:16px 20px;margin:16px 0;border-left:5px solid #dda329;background:#fff9e9;color:#10264d;line-height:1.7";
+    notice.innerHTML = `
+      <time datetime="2026-12-13" style="font-size:14px">2026-12-13 / お知らせ</time>
+      <strong style="display:block;font-size:1.15em;margin:4px 0">【期間限定】現役留学生とのLINE・Zoom個別相談が10％OFF</strong>
+      <p style="margin:4px 0">2027年3月31日まで、全4か国が対象です。LINE相談はお申し込み時に「10％OFFキャンペーンを見ました」にチェックを入れてください。Zoom相談は現役生ごとの割引コードをコピーし、予約時に入力してください。</p>
+      <small style="display:block;margin-bottom:6px">他の割引・クーポン・優待との併用はできません。</small>
+      <button type="button" style="font:inherit;font-weight:bold;text-decoration:underline;color:#164d42;background:transparent;border:none;padding:4px 0;cursor:pointer">割引の利用方法とZoomの割引コードを見る ↑</button>`;
+    if (Date.now() < Date.parse("2026-12-20T00:00:00+09:00")) {
+      notice.querySelector("time").insertAdjacentHTML("afterend", ' <b style="color:#bc2020;font-size:14px">NEW</b>');
+    }
+    notice.querySelector("button").onclick = () => {
+      root.querySelector("details").open = true;
+      root.querySelector("summary").focus({preventScroll:true});
+      host.scrollIntoView({block:"start"});
+    };
+    pinned.before(notice);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", announceOffer, {once:true});
+  else announceOffer();
 })();

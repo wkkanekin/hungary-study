@@ -15,7 +15,7 @@ if (suggested) suggested.checked = true;
 function selection() {
   const selected = students.filter(student => student.checked);
   const plan = plans.find(option => option.checked);
-  return { selected, plan, total: priceByPlan[plan.dataset.plan][selected.length] };
+  return { selected, plan, total: window.labOffer.price(priceByPlan[plan.dataset.plan][selected.length]) };
 }
 
 function update(event) {
@@ -60,6 +60,7 @@ form.addEventListener("submit", event => {
     ...selected.map(student => `・${student.value}`),
     "",
     `LINE相談プラン：${plan.value}`,
+    ...window.labOffer.note(),
     `合計金額：${yen.format(total)}`,
     "",
     "相談したい内容",

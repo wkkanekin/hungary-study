@@ -68,11 +68,13 @@
       .ticket:before,.ticket:after{content:"";position:absolute;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#0b2350}
       .ticket:before{left:-9px}.ticket:after{right:-9px}
       .ticket strong{font-size:1.85em;letter-spacing:-.06em}
-      .offer-title{display:block;font-weight:800;font-size:clamp(23px,2.6cqw,38px)}
+      .offer-title{display:flex;align-items:center;flex-wrap:wrap;gap:.15em .45em;font-weight:800;font-size:clamp(23px,2.6cqw,38px)}
       .until{color:#ffde94;font-weight:bold;font-size:16px}
       .offer small{display:block;color:#e2ebfa;font-size:13px;margin-top:5px}
       .action{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:40px;background:white;color:#10264d;padding:15px 23px;font-weight:700;white-space:nowrap}
       .action:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+      .channels{display:inline-flex;align-items:center;white-space:nowrap}
+      .channels svg{width:1.23em;height:1.23em;margin-right:.26em}
       summary:hover .action{background:#ffdf97}
       summary:focus-visible{outline:3px solid #ffc84c;outline-offset:-5px}
       details[open] .action:after{transform:translateY(2px) rotate(225deg)}
@@ -84,7 +86,8 @@
         .until{font-size:13px}.offer small{font-size:12px}
         .action{grid-column:1/-1;padding:11px;font-size:15px}
       }
-      @container (max-width:360px){
+      @container (max-width:410px){
+        .offer-title{justify-content:center}
         .offer{grid-template-columns:1fr;text-align:center;gap:12px}
         .ticket{justify-self:center;font-size:22px}
       }
@@ -101,7 +104,7 @@
           <span class="ticket"><strong>10</strong>% OFF</span>
           <span>
             <span class="until">2027年3月31日まで</span>
-            <span class="offer-title">LINE・Zoom 個別相談</span>
+            <span class="offer-title"><span class="channels"><svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#06c755"/><path fill="white" d="M28 14c0 5-6 10-13 14-1 .5 1-4 0-4.5C9 23 4 19 4 14a12 9.5 0 1 1 24 0Z"/><text x="16" y="16.7" text-anchor="middle" fill="#06b650" style="font:bold 8px Arial,sans-serif;letter-spacing:0">LINE</text></svg>LINE・<svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#287aff"/><path fill="white" d="M5 10h11q4 0 4 4v8H9q-4 0-4-4Zm17 4 5-4v12l-5-4Z"/></svg>Zoom</span> <span>個別相談</span></span>
             <small>他の割引・クーポン・優待との併用不可</small>
           </span>
           <span class="action"><span class="open-label">割引の利用方法を見る</span><span class="close-label">閉じる</span></span>

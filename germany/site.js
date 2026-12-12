@@ -112,16 +112,18 @@
     function update() {
       const s = byId.get(choices.querySelector('input:checked')?.value);
       if (!s) return;
-      const days = plan.value === '10' ? 10 : 30, amount = days === 10 ? 5000 : 15000;
+      const days = plan.value === '10' ? 10 : 30, amount = window.labOffer.price(days === 10 ? 5000 : 15000);
       document.getElementById('lineSummary').textContent = s.name + 'さん / ' + days + '日間 / ' + amount.toLocaleString('ja-JP') + '円';
       document.getElementById('lineProfileLink').href = 'index.html#student-' + s.id;
     }
+    form.querySelector('[name="campaign10"]')?.addEventListener('change', update);
+    form.addEventListener('input', () => { document.getElementById('mailResult').hidden = true; });
     choices.addEventListener('change', update); plan.addEventListener('change', update); update();
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!email || !form.reportValidity()) return;
       const values = new FormData(form);
-      const body = ['ドイツ留学ラボ LINE相談申込', document.getElementById('lineSummary').textContent,
+      const body = ['ドイツ留学ラボ LINE相談申込', ...window.labOffer.note(), document.getElementById('lineSummary').textContent,
         'お名前：' + values.get('name'), 'メール：' + values.get('email'), 'LINE表示名：' + values.get('lineName'),
         'LINE ID：' + (values.get('lineId') || '未設定・ID検索不可（別の追加方法の案内を希望）'),
         '相談内容：\n' + values.get('message'), '\n料金・開始日・支払方法・キャンセル条件の案内を希望します。'].join('\n');

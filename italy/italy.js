@@ -24,6 +24,7 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
     list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed','false'));
   }
   function filterStudents(u) {
+    map?.closePopup();
     selectedUniversity=u.id;
     cards.forEach(c => c.hidden=!u.studentIds.includes(c.id.replace('student-','')));
     const count=cards.filter(c=>!c.hidden).length;
@@ -36,7 +37,14 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
     $('students').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     status.focus({preventScroll:true});
   }
+  const panel=list.parentElement, layout=panel.parentElement;
+  const cityNames={};
+  const pins=[];
   function renderList() {
+    map?.closePopup();
+    layout.append(panel);
+    panel.hidden=!selectedCity&&!search.value.trim();
+    panel.scrollTop=0;
     list.replaceChildren();
     const query=normal(search.value.trim());
     const filtered=universities.filter(u => (!stateSelect.value || cities.get(u.cityId).state===stateSelect.value) && (!selectedCity || u.cityId===selectedCity) && (!query || normal(u.name+' '+cities.get(u.cityId).name).includes(query)));
@@ -50,7 +58,7 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
       $('recruitUniversity').textContent=selectedCity?cities.get(selectedCity).name+'エリアの大学':'検索条件に合う大学';
       $('studentRecruitment').dataset.university='';
     }
-    heading.textContent=selectedCity ? `${cities.get(selectedCity).name} の大学（${filtered.length}校）` : query ? `検索結果（${filtered.length}校）` : '都市を選んで大学を探す';
+    heading.textContent=selectedCity ? `${cityNames[cities.get(selectedCity).name]||cities.get(selectedCity).name} の大学（${filtered.length}校）` : query ? `検索結果（${filtered.length}校）` : '都市を選んで大学を探す';
     if (!selectedCity && !query) {const p=document.createElement('p');p.className='mapHint';p.textContent='地図の点、または都市のメニューから選んでください。大学名での検索もできます。';list.append(p);return;}
     if (!filtered.length) {const p=document.createElement('p');p.className='mapHint';p.textContent='収録データ内に該当する大学がありません。検索条件を変更してください。';list.append(p);}
     filtered.forEach(u=>{
@@ -78,7 +86,12 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
   }
   function selectCity(id) {
     selectedCity=id;search.value='';citySelect.value=id;resetStudents();renderList();
-    if(map && id) {const c=cities.get(id);markers.get(id).openTooltip();map.panTo([c.lat,c.lon]);}
+    if(map && id) {
+      const c=cities.get(id), width=Math.min(330,map.getContainer().clientWidth-58);
+      L.popup({className:'cityPopup',minWidth:width,maxWidth:width,autoPanPadding:[14,22],offset:[0,-10]})
+       .setLatLng([c.lat,c.lon]).setContent(panel).openOn(map);
+      panel.scrollTop=0;
+    }
   }
   stateSelect.addEventListener('change',()=>{selectedCity='';search.value='';resetStudents();updateCityOptions();updateMarkers();renderList();});
   citySelect.addEventListener('change',()=>selectCity(citySelect.value));
@@ -86,7 +99,7 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
   $('clearStudentFilter').addEventListener('click',resetStudents);
   $('resetMap').addEventListener('click',()=>{stateSelect.value='';selectedCity='';search.value='';resetStudents();updateCityOptions();updateMarkers();renderList();});
   if (window.L) {
-    map=L.map('italyMap',{scrollWheelZoom:false,minZoom:3,maxZoom:12});
+    map=L.map('italyMap',{scrollWheelZoom:false,zoomSnap:0.25,minZoom:3,maxZoom:12});
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
     window.ITALY_MAP?.addContext(map);
@@ -94,11 +107,46 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
       const studentCount=new Set(universities.filter(u=>u.cityId===c.id).flatMap(u=>u.studentIds)).size;
       const hasStudents=studentCount>0;
       const label=c.name+(hasStudents?` · 現役学生${studentCount}名`:'');
-      const m=L.marker([c.lat,c.lon],{title:label,alt:label,zIndexOffset:hasStudents?1000:0,icon:L.divIcon({className:'cityMarker'+(hasStudents?' hasStudents':''),html:hasStudents?'<span aria-hidden="true">'+studentCount+'</span>':'',iconSize:hasStudents?[24,24]:[10,10],iconAnchor:hasStudents?[12,12]:[5,5]})});
-      m.bindTooltip(label,{direction:'top',permanent:hasStudents,offset:[0,-12],className:hasStudents?'studentCityLabel':''});m.on('click',()=>selectCity(c.id));markers.set(c.id,m);
+      const m=L.marker([c.lat,c.lon],{title:label,alt:label,zIndexOffset:hasStudents?1000:0,icon:L.divIcon({className:'cityMarker'+(hasStudents?' hasStudents':''),html:hasStudents?'<span aria-hidden="true">'+studentCount+'</span>':'',iconSize:hasStudents?[24,24]:[14,14],iconAnchor:hasStudents?[12,12]:[7,7]})});
+      pins.push({marker:m,name:cityNames[c.name]||c.name,priority:hasStudents});
+      m.on('click',()=>selectCity(c.id));markers.set(c.id,m);
     });
     updateMarkers();
+    labelCities(map,pins);
   } else $('italyMap').textContent='地図を読み込めませんでした。都市メニューから大学を選べます。';
   updateCityOptions();renderList();resetStudents();
 })();
 
+
+function labelCities(map, pins) {
+ const items=pins.sort((a,b)=>Number(b.priority)-Number(a.priority));
+ function place(){
+  const size=map.getSize();
+  const visible=items.filter(p=>map.hasLayer(p.marker)).map(p=>{
+   const el=p.marker.getElement();
+   let tag=el.querySelector('.mapCityName');
+   if(!tag){tag=document.createElement('span');tag.className='mapCityName';tag.textContent=p.name;el.append(tag);}
+   tag.style.visibility='hidden';
+   const {x,y}=map.latLngToContainerPoint(p.marker.getLatLng());
+   return {tag,x,y,el,w:tag.offsetWidth};
+  });
+  const boxes=visible.map(({x,y,el})=>{const r=el.offsetWidth/2+2;return [x-r,y-r,x+r,y+r]});
+  boxes.push([0,0,50,86],[size.x-270,size.y-22,size.x,size.y]);
+  for(const {tag,x,y,el,w} of visible){
+   if(x<0||x>size.x||y<0||y>size.y)continue;
+   const r=el.clientWidth/2;
+   for(const [dx,dy] of [[16,-10],[-w-16,-10],[-w/2,-37],[-w/2,17],[10,-34],[-w-10,14],[-w-10,-34],[10,14]]){
+    const l=x+dx,t=y+dy;
+    if(l<2||l+w>size.x-2||t<2||t+20>size.y-2||boxes.some(([a,b,c,d])=>l<c+3&&l+w>a-3&&t<d+3&&t+20>b-3))continue;
+    boxes.push([l,t,l+w,t+20]);
+    Object.assign(tag.style,{left:(dx+r)+'px',top:(dy+r)+'px',visibility:'visible'});
+    break;
+   }
+  }
+ }
+ let frame;
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(place)}
+ map.on('moveend resize layeradd layerremove',schedule);
+ document.fonts?.ready.then(schedule);
+ schedule();
+}

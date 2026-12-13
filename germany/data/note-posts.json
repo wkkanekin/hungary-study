@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-12T11:13:50.661557+00:00",
+  "updatedAt": "2026-12-13T09:10:09.985563+00:00",
   "posts": [
+    {
+      "authorId": "momo",
+      "author": "もも",
+      "title": "みかん収穫バイトの感想",
+      "date": "2026-12-13",
+      "summary": "この１ヶ月、愛媛県のみかん農家さんでバイトをしました🍊 いわゆる、住み込みバイト、リゾバです。 ⭐︎仕事は基本、1日8時間。週1休み(畑仕事なので天気にかなり左右されます☔️) ⭐︎アルバイターは9人、その内5人でシェアハウス 仕事内容 ・畑作業: 朝8時に畑に行ってみかんをひたすら収穫🍊 メインの仕事！ みかんを丸カゴに入れていって、いっぱいになったら大き",
+      "image": "https://assets.st-note.com/production/uploads/images/348913987/rectangle_large_type_2_feb3e27261f35dfb979cb23382a3ec6d.jpeg?fit=bounds&quality=85&width=1280",
+      "url": "https://note.com/apt_tiger8396/n/n4d20b3aa7a4f"
+    },
     {
       "authorId": "mizu",
       "author": "Mizu",

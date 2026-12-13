@@ -1586,6 +1586,7 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  clearUniBtn.disabled = !enable;
  }
 
+ let activeCityMap;
  function renderUniversityList(city, list) {
  if (!uniListEl) return;
  if (mapHintEl) mapHintEl.style.display = "none";
@@ -1607,6 +1608,7 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  btn.textContent = u.name;
 
  btn.addEventListener("click", () => {
+ activeCityMap?.closePopup();
  setPickedUniversity(u.name);
  if (keywordInput) keywordInput.value = u.name;
  closeSuggest();
@@ -1621,6 +1623,12 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  }
 
  function clearUniversityFilter() {
+ activeCityMap?.closePopup();
+ if (activeCityMap && keywordInput && keywordInput.value===pickedUniversityName) {
+ keywordInput.value="";
+ keywordInput.dispatchEvent(new Event("input",{bubbles:true}));
+ closeSuggest();
+ }
  setPickedUniversity("");
  if (uniListEl) uniListEl.innerHTML = "";
  if (mapHintEl) mapHintEl.style.display = "block";
@@ -1650,7 +1658,13 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  if (mapStatusEl) mapStatusEl.textContent = "準備中…";
 
  const huMap = L.map("huMap", { scrollWheelZoom: false });
- huMap.setView([47.1625, 19.5033], 7);
+ const popupMode=mapEl.hasAttribute("data-city-popup");
+ const pins=[];
+ if(popupMode){
+ activeCityMap=huMap;
+ huMap.options.zoomSnap=0.25;
+ huMap.fitBounds(Object.values(cityCoords).map(c=>[c.lat,c.lng]),{padding:[36,48],maxZoom:8});
+ }else huMap.setView([47.1625, 19.5033], 7);
 
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
  attribution: "&copy; OpenStreetMap contributors",
@@ -1664,6 +1678,21 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  const c = cityCoords[city];
  if (!c) return;
 
+ if(popupMode){
+ const pin=L.marker([c.lat,c.lng],{title:city,icon:L.divIcon({className:"cityDot",iconSize:[18,18],html:"<span></span>"})}).addTo(huMap);
+ const label=pin.getElement().firstChild;
+ label.textContent=city;
+ pins.push({pin,label});
+ pin.on("click",()=>{
+ renderUniversityList(city,list);
+ const width=Math.min(310,mapEl.clientWidth-58);
+ L.popup({minWidth:width,maxWidth:width,autoPanPadding:[14,22],offset:[0,-6]})
+ .setLatLng(pin.getLatLng()).setContent(uniListEl).openOn(huMap);
+ L.DomEvent.disableScrollPropagation(uniListEl);
+ });
+ cityCount++;
+ return;
+ }
  const marker = L.circleMarker([c.lat, c.lng], {
  radius: 8,
  weight: 2,
@@ -1683,6 +1712,29 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  cityCount++;
  });
 
+ if(popupMode){
+ function arrangeLabels(){
+ const size=huMap.getSize();
+ const pts=pins.map(({pin})=>huMap.latLngToContainerPoint(pin.getLatLng()));
+ const occupied=pts.map(({x,y})=>[x-11,y-11,x+11,y+11]);
+ occupied.push([0,0,50,86],[size.x-250,size.y-19,size.x,size.y]);
+ pins.forEach(({label},i)=>{
+ const {x,y}=pts[i];
+ label.style.visibility="hidden";
+ const w=label.offsetWidth;
+ for(const [dx,dy] of [[13,-10],[-w-13,-10],[-w/2,-34],[-w/2,14],[8,-32],[-w-8,12],[-w-8,-32],[8,12]]){
+ const l=x+dx,t=y+dy,r=l+w,b=t+20;
+ if(l<2||r>size.x-2||t<2||b>size.y-2||occupied.some(([a,c,d,e])=>l<d+2&&r>a-2&&t<e+2&&b>c-2))continue;
+ occupied.push([l,t,r,b]);
+ Object.assign(label.style,{left:(dx+7)+"px",top:(dy+7)+"px",visibility:"visible"});
+ break;
+ }
+ });
+ }
+ huMap.on("moveend resize",arrangeLabels);
+ arrangeLabels();
+ document.fonts?.ready.then(arrangeLabels);
+ }
  if (mapCountsEl) {
  mapCountsEl.style.display = "inline-flex";
  mapCountsEl.textContent = `都市：${cityCount} / 大学：${universities.length}`;

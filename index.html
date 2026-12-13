@@ -350,7 +350,7 @@
 const root=document.getElementById('topNoteCards');if(!root)return;
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('data/note-posts.json?v='+Math.floor(Date.now()/3600000)).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{
-const posts=Array.isArray(data.posts)?data.posts.filter(p=>p.url&&p.title):[];
+const posts=Array.isArray(data.posts)?data.posts.filter(p=>p.authorId==='kaneko'&&p.url&&p.title):[];
 if(!posts.length)throw Error('empty');
 for(let i=posts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[posts[i],posts[j]]=[posts[j],posts[i]]}
 root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtml(p.url)+'" target="_blank" rel="noopener noreferrer">'+(p.image?'<img loading="lazy" src="'+escapeHtml(p.image)+'" alt="">':'')+'<div class="topNoteCardBody"><span class="topNoteCardMeta">'+escapeHtml(p.author)+' · '+escapeHtml(p.date||'')+'</span><h3 class="topNoteCardTitle">'+escapeHtml(p.title)+'</h3><p class="topNoteCardSummary">'+escapeHtml(p.summary||'')+'</p><span>noteで続きを読む ↗</span></div></a>').join('');

@@ -179,7 +179,18 @@
 <link rel="stylesheet" href="/poland-lab-status.css"/>
 <link rel="stylesheet" href="/lala-language-banner.css?v=20261206">
 <link rel="stylesheet" href="/lab-home-intro.css">
-</head>
+<style>
+#huMap{height:clamp(460px,65vh,680px);isolation:isolate}
+#huMap .cityDot{background:#2362db;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #12376d80}
+#huMap .cityDot:focus,#huMap .cityDot:hover{background:#12367c;z-index:1200!important}
+.cityDot span{position:absolute;white-space:nowrap;line-height:20px;font-size:12px;font-weight:700;background:#fffffff2;color:#102e60;padding:0 5px;border-radius:5px;box-shadow:0 1px 4px #12376d38}
+#huMap .leaflet-popup-content{margin:10px}
+#huMap .uniGroup{max-height:min(32vh,260px);overflow:auto;overscroll-behavior:contain}
+#huMap .uniCity{position:sticky;top:0;padding-right:24px}
+#huMap .uniBtn{font-size:14px;overflow-wrap:anywhere}
+#huMap .leaflet-popup-close-button{background:white;border-radius:50%;top:4px;right:4px}
+@media(max-width:640px){#huMap{height:420px}.cityDot span{font-size:11px}}
+</style></head>
 <body>
   <div class="container">
     <header class="card heroHeader hungaryHero" id="top">
@@ -543,12 +554,12 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
     <section class="section" id="mapSearch">
       <h2 class="secTitle">地図から大学を探す</h2>
       <p class="muted">
-        都市をクリック → その都市の大学一覧が出ます。大学名をクリックすると、そのまま現役生一覧へ絞り込み＆移動します。
+        青い丸か都市名を選ぶと大学一覧が開きます。大学名を選ぶと、その大学の現役生を検索できます。
       </p>
 
-      <div class="mapLayout">
+      <div class="mapLayout" style="grid-template-columns:minmax(0,1fr)">
         <div class="mapCard">
-          <div id="huMap" class="huMap" aria-label="Hungary map"></div>
+          <div id="huMap" class="huMap" aria-label="ハンガリーの大学を都市から探す" data-city-popup></div>
 
           <div class="mapBar">
             <div class="mapLeft">
@@ -563,17 +574,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
           </div>
         </div>
 
-        <aside class="card mapResults">
-          <h3 class="mapResultsTitle">大学一覧</h3>
-          <div id="mapHint" class="mapHint">地図上の都市をクリックしてください</div>
-          <div id="uniList" class="uniList"></div>
-
-          <div class="mapPicked">
-            <div class="muted">
-              選択中：<span id="pickedUni" class="pickedUni">未選択</span>
-            </div>
-          </div>
-        </aside>
+        <div hidden><div id="uniList"></div></div>
       </div>
     </section>
 
@@ -988,7 +989,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
     crossorigin=""
   ></script>
 
-  <script src="script.js?v=20261208-operators"></script>
+  <script src="script.js?v=20261213-city-popup"></script>
   <script src="updates.js?v=20261014-video-news" defer></script>
 
   <script src="student-reviews.js"></script>

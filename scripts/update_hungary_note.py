@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "note-posts.json"
 AUTHORS = [
     {"id":"kaneko","name":"カネコ","username":"hungarystudy"},
-    {"id":"anna","name":"アンナ","username":"annadayo2450"},
 ]
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0 (compatible; HungaryStudyLab/1.0)","Accept":"application/json"})

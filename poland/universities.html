@@ -16,8 +16,24 @@
 <link href="/germany/vendor/leaflet/leaflet.css" rel="stylesheet"/>
 <script defer="" src="/germany/vendor/leaflet/leaflet.js"></script>
 <script defer="" src="data/campus-map.js"></script>
-<script defer="" src="campus-map.js"></script>
-</head><body>
+<script defer="" src="campus-map.js?v=20261213-wide"></script>
+<style>
+#campus-map .polandCampusMap{padding:0;width:100%;max-width:none;overflow:hidden}
+.mapLayout{grid-template-columns:minmax(0,1fr)!important}
+#germanyMap,#italyMap,#poland-map{width:100%;height:clamp(500px,72vh,760px);isolation:isolate}
+.mapLayout .mapResults[hidden]{display:none!important}
+.mapCityName{position:absolute;font:700 12px/20px sans-serif;white-space:nowrap;color:#102e60;background:#fffffff2;box-shadow:0 1px 4px #12376d38;border-radius:5px;padding:0 5px}
+.cityPopup .leaflet-popup-content{margin:10px}
+.cityPopup .mapResults,#poland-map .leaflet-popup-content>div{max-height:min(34vh,280px);overflow:auto;overscroll-behavior:contain;box-shadow:none;border:0;padding:0;border-radius:10px}
+.cityPopup #universityListTitle,#poland-map .leaflet-popup-content strong{display:block;position:sticky;top:0;margin:0;background:#f1f5fc;color:#102e60;font-size:15px;padding:10px 25px 10px 10px;z-index:2}
+.cityPopup .universityRow{padding:5px;overflow-wrap:anywhere}
+.cityPopup .uniName,.cityPopup .uniBtn{font-size:14px;white-space:normal}
+.cityPopup .leaflet-popup-close-button{background:white;border-radius:50%;top:4px;right:4px}
+#poland-map .campusDot{background:#2362db;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #12376d80}
+#poland-map .leaflet-popup-content ul{margin:0;list-style:none;padding:0}
+#poland-map li a{display:block;padding:12px 10px;font-size:14px;border-bottom:1px solid #e3e9f2}
+@media(max-width:640px){#germanyMap,#italyMap,#poland-map{height:440px}.mapCityName{font-size:11px}}
+</style></head><body>
 <a class="skipLink" href="#main">本文へ移動</a>
 <div class="container">
 <nav aria-label="目次" class="topBar"><div class="topBarInner"><div class="topNav">

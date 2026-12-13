@@ -4,6 +4,8 @@ const grid=document.getElementById('note-grid'),status=document.getElementById('
 function applyFilter(){const active=document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter||'all';grid.querySelectorAll('[data-author]').forEach(c=>c.hidden=active!=='all'&&c.dataset.author!==active)}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyFilter()}));
 fetch('data/note-posts.json?v='+Math.floor(Date.now()/3600000)).then(r=>{if(!r.ok)throw Error('not ready');return r.json()}).then(data=>{
+const allowed=new Set([...document.querySelectorAll('[data-filter]')].map(b=>b.dataset.filter));
+if(Array.isArray(data.posts))data.posts=data.posts.filter(p=>allowed.has(p.authorId));
 if(!Array.isArray(data.posts)||!data.posts.length)throw Error('empty');
 grid.innerHTML=data.posts.map(p=>'<article class="note-card" data-author="'+esc(p.authorId)+'">'+(p.image?'<img class="note-cover" loading="lazy" alt="" src="'+esc(p.image)+'">':'')+'<div class="note-meta">'+(p.date?'<time datetime="'+esc(p.date)+'">'+esc(p.date.replaceAll('-','.'))+'</time>':'公開日未確認')+' · '+esc(p.author)+'</div><h2>'+esc(p.title)+'</h2><p>'+esc(p.summary||'記事の続きは執筆者本人のnoteでお読みください。')+'</p><a class="note-read" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">noteで続きを読む ↗</a><a class="note-profile" href="index.html#student-'+esc(p.authorId)+'">執筆者のプロフィールを見る →</a></article>').join('');
 status.textContent='公開記事 '+data.posts.length+'件を掲載';applyFilter();

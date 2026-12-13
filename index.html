@@ -207,6 +207,16 @@
 #contactAccordionBtn{padding:18px 12px;background:white;border:0;border-radius:18px;font:inherit;font-size:clamp(17px,2vw,26px);font-weight:900;color:#0f2a5a;margin-bottom:16px;box-shadow:0 12px 28px #11182712}
 #service .pricingGrid,#youtube .videoGrid{gap:18px}
 #faq .faqCard{padding-inline:0}
+</style><style>
+
+#top .labDestinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:840px;margin:24px auto 0;padding:20px 0 0;border-top:1px solid #cbd8ea}
+#top .labDestinations a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font-size:clamp(15px,1.35vw,18px);font-weight:800;color:#102e60;background:#fff;border:1px solid #b6c8e2;border-radius:13px;text-decoration:none;box-shadow:0 4px 12px #17345d10;white-space:nowrap}
+#top .labDestinations a[aria-current],#top .labDestinations a:hover,#top .labDestinations a:focus-visible{background:#edf4ff;border-color:#2357cc;box-shadow:inset 0 0 0 1px #2357cc;color:#123f9c}
+#top .labDestinations span{width:36px;height:24px;border-radius:3px;box-shadow:0 0 0 1px #142d5426;flex:none;background:linear-gradient(#ce2939 33.33%,white 33.33% 66.66%,#477050 66.66%)}
+#top .labDestinations a:nth-child(2) span{background:linear-gradient(#111 33.33%,#d00 33.33% 66.66%,#ffce00 66.66%)}
+#top .labDestinations a:nth-child(3) span{background:linear-gradient(90deg,#008c45 33.33%,white 33.33% 66.66%,#cd212a 66.66%)}
+#top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
+@media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
 </style></head>
 <body>
   <div class="container">
@@ -225,7 +235,7 @@
   <p>英語で学べる大学の選び方から、奨学金、出願・英語学習、生活費まで。大学の公式情報と現役留学生のコラムをもとに、進学準備から現地生活までの疑問を解消します。</p>
 </div>
 <div class="heroTopics" aria-label="留学ガイドのテーマ"><span><a href="basics-university.html">大学の選び方</a></span><span><a href="basics-scholarship.html">奨学金</a></span><span><a href="guide-hungary-living-cost.html">生活費・家賃</a></span><span><a href="column.html">授業・大学生活</a></span></div>
-<div class="heroActions"><a class="btn primary" href="guide.html">留学ガイドを見る</a><a class="btn whiteBtn" href="column.html">現役生コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div>
+<div class="heroActions"><a class="btn primary" href="guide.html">留学ガイドを見る</a><a class="btn whiteBtn" href="column.html">現役生コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div><nav class="labDestinations" aria-label="国別の留学ラボ"><a href="/" aria-current="page"><span aria-hidden="true"></span>ハンガリー</a><a href="/germany/"><span aria-hidden="true"></span>ドイツ</a><a href="/italy/"><span aria-hidden="true"></span>イタリア</a><a href="/poland/"><span aria-hidden="true"></span>ポーランド</a></nav>
       </div>
       <p class="heroFoot">留学を、一部の人の特別なものにしない。</p>
     </header>
@@ -250,7 +260,7 @@
 <a href="#faq">FAQ</a>
 <a href="#contact">問い合わせ</a>
 </nav>
-<nav class="countryNav" aria-label="他国の留学ラボ"><a class="topNavCountryLink" href="https://hungarystudy.org/germany/"><img class="labFlag" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAOklEQVR4nO3OMREAMAzEsPAHVwbFku7ZOn0G+QxAVZIk/XWXnRcAAQEBLTsvmKA+u84LgICAgNKC8QPYsih82P/08QAAAABJRU5ErkJggg==" alt="" width="24" height="16" style="display:inline-block;flex:none;vertical-align:-2px;margin-inline-end:6px;border:1px solid #cbd5e1;border-radius:2px">ドイツ留学ラボ</a><a class="topNavCountryLink" href="https://hungarystudy.org/italy/"><img class="labFlag" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAOklEQVR4nO3OMREAIAADsfpBAA4QiDAsgYYuTPl7AUn2qr5lZ8zqAAEBAQEBAQEBAQEBAQEBAQH9BD2nMQqXNLnDWAAAAABJRU5ErkJggg==" alt="" width="24" height="16" style="display:inline-block;flex:none;vertical-align:-2px;margin-inline-end:6px;border:1px solid #cbd5e1;border-radius:2px">イタリア留学ラボ</a><a class="polandLabStatus topNavCountryLink" href="/poland/"><img class="labFlag" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAQUlEQVR4nO3OMQ0AIBAEwReBHPyrwAv0NFc+CbNZAVP7saobcAeUAkoBpYBSQCmgFFCq1phPDQQEBNQ9EBDQd6ADzZt7tWUUS1oAAAAASUVORK5CYII=" alt="" width="24" height="16" style="display:inline-block;flex:none;vertical-align:-2px;margin-inline-end:6px;border:1px solid #cbd5e1;border-radius:2px">ポーランド留学ラボ</a></nav>
+
       </div>
     </header>
 

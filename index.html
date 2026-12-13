@@ -195,6 +195,18 @@
 .homeArticleSection .dailyGuideGrid{width:100%;max-width:none;margin:22px 0;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .homeArticleSection .dailyGuideCard{min-width:0;width:100%;max-width:none}
 @media(max-width:720px){.homeArticleSection .dailyGuideGrid{grid-template-columns:1fr}}
+</style><style>
+/* Align the outer edges of all Hungary home sections. */
+.container > .section,
+.container > .section > :is(div,article,ol,button,p,form),
+#service :is(.introText,.pricingGrid,.sectionActions,.priceNote),
+#search .searchBox,#students .emptyCard,#arrivalSupport .arrivalIntroCard,
+#faq .faqCard,#contact .simpleCard,#contact .contactCard,#sns .simpleCard,#philosophy .philosophyCard{
+ box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-inline:auto
+}
+#contactAccordionBtn{padding:18px 12px;background:white;border:0;border-radius:18px;font:inherit;font-size:clamp(17px,2vw,26px);font-weight:900;color:#0f2a5a;margin-bottom:16px;box-shadow:0 12px 28px #11182712}
+#service .pricingGrid,#youtube .videoGrid{gap:18px}
+#faq .faqCard{padding-inline:0}
 </style></head>
 <body>
   <div class="container">

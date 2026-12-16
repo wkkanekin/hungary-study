@@ -217,9 +217,25 @@
 #top .labDestinations a:nth-child(3) span{background:linear-gradient(90deg,#008c45 33.33%,white 33.33% 66.66%,#cd212a 66.66%)}
 #top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
 @media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
-</style></head>
+</style><style>
+a.sh27Notice{display:flex;align-items:center;justify-content:center;gap:12px 26px;flex-wrap:wrap;padding:16px 18px;margin:0 0 16px;background:#102e56;color:white;text-decoration:none;border-radius:14px;border-top:4px solid #e5b957;line-height:1.5;text-align:center}
+.sh27Notice[hidden]{display:none}
+.sh27Notice strong{display:block;color:white;font-size:clamp(17px,2.1vw,23px)}
+.sh27Notice b{display:inline-block;background:#bf2037;color:white;border:1px solid #ff9eaa;padding:3px 12px;border-radius:6px;font-size:15px}
+.sh27Notice time{display:block;color:#ffe19a;font-size:16px;font-weight:700}
+.sh27Notice span{background:white;color:#102e56;font-weight:700;font-size:15px;padding:9px 17px;border-radius:8px}
+.sh27Notice:hover span,.sh27Notice:focus-visible span{background:#ffe19a}
+@media(max-width:680px){a.sh27Notice{flex-direction:column;padding:12px 6px;gap:7px}.sh27Notice time{font-size:14px}.sh27Notice span{padding:6px 16px;font-size:14px}}
+</style>
+</head>
 <body>
   <div class="container">
+    <a class="sh27Notice" href="guide-stipendium-hungaricum-2027.html">
+      <b>2027年秋入学・募集開始</b>
+      <div><strong>ハンガリー政府奨学金</strong><time datetime="2027-01-15T22:00:00+09:00">締切 1月15日（金）22時（日本時間）</time></div>
+      <span>募集要項・申請方法を見る →</span>
+    </a>
+    <script>if(Date.now() >= Date.parse('2027-01-15T22:00:00+09:00')) document.querySelector('.sh27Notice').hidden=true;</script>
     <header class="card heroHeader hungaryHero" id="top">
       <div class="heroContent">
         <p class="heroEyebrow" lang="en">HUNGARY STUDY LAB</p>

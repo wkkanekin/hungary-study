@@ -218,24 +218,49 @@
 #top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
 @media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
 </style><style>
-a.sh27Notice{display:flex;align-items:center;justify-content:center;gap:12px 26px;flex-wrap:wrap;padding:16px 18px;margin:0 0 16px;background:#102e56;color:white;text-decoration:none;border-radius:14px;border-top:4px solid #e5b957;line-height:1.5;text-align:center}
-.sh27Notice[hidden]{display:none}
-.sh27Notice strong{display:block;color:white;font-size:clamp(17px,2.1vw,23px)}
-.sh27Notice b{display:inline-block;background:#bf2037;color:white;border:1px solid #ff9eaa;padding:3px 12px;border-radius:6px;font-size:15px}
-.sh27Notice time{display:block;color:#ffe19a;font-size:16px;font-weight:700}
-.sh27Notice span{background:white;color:#102e56;font-weight:700;font-size:15px;padding:9px 17px;border-radius:8px}
-.sh27Notice:hover span,.sh27Notice:focus-visible span{background:#ffe19a}
-@media(max-width:680px){a.sh27Notice{flex-direction:column;padding:12px 6px;gap:7px}.sh27Notice time{font-size:14px}.sh27Notice span{padding:6px 16px;font-size:14px}}
+.sh27Dock{position:sticky;top:0;z-index:1090;background:#102e56;border-bottom:3px solid #e5b957;box-shadow:0 3px 12px #102e5626;padding-top:env(safe-area-inset-top)}
+.sh27Dock[hidden]{display:none!important}
+.sh27Dock a{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 48px;color:white;text-decoration:none;line-height:1.4;text-align:center}
+.sh27Dock strong{color:white;font-size:18px}
+.sh27Dock b{background:#bf2037;color:white;font-size:14px;padding:4px 10px;border-radius:6px}
+.sh27Dock time{color:#ffe19a;font-size:15px;font-weight:700}
+.sh27Dock span{background:white;color:#102e56;font-weight:700;font-size:14px;padding:6px 12px;border-radius:7px}
+.sh27Dock a:hover span{background:#ffe19a}
+.sh27Dock button{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:transparent;border:0;color:white;font:24px/1 sans-serif;cursor:pointer}
+.sh27Dock :focus-visible{outline:3px solid #ffe19a;outline-offset:-3px}
+html:has(.sh27Dock:not([hidden])){scroll-padding-top:80px}
+@media(max-width:930px){
+.sh27Dock a{display:grid;grid-template-columns:auto auto;gap:3px 7px;padding:7px 44px 7px 6px}
+.sh27Dock strong{font-size:clamp(12px,3.6vw,16px)}
+.sh27Dock b{font-size:12px;padding:2px 5px}
+.sh27Dock time{grid-column:1/-1;font-size:13px}
+.sh27Dock span{display:none}
+.sh27Dock time:after{content:"  詳細 ›";color:white}
+}
 </style>
 </head>
 <body>
-  <div class="container">
-    <a class="sh27Notice" href="guide-stipendium-hungaricum-2027.html">
-      <b>2027年秋入学・募集開始</b>
-      <div><strong>ハンガリー政府奨学金</strong><time datetime="2027-01-15T22:00:00+09:00">締切 1月15日（金）22時（日本時間）</time></div>
+  <aside class="sh27Dock" aria-label="奨学金のお知らせ">
+    <a href="guide-stipendium-hungaricum-2027.html">
+      <b>2027年秋・募集開始</b><strong>ハンガリー政府奨学金</strong>
+      <time datetime="2027-01-15T22:00:00+09:00">締切 1月15日（金）22時（日本時間）</time>
       <span>募集要項・申請方法を見る →</span>
     </a>
-    <script>if(Date.now() >= Date.parse('2027-01-15T22:00:00+09:00')) document.querySelector('.sh27Notice').hidden=true;</script>
+    <button type="button" aria-label="奨学金のお知らせを閉じる">×</button>
+  </aside>
+  <script>
+  (() => {
+    const dock=document.querySelector('.sh27Dock');
+    const key='sh27Closed';
+    dock.hidden=Date.now()>=Date.parse(dock.querySelector('time').dateTime);
+    try { if(sessionStorage.getItem(key)) dock.hidden=true; } catch {}
+    dock.querySelector('button').onclick=()=>{
+      dock.hidden=true;
+      try { sessionStorage.setItem(key,'1'); } catch {}
+    };
+  })();
+  </script>
+  <div class="container">
     <header class="card heroHeader hungaryHero" id="top">
       <div class="heroContent">
         <p class="heroEyebrow" lang="en">HUNGARY STUDY LAB</p>

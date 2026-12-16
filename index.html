@@ -218,46 +218,70 @@
 #top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
 @media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
 </style><style>
-.sh27Dock{position:sticky;top:0;z-index:1090;background:#102e56;border-bottom:3px solid #e5b957;box-shadow:0 3px 12px #102e5626;padding-top:env(safe-area-inset-top)}
-.sh27Dock[hidden]{display:none!important}
-.sh27Dock a{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 48px;color:white;text-decoration:none;line-height:1.4;text-align:center}
-.sh27Dock strong{color:white;font-size:18px}
-.sh27Dock b{background:#bf2037;color:white;font-size:14px;padding:4px 10px;border-radius:6px}
-.sh27Dock time{color:#ffe19a;font-size:15px;font-weight:700}
-.sh27Dock span{background:white;color:#102e56;font-weight:700;font-size:14px;padding:6px 12px;border-radius:7px}
-.sh27Dock a:hover span{background:#ffe19a}
-.sh27Dock button{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:transparent;border:0;color:white;font:24px/1 sans-serif;cursor:pointer}
-.sh27Dock :focus-visible{outline:3px solid #ffe19a;outline-offset:-3px}
-html:has(.sh27Dock:not([hidden])){scroll-padding-top:80px}
-@media(max-width:930px){
-.sh27Dock a{display:grid;grid-template-columns:auto auto;gap:3px 7px;padding:7px 44px 7px 6px}
-.sh27Dock strong{font-size:clamp(12px,3.6vw,16px)}
-.sh27Dock b{font-size:12px;padding:2px 5px}
-.sh27Dock time{grid-column:1/-1;font-size:13px}
-.sh27Dock span{display:none}
-.sh27Dock time:after{content:"  詳細 ›";color:white}
+.sh27Card{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:1100;width:min(300px,calc(100vw - 24px));box-sizing:border-box;border-radius:12px;background:#102e56;box-shadow:0 6px 24px #102e5633;border-top:4px solid #e5b957;opacity:var(--sh-progress,0);transform:translateX(calc((var(--sh-progress,0) - 1)*48px));visibility:hidden;pointer-events:none}
+.sh27Card[data-show]{visibility:visible;pointer-events:auto}
+.sh27Card a{display:block;padding:15px 16px;color:white;text-decoration:none;line-height:1.5;text-align:left}
+.sh27Card b{display:inline-block;background:#bc2036;color:white;border-radius:5px;padding:3px 9px;font-size:13px}
+.sh27Card strong,.sh27Card time,.sh27Card span{display:block}
+.sh27Card strong{margin-top:8px;font-size:20px;color:white}
+.sh27Card time{color:#ffe19a;font-size:14px;font-weight:700}
+.sh27Card span{background:white;color:#102e56;text-align:center;font-size:14px;font-weight:700;border-radius:7px;padding:7px;margin-top:12px}
+.sh27Card a:hover span{background:#ffe19a}
+.sh27Card button{position:absolute;right:1px;top:1px;width:44px;height:44px;background:transparent;border:none;color:white;font:24px/1 sans-serif;cursor:pointer}
+.sh27Card :focus-visible{outline:3px solid #ffe19a;outline-offset:-3px}
+@media(max-width:760px){
+.sh27Card{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(270px,calc(100vw - 24px))}
+.sh27Card a{padding:10px 12px}
+.sh27Card strong{font-size:17px;margin-top:4px}
+.sh27Card time{font-size:13px}
+.sh27Card span{margin-top:7px;padding:5px}
+body:has(.sh27Card[data-show]) #lala-language-banner{display:none!important}
 }
+@media(prefers-reduced-motion:reduce){.sh27Card{transform:none}}
 </style>
 </head>
 <body>
-  <aside class="sh27Dock" aria-label="奨学金のお知らせ">
+  <aside class="sh27Card" aria-label="奨学金のお知らせ" inert>
+    <button type="button" aria-label="奨学金のお知らせを閉じる">×</button>
     <a href="guide-stipendium-hungaricum-2027.html">
-      <b>2027年秋・募集開始</b><strong>ハンガリー政府奨学金</strong>
+      <b>2027年秋入学・募集開始</b>
+      <strong>ハンガリー政府奨学金</strong>
       <time datetime="2027-01-15T22:00:00+09:00">締切 1月15日（金）22時（日本時間）</time>
       <span>募集要項・申請方法を見る →</span>
     </a>
-    <button type="button" aria-label="奨学金のお知らせを閉じる">×</button>
   </aside>
   <script>
   (() => {
-    const dock=document.querySelector('.sh27Dock');
-    const key='sh27Closed';
-    dock.hidden=Date.now()>=Date.parse(dock.querySelector('time').dateTime);
-    try { if(sessionStorage.getItem(key)) dock.hidden=true; } catch {}
-    dock.querySelector('button').onclick=()=>{
-      dock.hidden=true;
-      try { sessionStorage.setItem(key,'1'); } catch {}
-    };
+    const card=document.querySelector('.sh27Card'), key='sh27CardClosed';
+    const end=Date.parse(card.querySelector('time').dateTime);
+    if(Date.now()>=end) return;
+    try { if(sessionStorage.getItem(key)) return; } catch {}
+    let revealed=false, closed=false, pending=false;
+    function render(){
+      pending=false;
+      const h=innerHeight, y=scrollY;
+      let p=revealed?1:Math.min(1,Math.max(0,(y-Math.min(240,h*.32))/Math.max(140,h*.32)));
+      if(p===1) revealed=true;
+      if(p && matchMedia('(prefers-reduced-motion: reduce)').matches) p=1;
+      const other=window.matchMedia('(max-width:760px)').matches && y>h*2.5 && document.querySelector('#lala-language-banner[data-visible]:not([hidden])');
+      const show=!closed && Date.now()<end && p>0 && !other &&
+        !document.activeElement?.matches('input,textarea,select,[contenteditable=true]') &&
+        !document.querySelector('dialog[open],[role=dialog][aria-modal=true]');
+      card.style.setProperty('--sh-progress',p.toFixed(3));
+      card.toggleAttribute('data-show',show);
+      card.inert=!show;
+    }
+    function schedule(){if(!pending&&!closed){pending=true;requestAnimationFrame(render)}}
+    function dismiss(){closed=true;render();try{sessionStorage.setItem(key,'1')}catch{}}
+    card.querySelector('button').onclick=dismiss;
+    card.onkeydown=e=>{if(e.key==='Escape') dismiss()};
+    for(const event of ['scroll','resize','focusin','focusout','pageshow']) window.addEventListener(event,schedule,{passive:true});
+    document.addEventListener('DOMContentLoaded',()=>{
+      const lala=document.getElementById('lala-language-banner');
+      if(lala)new MutationObserver(schedule).observe(lala,{attributes:true,attributeFilter:['hidden','data-visible']});
+      schedule();
+    });
+    render();
   })();
   </script>
   <div class="container">

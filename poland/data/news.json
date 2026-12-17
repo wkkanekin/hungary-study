@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "入学案内が更新されました",
+      "url": "https://www.sgh.waw.pl/en/sgh-admissions-20262027",
+      "date": "2026-12-17",
+      "category": "SGHワルシャワ経済大学・変更確認"
+    },
+    {
       "title": "ワルシャワ工科大学、英語修士の2027年2月入学日程",
       "url": "https://eng.pw.edu.pl/engpw/News/Admission-for-Master-s-degree-studies-in-English-is-open",
       "date": "2026-11-23",
@@ -36,6 +42,6 @@
       "category": "公式ニュース"
     }
   ],
-  "checkedOn": "2026-12-16",
-  "lastAttempt": "2026-12-16"
+  "checkedOn": "2026-12-17",
+  "lastAttempt": "2026-12-17"
 }

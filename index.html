@@ -216,6 +216,15 @@
 #top .labDestinations a:nth-child(2) span{background:linear-gradient(#111 33.33%,#d00 33.33% 66.66%,#ffce00 66.66%)}
 #top .labDestinations a:nth-child(3) span{background:linear-gradient(90deg,#008c45 33.33%,white 33.33% 66.66%,#cd212a 66.66%)}
 #top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
+#top .labDestinations .labDestinationPreparing{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font-size:clamp(15px,1.35vw,18px);font-weight:800;color:#52627a;background:#f5f7fa;border:1px solid #b6c8e2;border-radius:13px;white-space:nowrap}
+#top .labDestinations .labDestinationLabel{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;gap:3px}
+#top .labDestinations .labDestinationLabel small{font-size:13px;font-weight:700;color:#52627a}
+#top .labDestinations .flag-cz{position:relative;overflow:hidden;background:linear-gradient(white 50%,#d7141a 50%)}
+#top .labDestinations .flag-cz::before{content:"";position:absolute;inset:0;background:#11457e;clip-path:polygon(0 0,50% 50%,0 100%)}
+#top .labDestinations .flag-fr{background:linear-gradient(90deg,#0055a4 33.33%,white 33.33% 66.66%,#ef4135 66.66%)}
+#top .labDestinations .flag-nl{background:linear-gradient(#ae1c28 33.33%,white 33.33% 66.66%,#21468b 66.66%)}
+@media(max-width:800px){#top .labDestinations .labDestinationPreparing{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}}
+
 @media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
 </style><style>
 .sh27Card{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:1100;width:min(300px,calc(100vw - 24px));box-sizing:border-box;border-radius:12px;background:#102e56;box-shadow:0 6px 24px #102e5633;border-top:4px solid #e5b957;opacity:var(--sh-progress,0);transform:translateX(calc((var(--sh-progress,0) - 1)*48px));visibility:hidden;pointer-events:none}
@@ -300,7 +309,7 @@ body:has(.sh27Card[data-show]) #lala-language-banner{display:none!important}
   <p>英語で学べる大学の選び方から、奨学金、出願・英語学習、生活費まで。大学の公式情報と現役留学生のコラムをもとに、進学準備から現地生活までの疑問を解消します。</p>
 </div>
 <div class="heroTopics" aria-label="留学ガイドのテーマ"><span><a href="basics-university.html">大学の選び方</a></span><span><a href="basics-scholarship.html">奨学金</a></span><span><a href="guide-hungary-living-cost.html">生活費・家賃</a></span><span><a href="column.html">授業・大学生活</a></span></div>
-<div class="heroActions"><a class="btn primary" href="guide.html">留学ガイドを見る</a><a class="btn whiteBtn" href="column.html">現役生コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div><nav class="labDestinations" aria-label="国別の留学ラボ"><a href="/" aria-current="page"><span aria-hidden="true"></span>ハンガリー</a><a href="/germany/"><span aria-hidden="true"></span>ドイツ</a><a href="/italy/"><span aria-hidden="true"></span>イタリア</a><a href="/poland/"><span aria-hidden="true"></span>ポーランド</a></nav>
+<div class="heroActions"><a class="btn primary" href="guide.html">留学ガイドを見る</a><a class="btn whiteBtn" href="column.html">現役生コラムを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div><nav class="labDestinations" aria-label="国別の留学ラボ"><a href="/" aria-current="page"><span aria-hidden="true"></span>ハンガリー</a><a href="/germany/"><span aria-hidden="true"></span>ドイツ</a><a href="/italy/"><span aria-hidden="true"></span>イタリア</a><a href="/poland/"><span aria-hidden="true"></span>ポーランド</a><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-cz" aria-hidden="true"></span><div class="labDestinationLabel">チェコ<small>準備中</small></div></div><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-fr" aria-hidden="true"></span><div class="labDestinationLabel">フランス<small>準備中</small></div></div><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-nl" aria-hidden="true"></span><div class="labDestinationLabel">オランダ<small>準備中</small></div></div></nav>
       </div>
       <p class="heroFoot">留学を、一部の人の特別なものにしない。</p>
     </header>

@@ -29,6 +29,15 @@ section.section,section.section > :is(div,article,p,ol,ul,form,details),#student
 #top .labDestinations a:nth-child(2) span{background:linear-gradient(#111 33.33%,#d00 33.33% 66.66%,#ffce00 66.66%)}
 #top .labDestinations a:nth-child(3) span{background:linear-gradient(90deg,#008c45 33.33%,white 33.33% 66.66%,#cd212a 66.66%)}
 #top .labDestinations a:nth-child(4) span{background:linear-gradient(white 50%,#dc143c 50%)}
+#top .labDestinations .labDestinationPreparing{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font-size:clamp(15px,1.35vw,18px);font-weight:800;color:#52627a;background:#f5f7fa;border:1px solid #b6c8e2;border-radius:13px;white-space:nowrap}
+#top .labDestinations .labDestinationLabel{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;gap:3px}
+#top .labDestinations .labDestinationLabel small{font-size:13px;font-weight:700;color:#52627a}
+#top .labDestinations .flag-cz{position:relative;overflow:hidden;background:linear-gradient(white 50%,#d7141a 50%)}
+#top .labDestinations .flag-cz::before{content:"";position:absolute;inset:0;background:#11457e;clip-path:polygon(0 0,50% 50%,0 100%)}
+#top .labDestinations .flag-fr{background:linear-gradient(90deg,#0055a4 33.33%,white 33.33% 66.66%,#ef4135 66.66%)}
+#top .labDestinations .flag-nl{background:linear-gradient(#ae1c28 33.33%,white 33.33% 66.66%,#21468b 66.66%)}
+@media(max-width:800px){#top .labDestinations .labDestinationPreparing{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}}
+
 @media(max-width:800px){#top .labDestinations{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:16px}#top .labDestinations a{min-height:54px;gap:6px;font-size:clamp(13px,3.8vw,16px)}#top .labDestinations span{width:27px;height:18px}}
 </style></head>
 <body>
@@ -46,7 +55,7 @@ section.section,section.section > :is(div,article,p,ol,ul,form,details),#student
   <p>英語で学べる大学・専攻の探し方、出願に必要な学歴書類や語学証明、学費・生活費、渡航前後の手続き。大学の公式情報と現役留学生の体験談から、必要な準備を確認できます。</p>
 </div>
 <div class="heroTopics" aria-label="留学ガイドのテーマ"><span><a href="universities.html">大学・英語課程</a></span><span><a href="basics-application.html">出願・語学</a></span><span><a href="basics-costs.html">学費・生活費</a></span><span><a href="basics-preparation.html">渡航準備</a></span></div>
-<div class="heroActions"><a class="btn primary" href="basics.html">留学ガイドを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div><nav class="labDestinations" aria-label="国別の留学ラボ"><a href="/"><span aria-hidden="true"></span>ハンガリー</a><a href="/germany/"><span aria-hidden="true"></span>ドイツ</a><a href="/italy/"><span aria-hidden="true"></span>イタリア</a><a href="/poland/" aria-current="page"><span aria-hidden="true"></span>ポーランド</a></nav>
+<div class="heroActions"><a class="btn primary" href="basics.html">留学ガイドを見る</a><a class="btn whiteBtn" href="#service">サービス・料金を見る</a></div><nav class="labDestinations" aria-label="国別の留学ラボ"><a href="/"><span aria-hidden="true"></span>ハンガリー</a><a href="/germany/"><span aria-hidden="true"></span>ドイツ</a><a href="/italy/"><span aria-hidden="true"></span>イタリア</a><a href="/poland/" aria-current="page"><span aria-hidden="true"></span>ポーランド</a><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-cz" aria-hidden="true"></span><div class="labDestinationLabel">チェコ<small>準備中</small></div></div><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-fr" aria-hidden="true"></span><div class="labDestinationLabel">フランス<small>準備中</small></div></div><div class="labDestinationPreparing" aria-disabled="true"><span class="flag-nl" aria-hidden="true"></span><div class="labDestinationLabel">オランダ<small>準備中</small></div></div></nav>
 </div>
 <p class="heroFoot">留学を、一部の人の特別なものにしない。</p>
 <p class="labPreparingBadge" style="margin:12px 0 0;color:#40516a;font-size:14px;font-weight:700">Zoom・LINE相談 受付中</p></header>

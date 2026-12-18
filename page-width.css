@@ -1,0 +1,26 @@
+/* Site-wide page frame: 1252px of content plus two 14px gutters. */
+html body > :is(.container, .columnPage, .note-wrap, #sh-light.container) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px !important;
+  margin-inline: auto;
+  padding-inline: 14px;
+  overflow-wrap: anywhere;
+}
+html body > main.awardArticle {
+  box-sizing: border-box;
+  max-width: 1252px;
+}
+body :is(.pageHeader, .section > h2, .section > h3, .simpleCard,
+  .section > .heroWrap, .transportImageGrid, .outletImageGrid,
+  .articleBody.card, .columnContent, .columnHeroBody, .columnAuthorProfile,
+  .columnListWrap, .arrivalPageCard, .arrivalIntroCard, .comparisonCard,
+  .recentStudentGrid, .dailyGuideGrid, .studentList, .searchBox,
+  .emptyCard, .philosophyCard, .contactCard, .studentRecruitment,
+  .currencyReference, .memberGrid, .futurePanel, .emptyColumns,
+  .campusPhotoLead, .polandOperator, .purposeBox, .preparingNotice,
+  .servicePoints, .pricingGrid, .priceNote,
+  #service .grid3, #service .sectionActions) {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}

@@ -1,3 +1,4 @@
+@import url("page-width.css");
 /* Shared gold accent for Hungary and Germany Study Lab. */
 html body :is(header:has(h1),.articleHero,.universityHero,.columnHero,.columnListHero,.pageHero,.pageHeader,.pageIntro,.note-hero,.arrivalPageHero,.consultHeader){
  border-top:5px solid #c89b36!important;

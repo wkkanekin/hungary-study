@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-19T00:53:03.236027+00:00",
+  "updatedAt": "2026-12-19T23:59:41.148257+00:00",
   "posts": [
+    {
+      "authorId": "daisuke",
+      "author": "Daisuke",
+      "title": "【旅先にて】 カンボジア・アンコールより読者の皆様へ",
+      "date": "2026-12-19",
+      "summary": "親愛なる読者の皆様、こんばんは。VIATORE-旅人です。 今私はカンボジア北部のシェムリアップという町にいます。東南アジアの地方都市らしい、活気と野趣がありつつ陽気さも漂う町です。 天候はまさに常夏。12月だというのに森の木々は青々としており、市場では様々な南国のフルーツが店頭に並んでいます。 三日前からここを拠点にアンコール遺跡の寺院群を調査しています。",
+      "image": "https://assets.st-note.com/production/uploads/images/352226863/rectangle_large_type_2_684a5759695961a5117eda3c71fab6d6.jpeg?fit=bounds&quality=85&width=1280",
+      "url": "https://note.com/sane_hawk5436/n/n1f95df03ab30"
+    },
     {
       "authorId": "daisuke",
       "author": "Daisuke",

@@ -64,7 +64,8 @@
         if (!Number.isFinite(time) || time > now || !link || !title) continue;
         const type = group.customType && TYPES.has(raw.type) ? raw.type : group.type;
         const date = new Date(time + JST).toISOString().slice(0, 10);
-        items.push({ title, type, time, date, isUpdate, ...link,
+        const image = group.customType && typeof raw.image === 'string' && /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(raw.image) ? raw.image : '';
+        items.push({ title, type, time, date, isUpdate, ...link, image,
           isPinned: group.customType === true && now < parseDate(raw.pinnedUntil),
           isNew: dayKey(now) - dayKey(time) >= 0 && dayKey(now) - dayKey(time) < 7 });
       }
@@ -113,6 +114,16 @@
           const external = document.createElement('span');
           external.className = 'updatesExternal'; external.textContent = '↗';
           external.setAttribute('aria-label', '別タブで開きます'); title.append(external);
+        }
+        if (item.image) {
+          const thumb = document.createElement('img');
+          thumb.className = 'updatesThumbnail'; thumb.src = item.image; thumb.alt = '';
+          thumb.width = 76; thumb.height = 76; thumb.loading = 'lazy'; thumb.decoding = 'async';
+          thumb.addEventListener('error', () => thumb.remove(), { once: true });
+          const titleText = document.createElement('span');
+          titleText.append(...title.childNodes);
+          title.classList.add('updatesTitleWithPhoto');
+          title.append(thumb, titleText);
         }
         a.append(date, type, title);
         if (item.isNew) {

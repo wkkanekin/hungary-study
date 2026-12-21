@@ -25,3 +25,12 @@
   .updatesNew { grid-column: 3; grid-row: 1; justify-self: end; }
   .updatesStatus { padding: 15px 16px; }
 }
+
+/* Optional images for student-joining announcements */
+.updatesTitleWithPhoto { display: flex; align-items: center; gap: 14px; }
+.updatesTitleWithPhoto > span { min-width: 0; }
+.updatesThumbnail { display: block; width: 76px; height: 76px; flex: 0 0 76px; object-fit: cover; object-position: center 56%; border-radius: 10px; }
+@media (max-width: 600px) {
+  .updatesTitleWithPhoto { gap: 12px; }
+  .updatesThumbnail { width: 64px; height: 64px; flex-basis: 64px; }
+}

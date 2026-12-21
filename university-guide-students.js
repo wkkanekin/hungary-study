@@ -91,7 +91,7 @@
       const name = escapeHtml(student.name || "名前未設定");
       const major = escapeHtml(student.major || "専攻未設定");
       const year = escapeHtml(student.year || "学年未設定");
-      const avatar = escapeHtml(student.avatar || "images/students/default.jpg");
+      const avatar = escapeHtml(student.avatar || "");
       const bookingUrl = escapeHtml(student.bookingUrl || "");
       const profileUrl = `index.html#students`;
 
@@ -101,7 +101,7 @@
 
       return `
         <article class="studentCard">
-          <img class="studentAvatar" src="${avatar}" alt="${name}">
+          ${avatar ? `<img class="studentAvatar" src="${avatar}" alt="${name}">` : `<span class="studentAvatar" aria-label="プロフィール写真準備中" style="display:grid;place-items:center;background:#edf2f7;color:#64748b;font-size:12px">写真準備中</span>`}
           <div>
             <h3 class="studentName">${name}</h3>
             <div class="studentMeta">${major}</div>

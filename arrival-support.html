@@ -253,6 +253,11 @@
 
               <div class="serviceChecks studentSelectChecks">
                 <label class="serviceCheck">
+                  <input type="checkbox" name="students" data-student="souichiro" value="ソウイチロウ（BME）" />
+                  <span>ソウイチロウ（BME / Software Engineering）</span>
+                </label>
+
+                <label class="serviceCheck">
                   <input type="checkbox" name="students" value="コウタ（ELTE）" />
                   <img class="lineStudentAvatar" src="/images/students/kota.jpg" width="28" height="28" alt="" loading="lazy"><span>コウタ（ELTE / International Relations）</span>
                 </label>
@@ -578,6 +583,9 @@
         `mailto:info@hungarystudy.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
 
+    const requestedStudent = new URLSearchParams(location.search).get("student");
+    const requestedCheck = studentChecks.find(check => check.dataset.student && check.dataset.student === requestedStudent);
+    if (requestedCheck) requestedCheck.checked = true;
     updateTotal();
   </script>
 

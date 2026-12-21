@@ -195,10 +195,7 @@ function renderRecentStudents() {
        <div class="recentStudentTop">
 
          <div class="recentStudentAvatar">
-           <img
-             src="${esc(stu.avatar)}"
-             alt="${esc(stu.name)} の写真"
-           />
+           ${stu.avatar ? `<img src="${esc(stu.avatar)}" alt="${esc(stu.name)} の写真" />` : `<span aria-label="写真準備中">写真準備中</span>`}
          </div>
 
          <div>
@@ -629,9 +626,9 @@ async function loadColumns() {
    </a>
  `
  : `
-   <a class="btn primary" href="${esc(stu.bookingUrl)}" target="_blank" rel="noopener">
-     オンライン面談を依頼する
-   </a>
+   ${stu.bookingUrl
+     ? `<a class="btn primary" href="${esc(stu.bookingUrl)}" target="_blank" rel="noopener">オンライン面談を依頼する</a>`
+     : `<a class="btn" href="#" aria-disabled="true" onclick="return false;">オンライン面談を依頼する（準備中）</a>`}
 
    <a class="btn lineConsultBtn" href="arrival-support.html?student=${encodeURIComponent(stu.id)}">
      LINEチャット相談を依頼する
@@ -667,7 +664,7 @@ card.id = `student-${stu.id}`;
  card.innerHTML = `
  <div class="studentTop">
  <div class="avatar" aria-label="アバター">
- <img src="${esc(stu.avatar)}" alt="${esc(stu.name)} のアバター" />
+ ${stu.avatar ? `<img src="${esc(stu.avatar)}" alt="${esc(stu.name)} のアバター" />` : `<span aria-label="プロフィール写真準備中" style="display:grid;width:100%;height:100%;place-items:center;background:#edf2f7;color:#64748b;font-size:14px">写真準備中</span>`}
  </div>
  <div>
  <p class="studentName">${esc(stu.name)}</p>
@@ -941,6 +938,11 @@ renderStudents(featured);
 
 renderRecentStudents();
 
+if (location.hash.startsWith("#student-")) {
+  requestAnimationFrame(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  });
+}
 
 setHitLabel(`全学生：${featured.length}名`);
 }

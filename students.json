@@ -731,5 +731,55 @@
   ],
   "avatar": "images/students/kota.jpg",
   "bookingUrl": "https://calendly.com/hungarystudy-info/kota-40min"
-}
+},
+  {
+    "id": "souichiro",
+    "enabled": true,
+    "featured": false,
+    "recent": true,
+    "name": "ソウイチロウ（Souichiro）",
+    "region": "ブダペスト",
+    "course": "理系",
+    "university": "Budapest University of Technology and Economics",
+    "major": "Computer Science Engineering / Software Engineering（学士）",
+    "entryYear": "2024",
+    "year": "学士3年",
+    "admissionEnglish": "IELTS 5.5",
+    "selectionFormat": "高校の成績＋Motivation Letter＋物理・数学",
+    "timeToPass": "半年",
+    "previousEducation": "日本の県立高校卒",
+    "language": "CEFR B2（英語）",
+    "meeting": "Zoom",
+    "stipendium": {
+      "has": true,
+      "name": "スティペンディウム・ハンガリカム"
+    },
+    "onlineConversation": [
+      {
+        "label": "合格までに使ったオンライン英会話（NativeCamp）",
+        "url": "https://px.a8.net/svt/ejp?a8mat=4AZE01+6S3QSY+35VG+64JTE&id1=souichiro&id2=nativecamp&id3=profile",
+        "ready": true
+      }
+    ],
+    "studyMaterials": [],
+    "bio": "日本の公立高校を文系で卒業後、独学で英語を学び、英語でコンピュータサイエンスを学べる大学への進学を目指しました。2024年にブダペスト工科経済大学（BME）へ進学し、翌年にハンガリー政府奨学金（Stipendium Hungaricum）に合格しました。文系から理系への転向、英語学習、大学の授業、入学後に奨学金を取得した経験、ハンガリーでの留学生活について、実体験をもとにお話しできます。",
+    "tags": [
+      "#BME",
+      "#ソフトウェアエンジニアリング",
+      "#コンピュータサイエンス",
+      "#文系から理系へ",
+      "#私費留学から奨学金へ",
+      "#IELTS5.5",
+      "#ブダペスト生活"
+    ],
+    "links": [
+      {
+        "label": "大学公式サイト",
+        "url": "https://www.bme.hu/",
+        "ready": true
+      }
+    ],
+    "avatar": "",
+    "bookingUrl": ""
+  }
 ]

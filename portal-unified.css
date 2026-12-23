@@ -1,0 +1,53 @@
+/* Shared Europe Study Lab visual system. Keep article layouts, maps and brand controls intact. */
+:root{--portal-ink:#182d43;--portal-navy:#15345a;--portal-surface:#f3f7fa;--portal-line:#dce4eb}
+body{background:#f3f7fa!important;color:#182d43;--bg:#f3f7fa!important;--card:#fff}
+body .container{background:transparent}
+body.country-lab .section .secTitle{color:#15345a}
+.lab-mission{box-sizing:border-box;background:#15345a;color:#fff;margin:0 auto 42px;padding:clamp(40px,6vw,82px) clamp(20px,5vw,64px);width:100%;border:0;border-radius:0;text-align:left;line-height:1.85}
+.lab-mission *{box-sizing:border-box}
+.mission-inner{max-width:1120px;margin:0 auto}
+.lab-mission .mission-label{font-size:14px;font-weight:750;letter-spacing:.12em;color:#e9c66b;margin:0 0 15px}
+.lab-mission h2{color:#fff!important;font-weight:850;font-size:clamp(28px,3.55vw,47px)!important;line-height:1.45!important;margin:0 0 24px!important;text-align:left}
+.lab-mission .mission-intro{max-width:850px;margin:0 0 30px;color:#edf3f8;font-size:clamp(16px,1.55vw,19px);font-weight:450}
+.lab-mission .mission-intro p{margin:0 0 14px;color:inherit;line-height:1.95}
+.mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 24px}
+.lab-mission .mission-grid article{background:#fff;color:#182d43;border:1px solid #dce4eb;padding:24px 23px;border-radius:12px;min-width:0;text-align:left}
+.lab-mission .mission-grid article span{display:block;color:#245e94;font-size:13px;font-weight:800;letter-spacing:.13em;margin:0 0 9px}
+.lab-mission .mission-grid h3{font-size:clamp(18px,1.7vw,23px);color:#15345a;margin:0 0 10px;line-height:1.45}
+.lab-mission .mission-grid p{font-size:16px;font-weight:450;line-height:1.85;margin:0;color:#344b61}
+.mission-cycle{display:grid;grid-template-columns:1fr;gap:14px;padding:24px 26px;border:1px solid #a8bdcf66;border-radius:12px;background:#ffffff0d}
+.lab-mission .mission-cycle h3{font-size:clamp(20px,2vw,26px);color:#fff;margin:0 0 10px}
+.lab-mission .mission-cycle p{color:#edf3f8;line-height:1.85;margin:0}
+.mission-cycle ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:5px 0 0;gap:20px;list-style:none}
+.mission-cycle li{position:relative;background:#fff;color:#15345a;list-style:none;border-radius:7px;text-align:center;padding:11px 8px;font-weight:750;font-size:15px}
+.mission-cycle li:not(:last-child):after{content:"→";position:absolute;color:#e9c66b;right:-19px;top:50%;transform:translateY(-50%);font-size:19px}
+.country-search-panel{background:#fff;border:1px solid #dce4eb;border-radius:12px;padding:22px;margin:18px 0 28px}
+.country-search-panel>p{font-weight:750;color:#15345a;margin:0 0 14px}
+.quick-search,.filter-form,.country-search-form{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))!important;gap:12px;align-items:end}
+.country-search-form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#15345a;min-width:0}
+.country-search-form input:not([type=hidden]),.country-search-form select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #b6c9da;border-radius:7px;padding:10px;background:#fff;color:#182d43;min-height:44px;font:inherit}
+.country-search-form button{min-height:44px;background:#15345a!important;color:#fff!important;border:0;border-radius:7px;font-weight:750}
+#search .searchBox[hidden],#recent-students[hidden],#recent-students [hidden]{display:none!important}
+.unified-footer{width:100%;box-sizing:border-box;background:#15345a!important;color:#fff!important;margin:40px 0 0;padding:44px clamp(20px,5vw,64px) 20px;text-align:left;font-size:15px}
+.unified-footer *{box-sizing:border-box}
+.unified-footer-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:30px}
+.unified-footer a{color:#fff!important;text-decoration:none;font-weight:500;display:flex;gap:8px;align-items:center;line-height:1.6}
+.unified-footer a:hover,.unified-footer a:focus-visible{text-decoration:underline;color:#e9c66b!important}
+.uf-brand>a{font-size:18px;font-weight:800;line-height:1.4}
+.uf-brand>a img{width:52px;height:52px;object-fit:contain;border-radius:6px;background:#fff;flex:none}
+.uf-brand small{display:block;color:#d7e2ed;font-size:11px}
+.uf-brand p{color:#d7e2ed;margin:16px 0 0;font-size:14px;line-height:1.65}
+.uf-brand .uf-country{font-size:13px}
+.unified-footer nav{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.unified-footer nav h3{font-size:15px;color:#fff!important;font-weight:800;margin:0 0 5px}
+.unified-footer nav img{width:24px;height:16px;object-fit:fill;flex:none;border-radius:2px}
+.unified-footer-bottom{border-top:1px solid #ffffff40;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d7e2ed;font-size:12px;max-width:1160px;margin:32px auto 0;padding-top:18px}
+.unified-footer-bottom a,.footer-credit{font-size:12px;font-weight:400}
+.footer-credit{margin-left:12px;color:inherit}
+@media(max-width:950px){.mission-grid{grid-template-columns:1fr}.unified-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-mission .mission-grid article{padding:20px}.mission-cycle ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mission-cycle li:after{display:none}}
+@media(max-width:520px){.lab-mission{padding:34px 18px;margin-bottom:24px}.lab-mission h2{font-size:28px!important}.mission-cycle{padding:18px 14px}.mission-cycle li{font-size:13px}.unified-footer{padding:30px 20px 18px}.unified-footer-grid{grid-template-columns:1fr 1fr;gap:26px 16px}.uf-brand{grid-column:1/-1}.unified-footer nav a{font-size:13px}.unified-footer-bottom{align-items:flex-start;flex-wrap:wrap}.country-search-panel{padding:15px}}
+/* Article footers retain their original links, using the same palette. */
+body .footer{background:#15345a!important;color:#fff!important;border-top:0;padding:24px 20px!important;text-align:center}
+body .footer :is(a,p,div,span,small){color:#fff!important}
+body .footer a:hover{color:#e9c66b!important}
+body .footer .footerNav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px}

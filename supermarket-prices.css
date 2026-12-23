@@ -1,3 +1,4 @@
+@import url("/portal-unified.css?v=20261223-r3");
 
 #hsl-everyday{--ep-bg:light-dark(#f6f1e7,#17202c);--ep-panel:light-dark(#fff,#202c3b);--ep-ink:light-dark(#0f2a5a,#dfebff);--ep-copy:light-dark(#475569,#c1ccdb);--ep-line:light-dark(#e0e5ed,#3a485c);--ep-blue:light-dark(#1d4ed8,#a7c4ff);--ep-soft:light-dark(#eaf0ff,#293b56);font-family:system-ui,sans-serif;background:var(--ep-bg);color:var(--ep-ink);padding:22px;border-radius:16px;line-height:1.65}
 #hsl-everyday *{box-sizing:border-box}

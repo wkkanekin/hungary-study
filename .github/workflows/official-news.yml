@@ -45,6 +45,7 @@ jobs:
           git add official-news.json scripts/official-news-state.json scripts/official-news-status.json
           if ! git diff --cached --quiet; then
             git commit -m "Update official study news"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - name: Prepare public website

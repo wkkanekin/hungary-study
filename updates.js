@@ -84,10 +84,11 @@
     }
     // Stable tie order follows source order and then the original JSON order.
     items.sort((a, b) => Number(b.isPinned) - Number(a.isPinned) || b.time - a.time);
-    const seen = new Set();
+    const seen = new Set(), seenTitles = new Set();
     return items.filter(item => {
-      if (seen.has(item.key)) return false;
-      seen.add(item.key);
+      const titleKey=item.title.replace(/[。！!\s]/g,'');
+      if (seen.has(item.key) || seenTitles.has(titleKey)) return false;
+      seen.add(item.key); seenTitles.add(titleKey);
       return true;
     });
   }

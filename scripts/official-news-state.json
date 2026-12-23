@@ -346,5 +346,9 @@
   "https://ryugaku.jasso.go.jp/scholarship/search/data_00255.html": {
     "date": "2026-12-04",
     "baseline": true
+  },
+  "https://ryugaku.jasso.go.jp/scholarship/search/data_00045.html": {
+    "date": "2026-12-15",
+    "baseline": true
   }
 }

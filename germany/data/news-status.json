@@ -1,30 +1,28 @@
 {
-  "attemptedOn": "2026-10-20",
+  "attemptedOn": "2026-12-23",
   "sources": [
     {
       "name": "DAAD日本",
-      "checkedOn": "2026-10-20",
-      "endpoint": "https://www.daad.jp/ja/news/"
+      "error": "403 Client Error: Forbidden for url: https://www.daad.jp/ja/news/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/feed/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://ryugaku.jasso.go.jp/news/scholarship_2026.html"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/"
     },
     {
       "name": "在日ドイツ大使館",
-      "checkedOn": "2026-10-20",
-      "endpoint": "https://japan.diplo.de/ja-ja/service/study-908722"
+      "error": "400 Client Error: Bad Request for url: https://japan.diplo.de/.enodia/challenge?redirect=%2Fja-ja%2Fservice%2Fstudy-908722"
     },
     {
       "name": "在ドイツ日本国大使館",
@@ -32,21 +30,23 @@
     },
     {
       "name": "ミュンヘン工科大学（TUM）",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships"
     },
     {
       "name": "ボン大学",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/the-deutschlandstipendium/application"
     },
     {
       "name": "ボン大学",
-      "checkedOn": "2026-10-20",
+      "checkedOn": "2026-12-23",
       "endpoint": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students/costs-and-financing-for-international-students"
     }
   ],
   "errors": [
+    "DAAD日本: 403 Client Error: Forbidden for url: https://www.daad.jp/ja/news/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/feed/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/",
+    "在日ドイツ大使館: 400 Client Error: Bad Request for url: https://japan.diplo.de/.enodia/challenge?redirect=%2Fja-ja%2Fservice%2Fstudy-908722",
     "在ドイツ日本国大使館: 403 Client Error: Forbidden for url: https://www.de.emb-japan.go.jp/itprtop_ja/index.html"
   ]
 }

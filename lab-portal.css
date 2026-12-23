@@ -46,3 +46,7 @@
 .operator-jump{margin:8px 0 18px;text-align:center;font-weight:700}
 @media(max-width:1000px){.lab-portal-links{display:none}.lab-portal-header .lab-portal-cta{margin-left:auto}}
 @media(max-width:620px){.lab-portal-header{gap:8px;padding:10px}.lab-portal-brand{gap:6px;font-size:15px}.lab-portal-brand img{width:37px;height:37px}.lab-portal-brand small{font-size:10px}.lab-portal-header .lab-portal-cta{display:none}.lab-portal-menu summary{font-size:12px;padding:8px}.lab-portal-hero{min-height:0}.lab-hero-photo{grid-template-columns:55% 45%;height:250px;position:relative;z-index:auto;order:-1}.lab-portal-hero:before{display:none}.lab-hero-content{padding:24px 18px 22px}.lab-portal-hero h1{font-size:31px}.lab-portal-hero h1 span{font-size:25px}.lab-hero-lead{font-size:15px}.lab-hero-actions a{flex:1;min-width:130px;padding:10px}.lab-hero-topics a{font-size:12px}.operator-country summary{padding:17px 14px;font-size:17px}.operator-country-content{padding:0 10px 12px}.founder-greeting>.founderMessage{padding:16px}}
+
+/* Correct the source photograph's stored sideways orientation without modifying the original. */
+.lab-portal-hero[style*="column-megumi-town"] .lab-hero-city{position:relative;overflow:hidden;container-type:size;background-image:none}
+.lab-portal-hero[style*="column-megumi-town"] .lab-hero-city::before{content:"";position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg);background:var(--lab-city) center/cover no-repeat}

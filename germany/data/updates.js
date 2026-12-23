@@ -1,5 +1,13 @@
 window.GERMANY_UPDATES = [
   {
+    "title": "ミュンヘン大学（LMU）で実証文化学・欧州民俗学を学ぶスギモトさんが現役生として参加しました",
+    "date": "2026-12-23",
+    "url": "index.html#student-sugimoto",
+    "category": "現役生参加",
+    "image": "images/sugimoto.webp",
+    "enabled": true
+  },
+  {
     "title": "ハンガリー留学ラボ代表の金子欣哉が、第17回「みんなの夢AWARD」の一次選考を通過しました。",
     "date": "2026-12-09",
     "url": "https://yumeaward.jp/1037",

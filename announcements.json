@@ -1,5 +1,13 @@
 [
   {
+    "title": "ハンガリー政府奨学金（Stipendium Hungaricum）2027年秋入学：募集受付中（日本時間1月15日22時締切）",
+    "type": "お知らせ",
+    "date": "2026-12-23",
+    "url": "/guide-stipendium-hungaricum-2027.html",
+    "enabled": true,
+    "pinnedUntil": "2027-01-16"
+  },
+  {
     "title": "フランスの現役留学生・ヒロヤさん（建築デザイン・都市計画）が参加しました。",
     "type": "お知らせ",
     "date": "2026-12-23",
@@ -20,7 +28,8 @@
     "type": "お知らせ",
     "date": "2026-12-23",
     "url": "https://hungarystudy.org/hungary-cs-support-integration.html",
-    "enabled": true
+    "enabled": true,
+    "pinnedUntil": "2027-01-23"
   },
   {
     "title": "新しい現役生・ソウイチロウさん（BME／Software Engineering）が参加しました。",

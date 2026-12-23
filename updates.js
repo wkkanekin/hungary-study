@@ -10,6 +10,16 @@
     { url: 'official-news.json', type: 'お知らせ', customType: true },
     { url: 'announcements.json', type: 'お知らせ', customType: true }
   ];
+  const COUNTRY_SOURCES = [
+    {url:'/germany/updates.json',type:'お知らせ',country:'ドイツ',base:'/germany/',regional:true},
+    {url:'/germany/data/news.json',type:'お知らせ',country:'ドイツ',base:'/germany/',regional:true},
+    {url:'/germany/columns.json',type:'コラム',country:'ドイツ',base:'/germany/',regional:true},
+    {url:'/italy/data/site-updates.json',type:'お知らせ',country:'イタリア',base:'/italy/',regional:true},
+    {url:'/italy/data/news.json',type:'お知らせ',country:'イタリア',base:'/italy/',regional:true},
+    {url:'/poland/data/site-updates.json',type:'お知らせ',country:'ポーランド',base:'/poland/',regional:true},
+    {url:'/poland/data/news.json',type:'お知らせ',country:'ポーランド',base:'/poland/',regional:true}
+  ];
+  const holdTobitate = raw => /トビタテ|トビ立て|tobitate|data_00202\.html/i.test([raw.title, raw.sourceTitle, raw.source, raw.url].join(' '));
   const TYPES = new Set(['ガイド', 'コラム', 'YouTube', 'サービス', 'お知らせ']);
   const dayKey = time => Math.floor((time + JST) / DAY);
 
@@ -32,12 +42,12 @@
       if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
       const internal = url.origin === new URL(base).origin || ['hungarystudy.org', 'www.hungarystudy.org'].includes(url.hostname);
       const key = new URL(url.href);
-      key.hash = '';
+      key.hash = internal && /^#(?:student-|zoom-|service|students|youtube)/.test(url.hash) ? url.hash : '';
       for (const name of [...key.searchParams.keys()]) {
         if (/^utm_/i.test(name) || ['fbclid', 'gclid'].includes(name)) key.searchParams.delete(name);
       }
       key.searchParams.sort();
-      let identity = internal ? key.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') + key.search : key.href;
+      let identity = internal ? key.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') + key.search + key.hash : key.href;
       const ytHost = /^(www\.|m\.)?youtube\.com$/.test(url.hostname) || url.hostname === 'youtu.be';
       if (ytHost) {
         const video = url.hostname === 'youtu.be' ? url.pathname.slice(1) :
@@ -53,19 +63,21 @@
     for (const group of groups) {
       if (!Array.isArray(group.data)) continue;
       for (const raw of group.data) {
-        if (!raw || raw.enabled !== true || raw.draft === true || raw.published === false || raw.comingSoon === true) continue;
+        if (!raw || holdTobitate(raw) || (group.regional ? raw.enabled === false : raw.enabled !== true) || raw.draft === true || raw.published === false || raw.comingSoon === true) continue;
         if (raw.status != null && raw.status !== 'published') continue;
         // 動画の公開はdate、更新はupdatedAtに日付を記録すると新着情報に反映されます。
         const updatedTime = group.type === 'YouTube' ? parseDate(raw.updatedAt) : NaN;
         const isUpdate = Number.isFinite(updatedTime);
         const time = isUpdate ? updatedTime : parseDate(raw.publishedAt ?? raw.date);
-        const link = normalizeURL(raw.url, base);
+        const groupBase = group.base ? new URL(group.base,base).href : base;
+        const target = group.regional && typeof raw.url === 'string' && raw.url.startsWith('#') ? 'index.html'+raw.url : raw.url;
+        const link = normalizeURL(target, groupBase);
         const title = typeof raw.title === 'string' ? raw.title.trim() : '';
         if (!Number.isFinite(time) || time > now || !link || !title) continue;
         const type = group.customType && TYPES.has(raw.type) ? raw.type : group.type;
         const date = new Date(time + JST).toISOString().slice(0, 10);
-        const image = group.customType && typeof raw.image === 'string' && /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(raw.image) ? raw.image : '';
-        items.push({ title, type, time, date, isUpdate, ...link, image,
+        const image = typeof raw.image === 'string' && (group.regional ? /^images\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i : /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i).test(raw.image) ? new URL(raw.image,groupBase).pathname : '';
+        items.push({ title, type, time, date, isUpdate, ...link, image, country:group.country||'',
           isPinned: group.customType === true && now < parseDate(raw.pinnedUntil),
           isNew: dayKey(now) - dayKey(time) >= 0 && dayKey(now) - dayKey(time) < 7 });
       }
@@ -81,17 +93,24 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { parseDate, normalizeURL, buildItems, SOURCES };
+    module.exports = { parseDate, normalizeURL, buildItems, SOURCES, COUNTRY_SOURCES };
   }
   if (typeof document === 'undefined') return;
   const list = document.getElementById('updates-list');
   const status = document.getElementById('updates-status');
   if (!list || !status) return;
+  const europe = list.dataset.scope === 'europe';
+  const more = document.getElementById('updates-more');
+  const sources = europe ? [...SOURCES,...COUNTRY_SOURCES] : SOURCES;
+  let visibleCount = europe ? 10 : 5, lastItems=[], lastFailures=0;
+  if(more) more.addEventListener('click',()=>{visibleCount+=10; render(lastItems,lastFailures)});
   let running = false;
   let signature = '';
 
   function render(items, failures) {
-    const shown = items.slice(0, 5);
+    lastItems=items; lastFailures=failures;
+    const shown = items.slice(0, visibleCount);
+    if(more) more.hidden=items.length<=visibleCount;
     const nextSignature = JSON.stringify(shown);
     // Do not replace links (and keyboard focus) during an unchanged refresh.
     if (signature !== nextSignature) {
@@ -106,7 +125,7 @@
         const date = document.createElement('time');
         date.className = 'updatesDate'; date.dateTime = item.date; date.textContent = item.date.replace(/-/g, '/');
         const type = document.createElement('span');
-        type.className = 'updatesType'; type.textContent = item.type;
+        type.className = 'updatesType'; type.textContent = item.country ? item.country+'・'+item.type : item.type;
         const title = document.createElement('span');
         title.className = 'updatesTitle';
         title.textContent = ['ガイド', 'コラム', 'YouTube'].includes(item.type) ? `「${item.title}」を${item.isUpdate ? '更新' : '公開'}しました` : item.title;
@@ -125,6 +144,7 @@
           title.classList.add('updatesTitleWithPhoto');
           title.append(thumb, titleText);
         }
+        if(item.isPinned){const pin=document.createElement('span');pin.className='updatesPinned';pin.textContent='重要・固定';title.append(pin);}
         a.append(date, type, title);
         if (item.isNew) {
           const badge = document.createElement('span'); badge.className = 'updatesNew'; badge.textContent = 'NEW'; a.append(badge);
@@ -145,7 +165,8 @@
       url.searchParams.set('_updates', String(Date.now()));
       const response = await fetch(url.href, { cache: 'no-store', signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
+      const payload = await response.json();
+      const data = Array.isArray(payload) ? payload : payload?.items;
       if (!Array.isArray(data)) throw new Error('Expected a JSON array');
       return { ...source, data };
     } finally { clearTimeout(timeout); }
@@ -155,7 +176,7 @@
     if (running) return;
     running = true;
     try {
-      const results = await Promise.allSettled(SOURCES.map(fetchSource));
+      const results = await Promise.allSettled(sources.map(fetchSource));
       const groups = results.filter(r => r.status === 'fulfilled').map(r => r.value);
       render(buildItems(groups, Date.now(), document.baseURI), results.length - groups.length);
     } catch (error) {

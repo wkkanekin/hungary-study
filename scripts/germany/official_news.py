@@ -116,7 +116,7 @@ def refresh_news(data,fetch,today_text):
     with ThreadPoolExecutor(max_workers=4) as pool:
         for items,records,errors,status in pool.map(worker,config['sources']):
             by.update({i['url']:i for i in items});state.update(records);failures.extend(errors);statuses.append(status)
-    old['items']=sorted(by.values(),key=lambda i:i['date'],reverse=True)[:100]
+    old['items']=sorted((i for i in by.values() if not re.search(r'トビタテ|トビ立て|tobitate|data_00202\.html', i['title']+' '+i['url'], re.I)),key=lambda i:i['date'],reverse=True)[:100]
     old['lastAttempt']=today_text
     if any('checkedOn' in s for s in statuses):old['checkedOn']=today_text
     report=dict(attemptedOn=today_text,sources=statuses,errors=failures)

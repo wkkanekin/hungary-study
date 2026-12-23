@@ -1,6 +1,6 @@
 {
   "blocked_urls": [],
-  "supplemental_max_items": 2,
+  "supplemental_max_items": 0,
   "sources": [
     {
       "name": "Stipendium Hungaricum公式",
@@ -58,18 +58,6 @@
       ],
       "selector": "dl.linklist_date",
       "kind": "mofa"
-    },
-    {
-      "name": "トビタテ！留学JAPAN（文部科学省・JASSO）",
-      "url": "https://tobitate-mext.jasso.go.jp/news/",
-      "hosts": [
-        "tobitate-mext.jasso.go.jp"
-      ],
-      "selector": "article.p-news-list__post",
-      "title_selector": ".title",
-      "link_selector": "a.wide_link",
-      "link_pattern": "/news/[^/]+\\.html$",
-      "supplement": true
     },
     {
       "name": "JASSO",

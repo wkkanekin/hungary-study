@@ -8,7 +8,8 @@
     {id:'cz',name:'チェコ',code:'CZE'},
     {id:'fr',name:'フランス',code:'FRA'},
     {id:'es',name:'スペイン',code:'ESP'},
-    {id:'at',name:'オーストリア',code:'AUT'}
+    {id:'at',name:'オーストリア',code:'AUT'},
+    {id:'nl',name:'オランダ',code:'NLD'}
   ];
   const findCountry = id => countries.find(c=>c.id===id);
   const get = async (url, format='json') => {

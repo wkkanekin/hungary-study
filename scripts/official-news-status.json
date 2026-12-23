@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
-  "sourcesSuccessful": 6,
-  "sourcesTotal": 9,
-  "publishedItems": 2,
+  "sourcesSuccessful": 7,
+  "sourcesTotal": 10,
+  "publishedItems": 4,
   "errors": [
     "Stipendium Hungaricum公式: ValueError: News selector matched no entries",
     "Study in Hungary（Tempus）: HTTPError: HTTP Error 404: Not Found",

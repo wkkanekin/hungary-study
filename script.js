@@ -618,20 +618,20 @@ async function loadColumns() {
  const bookingBtn = disabled
  ? `
    <a class="btn" href="#" aria-disabled="true" onclick="return false;">
-     オンライン面談を依頼する（準備中）
+     <img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談（準備中）
    </a>
 
    <a class="btn" href="#" aria-disabled="true" onclick="return false;">
-     LINEチャット相談を依頼する（準備中）
+     <img class="booking-brand" src="/images/brand/line.svg" alt="">LINE相談（準備中）
    </a>
  `
  : `
    ${stu.bookingUrl
-     ? `<a class="btn primary" href="${esc(stu.bookingUrl)}" target="_blank" rel="noopener">オンライン面談を依頼する</a>`
-     : `<a class="btn" href="#" aria-disabled="true" onclick="return false;">オンライン面談を依頼する（準備中）</a>`}
+     ? `<a class="btn primary" href="${esc(stu.bookingUrl)}" target="_blank" rel="noopener"><img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談</a>`
+     : `<a class="btn" href="#" aria-disabled="true" onclick="return false;"><img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談（準備中）</a>`}
 
    <a class="btn lineConsultBtn" href="arrival-support.html?student=${encodeURIComponent(stu.id)}">
-     LINEチャット相談を依頼する
+     <img class="booking-brand" src="/images/brand/line.svg" alt="">LINE相談
    </a>
  `;
  // 追加メタ行（存在するものだけ表示）
@@ -725,7 +725,7 @@ Array.isArray(stu.reviews) && stu.reviews.length
 }
 
 
-${bookingBtn}
+<div class="hu-booking-actions">${bookingBtn}</div>
  `;
 
  studentListEl.appendChild(card);

@@ -108,6 +108,7 @@
   let signature = '';
 
   function render(items, failures) {
+    items=items.filter(item=>item.isPinned||item.isNew);
     lastItems=items; lastFailures=failures;
     const shown = items.slice(0, visibleCount);
     if(more) more.hidden=items.length<=visibleCount;

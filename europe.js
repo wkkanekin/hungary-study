@@ -25,12 +25,13 @@
     'it:yuyuka':'文系','it:rio':'文理融合','it:saku':'文系','it:daisuke':'文系','pl:yuyuka':'文系','pl:riko':'文系','pl:akane':'文系','pl:sara':'文系','pl:nanako':'文系','pl:tomoki':'文系','pl:hirami':'文系','cz:haruna':'文系','fr:hiroya':'文理融合'
   };
   const fieldOf = s => s.field||fieldMap[s.country+':'+s.localId]||'その他・未記載';
+  const workOf = v => {if(v===null||v===undefined||String(v).trim()==="")return "未記載";const t=String(v).trim();if(/^(?:なし|無|0(?:年)?|未経験|ありません)$/.test(t))return "なし";if(typeof v==="number"&&v>0||/[1-9１-９]|あり|就業|勤務|社会人/.test(t))return "あり";return "未記載"};
   const valid = s => s.id && s.name && s.university;
   async function hungary(){
     const list=await get('/students.json');
     return list.filter(s=>s.enabled===true).map(s=>({
       id:'hu:'+s.id,localId:s.id,country:'hu',name:s.name,university:s.university,major:s.major,
-      degree:degree([s.major,s.year].join(' ')),photo:absolute(s.avatar||'','/'),url:'/hungary.html#student-'+encodeURIComponent(s.id),search:[s.region,s.course,s.bio,safeText(s.tags)].join(' ')
+      degree:degree([s.major,s.year].join(' ')),work:workOf(s.workYears),photo:absolute(s.avatar||'','/'),url:'/hungary.html#student-'+encodeURIComponent(s.id),search:[s.region,s.course,s.bio,safeText(s.tags)].join(' ')
     })).filter(valid);
   }
   async function countryPage(c){
@@ -44,7 +45,7 @@
       const info=a.querySelector('.profileText')?.textContent||'';
       return {id:(id==='yuyuka'&&['it','pl'].includes(c.id))?'shared:yuyuka':c.id+':'+id,localId:id,country:c.id,
         name:a.querySelector('h3')?.textContent.trim(),university,major,
-        degree:degree([major,value(/現在の学年/),value(/^専攻/)].join(' ')),
+        degree:degree([major,value(/現在の学年/),value(/^専攻/)].join(' ')),work:workOf(value(/社会人経験/)),
         photo:absolute(a.querySelector('.avatar img')?.getAttribute('src')||'',c.site),
         url:c.site+'#'+a.id,search:info+' '+value(/^地域$/)};
     }).filter(valid);
@@ -53,7 +54,7 @@
     const data=await get('/data/europe-students.json');
     return data.filter(s=>s.enabled===true&&findCountry(s.country)&&!findCountry(s.country).site).map(s=>({
       id:s.personId||s.country+':'+s.id,localId:s.id,country:s.country,name:s.name,university:s.university,major:s.major,
-      degree:degree([s.major,s.degree].join(' ')),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||''
+      degree:degree([s.major,s.degree].join(' ')),work:workOf(s.fields?.['社会人経験']),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||''
     })).filter(valid);
   }
   let flags={};let rows=[];let failures=[];
@@ -95,13 +96,13 @@
   }
   function setupSearch(){
     const grid=document.getElementById('student-grid');if(!grid)return;
-    const q=document.getElementById('student-q'),u=document.getElementById('student-university'),d=document.getElementById('student-degree'),f=document.getElementById('student-field'),status=document.getElementById('result-status');
+    const q=document.getElementById('student-q'),u=document.getElementById('student-university'),d=document.getElementById('student-degree'),f=document.getElementById('student-field'),w=document.getElementById('student-work'),status=document.getElementById('result-status');
     const params=new URLSearchParams(location.search);let country=findCountry(params.get('country'))?params.get('country'):'';
-    q.value=params.get('q')||'';
+    q.value=params.get('q')||'';d.value=params.get('degree')||'';f.value=params.get('field')||'';w.value=params.get('work')||'';
     const choices=()=>{const chosen=u.value;u.replaceChildren(el('option','','すべての大学'));u.firstChild.value='';[...new Set(rows.filter(s=>!country||s.country===country).map(s=>s.university))].sort((a,b)=>a.localeCompare(b,'ja')).forEach(v=>{const opt=el('option','',v);opt.value=v;u.append(opt)});u.value=[...u.options].some(o=>o.value===chosen)?chosen:''};
     function render(){
       const terms=q.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-      const matches=rows.filter(s=>(!country||s.country===country)&&(!u.value||s.university===u.value)&&(!d.value||s.degree===d.value)&&(!f.value||fieldOf(s)===f.value||(['文系','理系'].includes(f.value)&&fieldOf(s)==='文理融合'))&&terms.every(t=>[s.name,s.university,s.major,s.search,findCountry(s.country).name].join(' ').toLocaleLowerCase().includes(t)));
+      const matches=rows.filter(s=>(!country||s.country===country)&&(!u.value||s.university===u.value)&&(!d.value||s.degree===d.value)&&(!f.value||fieldOf(s)===f.value||(['文系','理系'].includes(f.value)&&fieldOf(s)==='文理融合'))&&(!w.value||s.work===w.value)&&terms.every(t=>[s.name,s.university,s.major,s.search,findCountry(s.country).name].join(' ').toLocaleLowerCase().includes(t)));
       const groups=new Map();for(const s of matches){if(!groups.has(s.id))groups.set(s.id,[]);groups.get(s.id).push(s)}
       grid.replaceChildren();status.textContent=groups.size+'名の現役留学生'+(failures.length?'（一部情報の取得に失敗しました）':'');
       if(!groups.size){const empty=el('div','student-empty');empty.append(el('h3','',country&&!findCountry(country).site&&!rows.some(s=>s.country===country)?'プロフィール掲載準備中です':'該当する現役留学生がいません'),el('p','','条件を変更するか、他の国の現役留学生一覧をご覧ください。'));grid.append(empty)}
@@ -110,7 +111,7 @@
         const image=s.photo?el('img','avatar'):el('div','avatar-fallback',s.name.slice(0,1));if(s.photo){image.src=s.photo;image.alt='';image.loading='lazy';image.onerror=()=>image.replaceWith(el('div','avatar-fallback',s.name.slice(0,1)))}
         for(const a of group){if(flags[a.country])locationLine.append(flag(a.country));locationLine.append(document.createTextNode(findCountry(a.country).name+' '))}
         details.append(locationLine,el('h3','',s.name));top.append(image,details);card.append(top);
-        for(const a of group){card.append(el('p','student-university',a.university),el('p','student-major',a.major||'専攻情報はプロフィールをご確認ください。'),el('p','student-category',a.degree+' ・ '+fieldOf(a)))}
+        for(const a of group){card.append(el('p','student-university',a.university),el('p','student-major',a.major||'専攻情報はプロフィールをご確認ください。'),el('p','student-category',a.degree+' ・ '+fieldOf(a)+' ・ 社会人経験：'+a.work))}
         const actions=el('div','profile-actions');
         for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link)}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
           const dl=el('dl','student-fields');for(const [key,val] of Object.entries(a.fields||{})){dl.append(el('dt','',key),el('dd','',val))}
@@ -121,8 +122,8 @@
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
     }
-    document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();country=a.dataset.filter;const p=new URLSearchParams();if(country)p.set('country',country);if(q.value)p.set('q',q.value);history.replaceState(null,'','/students.html'+(p.size?'?'+p:''));choices();render()}));
-    q.addEventListener('input',render);u.addEventListener('change',render);d.addEventListener('change',render);f.addEventListener('change',render);
+    document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();country=a.dataset.filter;const p=new URLSearchParams();if(country)p.set('country',country);if(q.value)p.set('q',q.value);if(d.value)p.set('degree',d.value);if(f.value)p.set('field',f.value);if(w.value)p.set('work',w.value);history.replaceState(null,'','/students.html'+(p.size?'?'+p:''));choices();render()}));
+    q.addEventListener('input',render);u.addEventListener('change',render);d.addEventListener('change',render);f.addEventListener('change',render);w.addEventListener('change',render);
     document.getElementById('student-search').addEventListener('submit',e=>{e.preventDefault();render()});
     document.getElementById('student-search').addEventListener('reset',()=>setTimeout(()=>{country='';choices();render();history.replaceState(null,'','/students.html')},0));
     choices();render();

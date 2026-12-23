@@ -1,13 +1,13 @@
 {
   "hero": {
-  "pcImageUrl": "images/hero-image-pc.jpg",
-  "tabImageUrl": "images/hero-image-tab.jpg",
-  "spImageUrl": "images/hero-image-sp.jpg",
-  "logoUrl": "images/Hu留学ラボ.jpg",
-  "logoAlt": "Hungary Study",
-  "imageVersion": "20260624-1",
-  "logoVersion": "20260316-1"
-},
+    "pcImageUrl": "images/hero-image-pc.jpg",
+    "tabImageUrl": "images/hero-image-tab.jpg",
+    "spImageUrl": "images/hero-image-sp.jpg",
+    "logoUrl": "images/Hu留学ラボ.jpg",
+    "logoAlt": "Hungary Study",
+    "imageVersion": "20260624-1",
+    "logoVersion": "20260316-1"
+  },
   "favicon": {
     "url": "/images/favicon-32x32.png",
     "type": "image/png",
@@ -35,28 +35,34 @@
   ],
   "snsIcons": {
     "YouTube": {
-      "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21.6 7.2a3 3 0 0 0-2.1-2.1C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.5.5A3 3 0 0 0 2.4 7.2 31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.7.5 7.5.5 7.5.5s5.8 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.4-4.8z\"/><path d=\"M10 15.5V8.5L16 12l-6 3.5z\" fill=\"white\"/></svg>"
+      "type": "img",
+      "url": "/images/brand/youtube.svg",
+      "alt": "YouTube"
     },
     "Instagram": {
-      "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z\"/><path d=\"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z\" fill=\"white\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"white\"/></svg>"
+      "type": "img",
+      "url": "/images/brand/instagram.svg",
+      "alt": "Instagram"
     },
     "Facebook": {
-      "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V11H7.1v3h2.5v8h3.9z\"/></svg>"
+      "type": "img",
+      "url": "/images/brand/facebook.svg",
+      "alt": "Facebook"
     },
     "X": {
-      "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.9 2H22l-6.8 7.8L23 22h-6.4l-5-6.6L5.7 22H2l7.4-8.5L1 2h6.6l4.5 5.9L18.9 2z\"/></svg>"
+      "type": "img",
+      "url": "/images/brand/x.svg",
+      "alt": "X"
     },
     "TikTok": {
-      "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16.6 2c.4 2.4 1.8 4.2 4.4 4.6v3.3c-1.6.1-3.1-.4-4.4-1.2v7.1c0 4-3.3 6.7-7.1 6.2-2.7-.4-5-2.7-5.4-5.5C3.5 12.9 6.4 10 10 10c.4 0 .8 0 1.2.1v3.6c-.3-.1-.6-.2-1-.2-1.8 0-3.2 1.5-3.2 3.3 0 1.8 1.4 3.3 3.2 3.3 2.1 0 3.3-1.6 3.3-3.7V2h3.1z\"/></svg>"
+      "type": "img",
+      "url": "/images/brand/tiktok.svg",
+      "alt": "TikTok"
     },
-     "note": {
-     "type": "svg",
-      "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h9l3 3v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M15 3v4a1 1 0 0 0 1 1h4\" fill=\"white\"/><path d=\"M7.5 11h9M7.5 14h9M7.5 17h6.5\" stroke=\"white\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></svg>"
+    "note": {
+      "type": "img",
+      "url": "/images/brand/note.svg",
+      "alt": "note"
     }
   }
 }

@@ -156,3 +156,43 @@
  .container :is(.field input,.field select,.field textarea){font-size:16px!important}
  .container :is(.comparisonTableWrap,.rankScroll){overflow-x:auto;max-width:100%}
 }
+
+/* Europe-wide branding and the revised controls. */
+.heading-flag{display:inline-block;vertical-align:middle;width:30px;height:20px;object-fit:cover;border:1px solid #cad6e0;border-radius:2px;margin-right:7px}
+body.country-lab{background:#f3f7fa;color:#182d43;--bg:#f3f7fa;--blue:#245e94}
+body.country-lab .section .secTitle{color:#15345a}
+body.country-lab .container{background:transparent}
+.hero-wide,.lab-portal-hero{background-color:#15345a!important;color:#fff!important}
+.hero-wide .hero-copy,.hero-wide .hero-copy h1,.hero-wide .hero-copy h1 span,.hero-wide .hero-copy>p:not(.eyebrow),.lab-portal-hero .lab-hero-content,.lab-portal-hero .lab-hero-content h1,.lab-portal-hero .lab-hero-content h1 span,.lab-portal-hero .lab-hero-lead,.lab-portal-hero .lab-hero-motto{color:#fff!important}
+.hero-wide .hero-copy .eyebrow,.lab-portal-hero .lab-hero-eyebrow{color:#e9c66b!important}
+.hero-wide .hero-stat{color:#182d43!important;background:#fff!important}
+.hero-wide .hero-stat strong{color:#15345a!important}
+.quick-search,.filter-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick-search label,.filter-form label{min-width:0}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-fields label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+.contact-fields .full{grid-column:1/-1}
+.contact-fields textarea{resize:vertical;border:1px solid #bfcddd;border-radius:6px;padding:10px;font:inherit;width:100%}
+.service-brand-heading{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.service-brand{width:48px;height:48px;object-fit:contain;flex:none}
+.snsIcon{background:#fff!important;color:#15345a!important}
+.snsIcon img{width:26px!important;height:26px!important}
+.hu-booking-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
+.hu-booking-actions .btn{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;min-width:0;white-space:normal;text-align:center;line-height:1.35;padding:12px 8px}
+.hu-booking-actions .booking-brand{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:3px;padding:3px;flex:none}
+@media(max-width:850px){
+ .hero-wide .hero-grid,.lab-portal-hero .lab-hero-content{background:#15345a!important;position:relative;z-index:1}
+ .hero-wide .hero-copy,.lab-portal-hero .lab-hero-content{visibility:visible!important;opacity:1!important}
+ .quick-search,.filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-fields input,.contact-fields select,.contact-fields textarea{font-size:16px}
+}
+@media(max-width:600px){
+ .quick-search,.filter-form,.contact-fields{grid-template-columns:minmax(0,1fr)!important}
+ .quick-search .btn,.filter-form .btn{grid-column:1/-1}
+ .contact-fields .full{grid-column:auto}
+ .contact-form .buttons{display:grid;grid-template-columns:1fr}
+ .hu-booking-actions .btn{font-size:13px;padding:8px 4px;min-height:52px}
+ .hu-booking-actions .booking-brand{width:25px;height:25px}
+ .service-brand{width:40px;height:40px}
+}
+[data-news-list] .newsItem[hidden]{display:none!important}

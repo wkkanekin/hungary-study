@@ -1,0 +1,158 @@
+/* Responsive layouts shared by the Europe portal and country labs. */
+.portal-mobile-menu{display:none}
+.archive-link{text-align:right;margin:18px 0}
+.central-contact{padding:24px;border:1px solid #dce4eb;border-radius:12px;background:#f3f7fa}
+.central-contact p:last-child{margin:16px 0 0;overflow-wrap:anywhere}
+.operator-country-list{padding:22px;border:1px solid #dce4eb;border-radius:12px;background:#fff;margin:22px 0}
+.operator-country-list h2{font-size:22px;color:#15345a;margin:0 0 16px}
+.operator-mini-grid{display:flex;flex-wrap:wrap;gap:14px}
+.operator-mini{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:164px;max-width:100%;padding:13px;border:1px solid #dce4eb;border-radius:10px;color:#15345a;background:#f3f7fa;text-decoration:none;line-height:1.45}
+.operator-mini:hover,.operator-mini:focus-visible{border-color:#245e94}
+.operator-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.operator-mini strong{font-size:16px}.operator-mini small{font-size:12px;color:#546779}.operator-mini span{font-size:11px;color:#245e94;margin-top:auto}
+.operator-detail .founderProfile,.operator-detail .founderMessage{margin:18px auto}
+.operator-back{color:#15345a;font-weight:700}
+.lab-hero-person{background-position:64% 45%}
+.archive-list{padding:0;list-style:none}.archive-list a{display:block;text-decoration:none;color:#15345a}.archive-list li{border-bottom:1px solid #dce4eb;padding:14px 0}.archive-list time{font-size:14px;color:#546779;display:block}
+@media(max-width:1100px){
+ .portal-header .nav-inner{min-height:70px;flex-wrap:nowrap;gap:12px;padding:10px 0}
+ .portal-header .nav-inner>nav{display:none}
+ .portal-header .nav-cta{margin-left:auto;display:inline-flex}
+ .portal-mobile-menu{display:block;position:relative;margin-left:auto;flex:none}
+ .portal-mobile-menu summary{list-style:none;cursor:pointer;border:1px solid #dce4eb;border-radius:7px;padding:10px;color:#15345a;font-size:14px;font-weight:700;min-height:44px;white-space:nowrap}
+ .portal-mobile-menu summary::-webkit-details-marker{display:none}
+ .portal-header .portal-mobile-menu nav{position:absolute;right:0;top:calc(100% + 10px);z-index:1200;display:grid;gap:0;padding:8px;min-width:min(290px,85vw);width:max-content;max-width:85vw;background:#fff;border:1px solid #dce4eb;border-radius:10px;box-shadow:0 10px 24px #15345a26}
+ .portal-header .portal-mobile-menu nav a{padding:12px 10px;border-bottom:1px solid #edf2f6;font-size:15px;white-space:normal}
+ .lab-portal-header .lab-portal-links{display:none}
+ .lab-portal-header .lab-portal-cta{margin-left:auto}
+ .lab-portal-menu summary{min-height:44px;padding:10px}
+ .hero-wide .hero-grid{min-height:490px;padding:42px 0 92px}
+ .hero-wide .hero-copy{max-width:68%}
+ .hero-wide .hero-stat{right:0;bottom:18px;max-width:100%;flex-wrap:nowrap}
+ .hero-wide h1{font-size:clamp(34px,5vw,48px)}
+ .map-layout{grid-template-columns:minmax(0,1fr) minmax(0,240px)}
+ .country-card,.advantages article,.team-group,.partner-grid article,.student-card,.quick-search>* ,.filter-form>*{min-width:0}
+ .filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-search{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto}
+ .portal-header .brand{white-space:normal;min-width:0}
+ .lab-portal-brand{min-width:0;flex-shrink:1}
+}
+@media(max-width:850px){
+ .shell{width:calc(100% - 32px)}
+ .section.shell,.countries-wrap .section,.about-band .section{padding-block:44px}
+ .hero-wide,.lab-portal-hero{min-height:0}
+ .hero-wide .hero-visual{position:relative;inset:auto;height:clamp(210px,37vw,310px);grid-template-columns:55% 45%;grid-template-rows:1fr;z-index:auto}
+ .hero-wide:before{display:none}
+ .hero-wide .hero-grid{display:block;min-height:0;padding:28px 0 18px}
+ .hero-wide .hero-copy{max-width:none;text-shadow:none}
+ .hero-wide h1{font-size:clamp(29px,4.5vw,40px);line-height:1.42}
+ .hero-wide .hero-stat{position:static;margin-top:22px;width:100%;max-width:none;justify-content:center;flex-wrap:nowrap}
+ .hero-photo-credits{padding-bottom:10px;text-align:left}
+ .lab-hero-photo{position:relative;inset:auto;order:-1;grid-template-columns:55% 45%;height:clamp(210px,37vw,310px);z-index:auto}
+ .lab-portal-hero:before{display:none}
+ .lab-hero-content{padding:28px 24px 24px}
+ .lab-portal-hero h1{font-size:clamp(30px,4.8vw,40px);line-height:1.4}
+ .lab-portal-hero h1 span{font-size:clamp(23px,3.5vw,30px)}
+ .lab-hero-lead{max-width:none}
+ .map-layout{grid-template-columns:minmax(0,1fr);gap:0}
+ #europe-map{height:clamp(300px,52vw,420px)}
+ .map-copy{padding:18px}
+ .quick-search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .quick-search .btn{grid-column:1/-1}
+ .student-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .student-card details{overflow-wrap:anywhere}
+ .updatesTitleWithPhoto{min-width:0}
+ .updatesThumbnail{flex:none}
+ .updatesLink{grid-template-columns:88px 72px minmax(0,1fr) auto}
+ .team-group h3{overflow-wrap:anywhere}
+ .partner-grid article .btn{max-width:100%;white-space:normal}
+}
+@media(max-width:600px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .shell{width:calc(100% - 28px)}
+ .portal-header .nav-inner{min-height:64px;gap:8px}
+ .portal-header .brand{gap:8px;font-size:15px;line-height:1.35}
+ .portal-header .brand-logo{width:40px;height:40px}
+ .portal-header .brand small{font-size:10px;letter-spacing:.04em}
+ .portal-header .nav-cta,.lab-portal-header .lab-portal-cta{display:none}
+ .portal-mobile-menu summary,.lab-portal-menu summary{font-size:13px;padding:9px;min-height:44px}
+ .hero-wide .hero-visual,.lab-hero-photo{height:clamp(165px,49vw,250px)}
+ .hero-wide .hero-grid{padding:23px 0 14px}
+ .hero-wide h1{font-size:clamp(25px,7vw,32px);margin-bottom:14px}
+ .hero-wide .hero-lead{font-size:16px;line-height:1.7}
+ .hero-wide .hero-copy p{line-height:1.75}
+ .hero-wide .buttons,.lab-hero-actions,.recruit-box .buttons{display:grid;grid-template-columns:1fr;gap:9px}
+ .hero-wide .buttons a,.lab-hero-actions a{width:100%;min-width:0;white-space:normal;min-height:48px}
+ .hero-wide .hero-stat{padding:12px;gap:8px}
+ .hero-wide .hero-stat strong{font-size:25px}
+ .hero-wide .hero-stat span{font-size:13px}
+ .hero-photo-credits,.lab-hero-credits{font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+ .lab-portal-header{padding:10px 12px;gap:8px}
+ .lab-portal-brand{font-size:15px;line-height:1.35}
+ .lab-portal-brand span{min-width:0;overflow-wrap:anywhere}
+ .lab-portal-brand img{width:38px;height:38px;flex:none}
+ .lab-portal-menu nav{max-height:70vh;overflow-y:auto}
+ .lab-hero-content{padding:22px 16px}
+ .lab-portal-hero h1{font-size:28px}.lab-portal-hero h1 span{font-size:23px}
+ .lab-hero-lead{font-size:15px}
+ .lab-hero-topics a{min-height:40px;display:flex;align-items:center;max-width:100%;white-space:normal}
+ .section.shell,.countries-wrap .section,.about-band .section{padding-block:32px}
+ .page-heading{padding:25px 0}
+ .page-heading h1{font-size:27px}
+ .advantages,.country-grid,.team-grid,.partner-grid,.student-grid{grid-template-columns:1fr!important}
+ .country-card{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px 14px;padding:15px}
+ .country-card .country-actions{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+ .country-card .btn{min-height:44px}
+ .advantages article,.student-card{padding:15px}
+ .student-card-top>div{min-width:0}
+ .student-card .profile-actions{display:grid;grid-template-columns:1fr}
+ .student-card .profile-actions .btn{white-space:normal;min-height:44px}
+ .filter-form,.quick-search{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}
+ .filter-form select,.filter-form input,.quick-search select,.quick-search input{font-size:16px;height:48px;min-width:0}
+ .filter-form button,.quick-search button{min-height:48px}
+ .country-filters{gap:6px}
+ .country-filters a{min-height:44px;padding:8px;font-size:13px}
+ .updatesLink{grid-template-columns:auto auto minmax(0,1fr);gap:6px;align-items:center;padding:13px 0}
+ .updatesTitle,.updatesTitleWithPhoto{grid-column:1/-1;line-height:1.65;overflow-wrap:anywhere}
+ .updatesNew{grid-row:1;grid-column:3;justify-self:end}
+ .updatesPinned{font-size:11px}
+ .portal-award{grid-template-columns:1fr;padding:13px}
+ .central-contact{padding:16px}
+ .central-contact .buttons,.partner-grid article .btn{width:100%}
+ .operator-country-list{padding:14px;margin:14px 0}
+ .operator-country-list h2{font-size:17px}
+ .operator-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .operator-mini{width:100%;padding:9px}
+ .operator-mini strong{font-size:14px;overflow-wrap:anywhere}
+ .operator-mini small{font-size:11px}
+ .operator-mini span{font-size:10px}
+ .operator-detail .founderProfileGrid{grid-template-columns:minmax(0,1fr)!important}
+ .operator-detail .founderPhoto{max-width:210px;margin:auto}
+ .portal-footer .footer-inner{gap:12px}
+ .footer-inner nav a{min-height:44px;display:flex;align-items:center}
+ /* Legacy country layouts and embedded content */
+ .container{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+ .container .section{min-width:0;max-width:100%}
+ .container :is(.grid3,.basicGrid,.dailyGuideGrid,.recentStudentGrid,.featuredGuideGrid,.consultFlow,.studentList,.twoColsRow,.formGrid,.mapLayout,.topNoteGrid,.topColumnGrid,.studentGrid,.supportComparison){grid-template-columns:minmax(0,1fr)!important}
+ .container :is(.card,.mapCard,.studentCard,.searchBox,.recentStudent,.basicCard,.dailyGuideCard,.founderProfile,.founderMessage,.metaBox,.sectionActions,.comparisonCard){min-width:0;max-width:100%}
+ .container :is(.studentTop,.recentStudent)>div{min-width:0;overflow-wrap:anywhere}
+ .container :is(.studentName,.profileUniversity,.profileText,.metaV,.founderList,.faqA,.introText,.basicDesc){overflow-wrap:anywhere}
+ .container :is(.field input,.field select,.field textarea,.filterTools input,.filterTools select){font-size:16px!important;max-width:100%;min-width:0}
+ .container :is(.studentActions,.sectionActions,.ctaRow,.mapBar,.mapRight,.mapLeft){flex-wrap:wrap;min-width:0}
+ .container :is(.studentActions,.sectionActions,.ctaRow) .btn{white-space:normal;max-width:100%;min-height:44px}
+ .container :is(.comparisonTableWrap,.rankScroll){max-width:100%;overflow-x:auto}
+ .container iframe{max-width:100%}
+ .container .secTitle{font-size:clamp(22px,6vw,28px);line-height:1.5;overflow-wrap:anywhere}
+}
+@media(max-width:850px){
+ .container>.lab-portal-header{margin:0 -4px}
+ .container>.lab-portal-hero{margin-top:0}
+ .container :is(.studentCard,.recentStudent,.basicCard,.dailyGuideCard,.founderProfile,.founderMessage){min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+ .container{padding-left:12px!important;padding-right:12px!important}
+ .container :is(.studentTop,.founderProfileGrid,.card,.field,.mapLayout,.mapCard,.formGrid,.searchBox){min-width:0;max-width:100%}
+ .container :is(.studentActions,.ctaRow,.sectionActions) .btn{max-width:100%;white-space:normal}
+ .container :is(.field input,.field select,.field textarea){font-size:16px!important}
+ .container :is(.comparisonTableWrap,.rankScroll){overflow-x:auto;max-width:100%}
+}

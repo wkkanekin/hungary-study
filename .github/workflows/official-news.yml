@@ -37,12 +37,15 @@ jobs:
         id: collect
         continue-on-error: true
         run: python scripts/official_news.py
+      - name: Preserve monthly news archive
+        if: steps.collect.outcome == 'success' || github.event_name == 'push'
+        run: node scripts/build_news_archive.js
       - name: Record changes
-        if: steps.collect.outcome == 'success'
+        if: steps.collect.outcome == 'success' || github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add official-news.json scripts/official-news-state.json scripts/official-news-status.json
+          git add official-news.json scripts/official-news-state.json scripts/official-news-status.json data/news-archive.json
           if ! git diff --cached --quiet; then
             git commit -m "Update official study news"
             git pull --rebase origin main

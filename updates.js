@@ -19,7 +19,6 @@
     {url:'/poland/data/site-updates.json',type:'お知らせ',country:'ポーランド',base:'/poland/',regional:true},
     {url:'/poland/data/news.json',type:'お知らせ',country:'ポーランド',base:'/poland/',regional:true}
   ];
-  const holdTobitate = raw => /トビタテ|トビ立て|tobitate|data_00202\.html/i.test([raw.title, raw.sourceTitle, raw.source, raw.url].join(' '));
   const TYPES = new Set(['ガイド', 'コラム', 'YouTube', 'サービス', 'お知らせ']);
   const dayKey = time => Math.floor((time + JST) / DAY);
 
@@ -63,7 +62,7 @@
     for (const group of groups) {
       if (!Array.isArray(group.data)) continue;
       for (const raw of group.data) {
-        if (!raw || holdTobitate(raw) || (group.regional ? raw.enabled === false : raw.enabled !== true) || raw.draft === true || raw.published === false || raw.comingSoon === true) continue;
+        if (!raw || (group.regional ? raw.enabled === false : raw.enabled !== true) || raw.draft === true || raw.published === false || raw.comingSoon === true) continue;
         if (raw.status != null && raw.status !== 'published') continue;
         // 動画の公開はdate、更新はupdatedAtに日付を記録すると新着情報に反映されます。
         const updatedTime = group.type === 'YouTube' ? parseDate(raw.updatedAt) : NaN;
@@ -102,7 +101,7 @@
   if (!list || !status) return;
   const europe = list.dataset.scope === 'europe';
   const more = document.getElementById('updates-more');
-  const sources = europe ? [...SOURCES,...COUNTRY_SOURCES] : SOURCES;
+  const sources = europe ? [...SOURCES,...COUNTRY_SOURCES] : SOURCES.filter(s=>s.type !== 'YouTube');
   let visibleCount = europe ? 10 : 5, lastItems=[], lastFailures=0;
   if(more) more.addEventListener('click',()=>{visibleCount+=10; render(lastItems,lastFailures)});
   let running = false;

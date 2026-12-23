@@ -5,7 +5,76 @@
 <link rel="icon" href="/images/europe-study-lab-logo.webp"><link rel="stylesheet" href="/europe.css?v=20261223-r8">
 <link rel="stylesheet" href="/germany/vendor/leaflet/leaflet.css"><script src="/germany/vendor/leaflet/leaflet.js" defer></script><script src="/europe.js?v=20261223-r8" defer></script>
 <script>const h=location.hash.slice(1);if(h&&(/^(student-)/.test(h)||['service','basics-cards','basic-scholarship','articles','columns','note-hub','comparison','search','students','recent-students','flow','arrivalSupport','faq','sns'].includes(h)))location.replace('/hungary.html'+location.search+location.hash);</script><script src="/updates.js?v=20261223-r2" defer></script><link rel="stylesheet" href="/responsive-lab.css?v=20261223-r2">
-<script src="/central-contact.js?v=20261223-r3" defer></script><link rel="stylesheet" href="/portal-unified.css?v=20261223-r5"></head><body>
+<script src="/central-contact.js?v=20261223-r3" defer></script><link rel="stylesheet" href="/portal-unified.css?v=20261223-r5">
+<link rel="stylesheet" href="/lala-language-banner.css?v=20261206">
+<script src="/lala-language-banner.js?v=20261206" defer></script>
+<style>
+.sh27Card{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:1100;width:min(300px,calc(100vw - 24px));box-sizing:border-box;border-radius:12px;background:#102e56;box-shadow:0 6px 24px #102e5633;border-top:4px solid #e5b957;opacity:var(--sh-progress,0);transform:translateX(calc((var(--sh-progress,0) - 1)*48px));visibility:hidden;pointer-events:none}
+.sh27Card[data-show]{visibility:visible;pointer-events:auto}
+.sh27Card a{display:block;padding:15px 16px;color:white;text-decoration:none;line-height:1.5;text-align:left}
+.sh27Card b{display:inline-block;background:#bc2036;color:white;border-radius:5px;padding:3px 9px;font-size:13px}
+.sh27Card strong,.sh27Card time,.sh27Card span{display:block}
+.sh27Card strong{margin-top:8px;font-size:20px;color:white}
+.sh27Card time{color:#ffe19a;font-size:14px;font-weight:700}
+.sh27Card span{background:white;color:#102e56;text-align:center;font-size:14px;font-weight:700;border-radius:7px;padding:7px;margin-top:12px}
+.sh27Card a:hover span{background:#ffe19a}
+.sh27Card button{position:absolute;right:1px;top:1px;width:44px;height:44px;background:transparent;border:none;color:white;font:24px/1 sans-serif;cursor:pointer}
+.sh27Card :focus-visible{outline:3px solid #ffe19a;outline-offset:-3px}
+@media(max-width:760px){
+.sh27Card{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(270px,calc(100vw - 24px))}
+.sh27Card a{padding:10px 12px}
+.sh27Card strong{font-size:17px;margin-top:4px}
+.sh27Card time{font-size:13px}
+.sh27Card span{margin-top:7px;padding:5px}
+body:has(.sh27Card[data-show]) #lala-language-banner{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.sh27Card{transform:none}}
+</style>
+</head><body>
+<aside class="sh27Card" aria-label="奨学金のお知らせ" inert>
+    <button type="button" aria-label="奨学金のお知らせを閉じる">×</button>
+    <a href="https://stipendiumhungaricum.hu/apply/" target="_blank" rel="noopener noreferrer">
+      <b>2027年秋入学・募集開始</b>
+      <strong>ハンガリー政府奨学金</strong><small style="display:block;color:#fff;font-size:13px;margin-bottom:4px">Stipendium Hungaricum</small>
+      <time datetime="2027-01-15T22:00:00+09:00">締切 1月15日（金）22時（日本時間）</time>
+      <span>公式募集要項・申請方法を見る →</span>
+    </a>
+  </aside>
+  <script>
+  (() => {
+    const card=document.querySelector('.sh27Card'), key='sh27CardClosed';
+    const end=Date.parse(card.querySelector('time').dateTime);
+    if(Date.now()>=end) return;
+    try { if(sessionStorage.getItem(key)) return; } catch {}
+    let revealed=false, closed=false, pending=false;
+    function render(){
+      pending=false;
+      const h=innerHeight, y=scrollY;
+      let p=revealed?1:Math.min(1,Math.max(0,(y-Math.min(240,h*.32))/Math.max(140,h*.32)));
+      if(p===1) revealed=true;
+      if(p && matchMedia('(prefers-reduced-motion: reduce)').matches) p=1;
+      const other=window.matchMedia('(max-width:760px)').matches && y>h*2.5 && document.querySelector('#lala-language-banner[data-visible]:not([hidden])');
+      const show=!closed && Date.now()<end && p>0 && !other &&
+        !document.activeElement?.matches('input,textarea,select,[contenteditable=true]') &&
+        !document.querySelector('dialog[open],[role=dialog][aria-modal=true]');
+      card.style.setProperty('--sh-progress',p.toFixed(3));
+      card.toggleAttribute('data-show',show);
+      card.inert=!show;
+    }
+    function schedule(){if(!pending&&!closed){pending=true;requestAnimationFrame(render)}}
+    function dismiss(){closed=true;render();try{sessionStorage.setItem(key,'1')}catch{}}
+    card.querySelector('button').onclick=dismiss;
+    card.onkeydown=e=>{if(e.key==='Escape') dismiss()};
+    for(const event of ['scroll','resize','focusin','focusout','pageshow']) window.addEventListener(event,schedule,{passive:true});
+    document.addEventListener('DOMContentLoaded',()=>{
+      const lala=document.getElementById('lala-language-banner');
+      if(lala)new MutationObserver(schedule).observe(lala,{attributes:true,attributeFilter:['hidden','data-visible']});
+      schedule();
+    });
+    render();
+  })();
+  </script>
+
 <a class="skip" href="#main">本文へ移動</a>
 <header class="portal-header portal-home-header"><div class="shell nav-inner"><a class="brand" href="/"><img class="brand-logo" src="/images/europe-study-lab-logo.webp" alt="" width="56" height="56"><span>ヨーロッパ留学ラボ<small>Europe Study Lab</small></span></a><nav aria-label="メインナビゲーション"><a href="/countries.html">国別の留学ラボ</a><a href="/students.html">全現役留学生</a><a href="/#updates">お知らせ</a><a href="/philosophy.html">私たちの理念</a></nav><a class="nav-cta" href="/students.html">現役生を探す</a><details class="portal-mobile-menu"><summary aria-label="メニューを開く"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><nav aria-label="サイトメニュー"><a href="/countries.html">国別の留学ラボ</a><a href="/students.html">全現役留学生</a><a href="/#updates">お知らせ</a><a href="/#partnership">企業・学校の方へ</a><a href="/philosophy.html">私たちの理念</a><a href="/about.html">運営者について</a><a href="/#contact">お問い合わせ</a><a href="/?inquiry=feedback#contact" data-inquiry="feedback">ご意見箱</a><a href="/#poster">ポスター</a></nav></details></div></header>
 <main id="main"><section class="hero hero-wide"><div class="hero-visual" aria-hidden="true"><div class="hero-city"></div><div class="hero-students"></div></div><div class="shell hero-grid"><div class="hero-copy"><p class="eyebrow">EUROPE STUDY LAB</p><h1>海外大学への進学を、<br>もっと身近な選択肢に。</h1><p class="hero-lead">留学を、一部の人の特別なものにしない。<br>お金や環境が理由で、「判断する前に諦める」学生を減らしたい。</p><p>ヨーロッパの大学・大学院に正規留学する現役日本人学生と、海外の大学・大学院への進学を目指す日本の高校生・大学生・社会人、保護者の皆様をつなぐ留学相談プラットフォームです。</p><div class="buttons"><a class="btn gold" href="/students.html">全現役留学生を探す</a><a class="btn light" href="/countries.html">各国の留学ラボを見る</a></div></div><div class="hero-stat"><strong data-total>—</strong><span>公開プロフィールの現役留学生</span></div></div></section>

@@ -5,13 +5,13 @@ import update_germany_note as note_sync
 
 AUTHORS_BY_COUNTRY = {
     "italy": [
-        {"id": "yuyuka", "name": "yuyuka", "username": "catarina1210"},
+        {"id": "yuyuka", "name": "Yuyuka", "username": "catarina1210"},
         {"id": "rio", "name": "Rio", "username": "riochon21"},
         {"id": "saku", "name": "saku", "username": "saku_takimoto"},
         {"id": "daisuke", "name": "Daisuke", "username": "sane_hawk5436"},
     ],
     "poland": [
-        {"id": "yuyuka", "name": "yuyuka", "username": "catarina1210"},
+        {"id": "yuyuka", "name": "Yuyuka", "username": "catarina1210"},
         {"id": "akane", "name": "Akane", "username": "rune755"},
         {"id": "nanako", "name": "Nanako", "username": "bright_chimp6430"},
         {"id": "tomoki", "name": "Tomoki", "username": "clever_auklet908"},

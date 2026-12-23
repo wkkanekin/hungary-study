@@ -3,7 +3,7 @@
   "sources": [
     {
       "name": "DAAD日本",
-      "error": "403 Client Error: Forbidden for url: https://www.daad.jp/ja/news/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/feed/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/"
+      "error": "No eligible dated headlines; syntax error: line 1, column 0; No eligible dated headlines"
     },
     {
       "name": "JASSO",
@@ -45,7 +45,7 @@
     }
   ],
   "errors": [
-    "DAAD日本: 403 Client Error: Forbidden for url: https://www.daad.jp/ja/news/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/feed/; 403 Client Error: Forbidden for url: https://www.daad.jp/ja/",
+    "DAAD日本: No eligible dated headlines; syntax error: line 1, column 0; No eligible dated headlines",
     "在日ドイツ大使館: 400 Client Error: Bad Request for url: https://japan.diplo.de/.enodia/challenge?redirect=%2Fja-ja%2Fservice%2Fstudy-908722",
     "在ドイツ日本国大使館: 403 Client Error: Forbidden for url: https://www.de.emb-japan.go.jp/itprtop_ja/index.html"
   ]

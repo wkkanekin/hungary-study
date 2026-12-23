@@ -55,7 +55,7 @@
     const data=await get('/data/europe-students.json');
     return data.filter(s=>s.enabled===true&&findCountry(s.country)&&!findCountry(s.country).site).map(s=>({
       id:s.personId||s.country+':'+s.id,localId:s.id,country:s.country,name:s.name,university:s.university,major:s.major,
-      degree:degree([s.major,s.degree].join(' ')),work:workOf(s.fields?.['社会人経験']),scholarship:scholarshipOf(Object.entries(s.fields||{}).find(([k])=>/奨学金/.test(k))?.[1]),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||''
+      degree:degree([s.major,s.degree].join(' ')),work:workOf(s.fields?.['社会人経験']),scholarship:scholarshipOf(Object.entries(s.fields||{}).find(([k])=>/奨学金/.test(k))?.[1]),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||'',zoomBooking:s.zoomBooking||'',lineConsult:s.lineConsult===true
     })).filter(valid);
   }
   let flags={};let rows=[];let failures=[];
@@ -118,7 +118,12 @@
           const dl=el('dl','student-fields');for(const [key,val] of Object.entries(a.fields||{})){dl.append(el('dt','',key),el('dd','',val))}
           det.append(dl,el('p','',a.bio));if(params.get('q')&&terms.length&&matches.length===1)det.open=true;
           for(const [label,url] of [['大学公式サイト',a.schoolUrl],['noteを読む',a.note]]){if(url&&/^https:\/\//.test(url)){const link=el('a','student-link',label);link.href=url;link.rel='noopener noreferrer';link.target='_blank';det.append(link)}}
-          actions.append(det,el('p','student-status','相談受付準備中'))}}
+          actions.append(det);
+          const bookings=el('div','student-booking-actions');
+          for(const [label,url,icon] of [['LINE相談を申し込む',a.lineConsult?'/europe-line.html?student='+encodeURIComponent(a.localId):'','line'],['Zoom相談を予約する',/^https:\/\/calendly\.com\/hungarystudy-info\//.test(a.zoomBooking||'')?a.zoomBooking:'','zoom']]){
+            if(!url)continue;const link=el('a','btn '+(icon==='line'?'outline':'primary')),image=el('img','booking-brand');image.src='/images/brand/'+icon+'.svg';image.alt='';image.width=24;image.height=24;link.append(image,document.createTextNode(label));link.href=url;if(icon==='zoom'){link.target='_blank';link.rel='noopener noreferrer'}bookings.append(link)
+          }
+          if(bookings.children.length)actions.append(bookings);else actions.append(el('p','student-status','相談受付準備中'))}}
         card.append(actions);grid.append(card);
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}

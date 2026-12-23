@@ -1,0 +1,200 @@
+[
+  {
+    "name": "Budapest University of Economics and Business",
+    "lat": 47.506,
+    "lon": 19.062,
+    "members": [
+      "hu:kaneko"
+    ]
+  },
+  {
+    "name": "University of Debrecen",
+    "lat": 47.553,
+    "lon": 21.621,
+    "members": [
+      "hu:okada"
+    ]
+  },
+  {
+    "name": "Budapest University of Technology and Economics",
+    "lat": 47.481,
+    "lon": 19.055,
+    "members": [
+      "hu:yuri",
+      "hu:souichiro"
+    ]
+  },
+  {
+    "name": "University of Pécs",
+    "lat": 46.077,
+    "lon": 18.206,
+    "members": [
+      "hu:tamami"
+    ]
+  },
+  {
+    "name": "University of Szeged",
+    "lat": 46.25,
+    "lon": 20.147,
+    "members": [
+      "hu:nana"
+    ]
+  },
+  {
+    "name": "Corvinus University of Budapest",
+    "lat": 47.486,
+    "lon": 19.058,
+    "members": [
+      "hu:sakurako"
+    ]
+  },
+  {
+    "name": "Eötvös Loránd University",
+    "lat": 47.492,
+    "lon": 19.058,
+    "members": [
+      "hu:yukina",
+      "hu:kota"
+    ]
+  },
+  {
+    "name": "IU International University・ミュンヘン",
+    "lat": 48.143,
+    "lon": 11.558,
+    "members": [
+      "de:riko-asahi"
+    ]
+  },
+  {
+    "name": "Universität Osnabrück",
+    "lat": 52.27,
+    "lon": 8.044,
+    "members": [
+      "de:megumi-yamada"
+    ]
+  },
+  {
+    "name": "Technische Universität Hamburg",
+    "lat": 53.461,
+    "lon": 9.969,
+    "members": [
+      "de:airi-kawakita"
+    ]
+  },
+  {
+    "name": "Universität Regensburg",
+    "lat": 48.998,
+    "lon": 12.095,
+    "members": [
+      "de:momo"
+    ]
+  },
+  {
+    "name": "Universität Bayreuth",
+    "lat": 49.929,
+    "lon": 11.586,
+    "members": [
+      "de:aina"
+    ]
+  },
+  {
+    "name": "Ostfalia Hochschule・Wolfenbüttel",
+    "lat": 52.163,
+    "lon": 10.549,
+    "members": [
+      "de:mizu"
+    ]
+  },
+  {
+    "name": "Goethe-Universität Frankfurt",
+    "lat": 50.127,
+    "lon": 8.666,
+    "members": [
+      "de:hiroki-oshio"
+    ]
+  },
+  {
+    "name": "Ludwig-Maximilians-Universität München",
+    "lat": 48.15,
+    "lon": 11.58,
+    "members": [
+      "de:sugimoto"
+    ]
+  },
+  {
+    "name": "Università degli Studi di Siena",
+    "lat": 43.318,
+    "lon": 11.334,
+    "members": [
+      "it:yuyuka"
+    ]
+  },
+  {
+    "name": "University of Gastronomic Sciences・Pollenzo",
+    "lat": 44.684,
+    "lon": 7.897,
+    "members": [
+      "it:rio"
+    ]
+  },
+  {
+    "name": "Università degli Studi di Firenze",
+    "lat": 43.778,
+    "lon": 11.259,
+    "members": [
+      "it:saku",
+      "it:daisuke"
+    ]
+  },
+  {
+    "name": "Jagiellonian University",
+    "lat": 50.061,
+    "lon": 19.933,
+    "members": [
+      "pl:yuyuka",
+      "pl:sara",
+      "pl:nanako",
+      "pl:hirami"
+    ]
+  },
+  {
+    "name": "Adam Mickiewicz University・Poznań",
+    "lat": 52.408,
+    "lon": 16.919,
+    "members": [
+      "pl:riko"
+    ]
+  },
+  {
+    "name": "Maria Curie-Skłodowska University・Lublin",
+    "lat": 51.246,
+    "lon": 22.541,
+    "members": [
+      "pl:akane"
+    ]
+  },
+  {
+    "name": "SGH Warsaw School of Economics",
+    "lat": 52.209,
+    "lon": 21.009,
+    "members": [
+      "pl:tomoki"
+    ]
+  },
+  {
+    "name": "Masaryk University・Faculty of Education",
+    "lat": 49.184,
+    "lon": 16.6,
+    "members": [
+      "cz:haruna"
+    ]
+  },
+  {
+    "name": "École Nationale Supérieure d’Architecture de Saint-Étienne",
+    "lat": 45.438,
+    "lon": 4.388,
+    "members": [
+      "fr:hiroya"
+    ]
+  }
+]

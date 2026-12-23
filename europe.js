@@ -27,8 +27,8 @@
   }
   async function countryPage(c){
     const page=await get(c.site,'text');const doc=new DOMParser().parseFromString(page,'text/html');
-    return [...doc.querySelectorAll('article.studentCard[id^="student-"]')].filter(a=>!a.hidden&&a.getAttribute('aria-hidden')!=='true').map(a=>{
-      const id=a.id.slice(8),p=a.querySelector('.profileUniversity'),parts=p?[...p.childNodes].map(n=>n.textContent.trim()).filter(Boolean):[];
+    return [...doc.querySelectorAll('article.studentCard[id]')].filter(a=>!a.hidden&&a.getAttribute('aria-hidden')!=='true').map(a=>{
+      const id=a.id.replace(/^(student-|zoom-)/,''),p=a.querySelector('.profileUniversity'),parts=p?[...p.childNodes].map(n=>n.textContent.trim()).filter(Boolean):[];
       const meta = [...a.querySelectorAll('dt')].map(dt=>[dt.textContent.trim(),dt.nextElementSibling?.textContent.trim()||'']);
       const value = re=>meta.find(([k])=>re.test(k))?.[1]||'';
       const university=parts[0]||value(/^大学(?:名)?$/);
@@ -45,7 +45,7 @@
     const data=await get('/data/europe-students.json');
     return data.filter(s=>s.enabled===true&&findCountry(s.country)&&!findCountry(s.country).site).map(s=>({
       id:s.personId||s.country+':'+s.id,localId:s.id,country:s.country,name:s.name,university:s.university,major:s.major,
-      degree:degree([s.major,s.degree].join(' ')),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||''
+      degree:degree([s.major,s.degree].join(' ')),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||''
     })).filter(valid);
   }
   let flags={};let rows=[];let failures=[];
@@ -61,7 +61,7 @@
   }
   async function drawMap(){
     const container=document.getElementById('europe-map');if(!container||!window.L)return;
-    const map=L.map(container,{zoomControl:true,scrollWheelZoom:false,attributionControl:false,worldCopyJump:false});
+    const map=L.map(container,{zoomControl:true,zoomSnap:0.25,zoomDelta:0.75,scrollWheelZoom:false,attributionControl:false,worldCopyJump:false});
     const geo=await get('/data/europe-map.json');
     const layer=L.geoJSON(geo,{style:f=>{const c=countries.find(x=>x.code===f.properties.code);return {color:'#9eb0bd',weight:1,fillColor:c?(c.site?'#326a9d':'#e7bd5a'):'#f3f5f3',fillOpacity:1}},onEachFeature:(f,l)=>{
       const c=countries.find(x=>x.code===f.properties.code);if(!c)return;
@@ -69,9 +69,21 @@
       const students=el('a','','現役留学生一覧');students.href='/students.html?country='+c.id;label.append(students);l.bindPopup(label);l.bindTooltip(c.name);
       l.on('mouseover',()=>l.setStyle({weight:2,color:'#133e6b'}));l.on('mouseout',()=>layer.resetStyle(l));
     }}).addTo(map);
-    map.fitBounds([[35,-12],[61,32]],{padding:[12,12]});
-    // Responsive view is fitted to the seven participating countries.
-    window.addEventListener('resize',()=>{map.invalidateSize();map.fitBounds([[35,-12],[61,32]],{padding:[8,8]})});
+    const schools=await get('/data/europe-universities.json');
+    const pins=[];
+    for(const school of schools){
+      const students=rows.filter(s=>school.members.includes(s.country+':'+s.localId));
+      if(!students.length)continue;
+      const popup=el('div');popup.append(el('strong','',school.name),el('div','','代表キャンパス付近'));
+      for(const s of students){const a=el('a','',s.name);a.href=s.url||'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name);popup.append(a)}
+      const icon=L.divIcon({className:'campus-icon',html:'<div class="university-marker"><b>'+students.length+'</b></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]});
+      L.marker([school.lat,school.lon],{icon,title:school.name,alt:school.name}).bindPopup(popup).bindTooltip(school.name).addTo(map);
+      pins.push([school.lat,school.lon]);
+    }
+    const bounds=L.latLngBounds(pins.length?pins:[[43,4],[54,24]]);
+    bounds.extend([41,-2]);bounds.extend([55,24]);
+    const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[20,20]})};fit();
+    window.addEventListener('resize',fit);
   }
   function setupSearch(){
     const grid=document.getElementById('student-grid');if(!grid)return;
@@ -92,7 +104,11 @@
         details.append(locationLine,el('h3','',s.name));top.append(image,details);card.append(top);
         for(const a of group){card.append(el('p','student-university',a.university),el('p','student-major',a.major||'専攻情報はプロフィールをご確認ください。'))}
         const actions=el('div','profile-actions');
-        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link)}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'),el('p','',a.bio));actions.append(det)}}
+        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link)}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
+          const dl=el('dl','student-fields');for(const [key,val] of Object.entries(a.fields||{})){dl.append(el('dt','',key),el('dd','',val))}
+          det.append(dl,el('p','',a.bio));
+          for(const [label,url] of [['大学公式サイト',a.schoolUrl],['noteを読む',a.note]]){if(url&&/^https:\/\//.test(url)){const link=el('a','student-link',label);link.href=url;link.rel='noopener noreferrer';link.target='_blank';det.append(link)}}
+          actions.append(det,el('p','student-status','相談受付準備中'))}}
         card.append(actions);grid.append(card);
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
@@ -104,12 +120,12 @@
     choices();render();
   }
   async function init(){
-    drawMap().catch(()=>{const e=document.getElementById('europe-map');if(e)e.textContent='地図を読み込めませんでした。下の国別一覧をご利用ください。'});
     const jobs=[['hu',hungary()],...countries.filter(c=>c.site&&c.id!=='hu').map(c=>[c.id,countryPage(c)]),['new',otherStudents()]];
     const results=await Promise.allSettled([get('/data/europe-flags.json'),...jobs.map(j=>j[1])]);
     if(results[0].status==='fulfilled')flags=results[0].value;
     for(let i=0;i<jobs.length;i++){const r=results[i+1];if(r.status==='fulfilled')rows.push(...r.value);else if(jobs[i][0]==='new')failures.push('cz','fr','es');else failures.push(jobs[i][0])}
     counts();setupSearch();
+    drawMap().catch(()=>{const e=document.getElementById("europe-map");if(e)e.textContent="地図を読み込めませんでした。下の国別一覧をご利用ください。"});
   }
   init().catch(console.error);
 })();

@@ -1684,7 +1684,7 @@ const byCity = groupByCity(universities);
  
 
  if(popupMode){
- const pin=L.marker([c.lat,c.lng],{title:city,icon:L.divIcon({className:"cityDot",iconSize:[18,18],html:"<span></span>"})}).addTo(huMap);
+ const pin=L.marker([c.lat,c.lng],{title:city,icon:L.divIcon({className:"cityDot "+(members.length?"city-has-students":"city-no-students"),iconSize:[18,18],html:"<span></span>"})}).addTo(huMap);
  const label=pin.getElement().firstChild;
  label.textContent=city+(members.length?"（"+members.length+"名）":"");if(!members.length){pin.getElement().classList.add("city-no-students");pin.getElement().style.backgroundColor="#3479b7";}
  pins.push({pin,label});

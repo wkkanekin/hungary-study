@@ -196,3 +196,23 @@ body.country-lab .container{background:transparent}
  .service-brand{width:40px;height:40px}
 }
 [data-news-list] .newsItem[hidden]{display:none!important}
+
+/* Country landing pages: align typography and spacing with Europe portal. */
+body.country-lab{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:16px;line-height:1.75;color:#182d43}
+body.country-lab .container{box-sizing:border-box;width:min(1160px,calc(100% - 48px));max-width:1160px;margin-inline:auto;padding-inline:0}
+body.country-lab .section{padding-block:64px}
+body.country-lab .section .secTitle{font-size:clamp(25px,2.7vw,36px);line-height:1.45;letter-spacing:.01em;margin-bottom:12px}
+body.country-lab .section .introText{font-size:16px;line-height:1.75}
+body.country-lab .lab-portal-hero .lab-hero-content h1{font-size:clamp(32px,3.7vw,48px)!important;line-height:1.35;margin-bottom:20px}
+body.country-lab .lab-portal-hero .lab-hero-service-title{font-size:clamp(19px,1.75vw,24px)!important;line-height:1.6;font-weight:700;margin-bottom:18px}
+body.country-lab .lab-portal-hero .lab-hero-lead,body.country-lab .lab-portal-hero .lab-hero-note{font-size:16px;line-height:1.75}
+body.country-lab .lab-portal-hero a.lab-country-consult{box-sizing:border-box;width:auto!important;max-width:calc(100% - 32px);min-width:0!important;min-height:64px!important;padding:19px 24px!important;font-size:20px!important;font-weight:750;line-height:1.5;border-radius:8px!important;background:#e9c66b!important;color:#102e50!important;white-space:normal;text-align:center}
+body.country-lab #service .pricingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.country-lab #service .pricingGrid .infoCard{box-sizing:border-box;border:1px solid #dce4eb;border-radius:12px;background:#fff;padding:20px;min-width:0;box-shadow:none}
+body.country-lab #service .service-brand-heading{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.45;margin:0 0 12px;color:#15345a}
+body.country-lab #service .service-brand{width:44px;height:44px;flex:none}
+body.country-lab #service .big{font-size:clamp(20px,2.4vw,27px);line-height:1.45;color:#15345a}
+body.country-lab #service .planDescription{font-size:14px;line-height:1.75}
+body.country-lab #service .sectionActions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+body.country-lab #service a.service-consult-gold{box-sizing:border-box;width:90%!important;max-width:320px!important;min-width:0!important;min-height:44px!important;padding:11px 17px!important;font-size:16px!important;line-height:1.4;border-radius:7px!important;text-align:center;justify-content:center}
+@media(max-width:680px){body.country-lab .container{width:calc(100% - 28px)}body.country-lab .section{padding-block:36px}body.country-lab .lab-portal-hero .lab-hero-content h1{font-size:clamp(28px,5vw,36px)!important}body.country-lab .lab-portal-hero .lab-hero-service-title{font-size:19px!important}body.country-lab .lab-portal-hero a.lab-country-consult{width:auto!important;max-width:calc(100% - 32px);min-height:48px!important;font-size:18px!important;padding:12px 20px!important;margin-inline:auto}body.country-lab #service .pricingGrid{grid-template-columns:1fr;gap:10px}body.country-lab #service .pricingGrid .infoCard{padding:14px}body.country-lab #service .service-brand-heading{font-size:16px}}

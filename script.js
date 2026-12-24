@@ -1673,7 +1673,8 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  maxZoom: 18,
  }).addTo(huMap);
 
- const byCity = groupByCity(universities);
+ fetch('/data/europe-map.json').then(r=>r.json()).then(data=>{const feature=data.features.find(f=>f.properties.code==='HUN');if(!feature)return;const pane=huMap.getPane('labNationalBorder')||huMap.createPane('labNationalBorder');pane.style.zIndex='405';pane.style.pointerEvents='none';const border=L.geoJSON(feature,{pane:'labNationalBorder',interactive:false,style:{color:'#15345a',weight:3,fillColor:'#6599c8',fillOpacity:.14}}).addTo(huMap);huMap.fitBounds(border.getBounds(),{padding:[24,24]});}).catch(()=>{});
+const byCity = groupByCity(universities);
 
  let cityCount = 0;
  byCity.forEach((list, city) => {

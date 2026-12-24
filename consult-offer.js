@@ -21,7 +21,7 @@
     box.style.cssText = "margin:12px 0 18px;padding:12px 16px;background:#f1f6fb;border:1px solid #dce6ef;border-radius:8px;color:#15345a;line-height:1.65;font-size:14px;overflow-wrap:anywhere";
     box.innerHTML = `<strong>ご希望の相談日時が見つからない場合</strong>
       <p style="margin:4px 0">現役生の予約枠にご希望の日時がない場合は、運営事務局までお気軽にお問い合わせください。日程調整が可能か確認いたします。</p>
-      <a style="font-weight:700;color:#124e80;text-decoration:underline">日程調整について問い合わせる →</a>`;
+      <a style="display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #b8cce0;border-radius:7px;background:#fff;font-weight:700;color:#15345a;text-decoration:none">運営に日程を相談する</a>`;
     const link = box.querySelector("a");
     link.title = email;
     link.href = "mailto:" + email + "?subject=" + encodeURIComponent("Zoom個別相談の日程調整のお願い") + "&body=" + encodeURIComponent(["留学ラボ運営ご担当者様","","以下の日程でZoom相談は可能でしょうか。","","希望する現役生：" + name,"候補日時（日本時間）","第1希望：","第2希望（任意）：","お名前：","","よろしくお願いいたします。"].join("\r\n"));

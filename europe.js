@@ -85,7 +85,7 @@
       const students=rows.filter(s=>school.members.includes(s.country+':'+s.localId));
       if(!students.length)continue;
       const popup=el('div');popup.append(el('strong','',school.name),el('div','','代表キャンパス付近'));
-      for(const s of students){const a=el('a','',s.name);a.href=s.url||'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name);popup.append(a)}
+      for(const s of students){const label=s.name.replace(/[（(]([1-9][0-9])歳[）)]/g,(_,age)=>'（'+Math.floor(Number(age)/10)*10+'代）');const a=el('a','',label);a.href=s.url||'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name);popup.append(a)}
       const icon=L.divIcon({className:'campus-icon',html:'<div class="university-marker"><b>'+students.length+'</b></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]});
       L.marker([school.lat,school.lon],{icon,title:school.name,alt:school.name}).bindPopup(popup).bindTooltip(school.name).addTo(map);
       pins.push([school.lat,school.lon]);

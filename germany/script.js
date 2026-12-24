@@ -102,12 +102,14 @@
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
     window.GERMANY_MAP?.addContext(map);
     cities.forEach(c=>{
-      const studentCount=new Set(universities.filter(u=>u.cityId===c.id).flatMap(u=>u.studentIds)).size;
+      const ids=new Set(universities.filter(u=>u.cityId===c.id).flatMap(u=>u.studentIds));
+      const members=cards.filter(card=>ids.has(card.id.replace('student-','')));
+      const studentCount=members.length;
       const hasStudents=studentCount>0;
       const label=c.name+(hasStudents?` · 登録学生${studentCount}名`:'');
       const m=L.marker([c.lat,c.lon],{title:label,alt:label,zIndexOffset:hasStudents?1000:0,icon:L.divIcon({className:'cityMarker'+(hasStudents?' hasStudents':''),html:hasStudents?'<span aria-hidden="true">'+studentCount+'</span>':'',iconSize:hasStudents?[24,24]:[14,14],iconAnchor:hasStudents?[12,12]:[7,7]})});
-      pins.push({marker:m,name:cityNames[c.name]||c.name,priority:hasStudents});
-      m.on('click',()=>selectCity(c.id));markers.set(c.id,m);
+      pins.push({marker:m,name:(cityNames[c.name]||c.name)+(hasStudents?'（'+studentCount+'名）':''),priority:hasStudents});
+      if(hasStudents){const popup=document.createElement('div');const title=document.createElement('strong');title.textContent=(cityNames[c.name]||c.name)+'（'+studentCount+'名）';popup.append(title);for(const card of members){const a=document.createElement('a');a.href='#'+card.id;a.textContent=card.querySelector('.studentName')?.textContent.trim()||card.id;Object.assign(a.style,{display:'block',padding:'10px 0',borderBottom:'1px solid #dce4eb'});a.addEventListener('click',e=>{e.preventDefault();map.closePopup();resetStudents();card.scrollIntoView({block:'start',behavior:'smooth'});history.replaceState(null,'',a.href)});popup.append(a)}m.bindPopup(popup,{maxWidth:280,autoPanPadding:[14,22]});}else m.on('click',()=>selectCity(c.id));markers.set(c.id,m);
     });
     updateMarkers();
     labelCities(map,pins);

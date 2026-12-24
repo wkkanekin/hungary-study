@@ -1690,7 +1690,7 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  pin.on("click",()=>{
  const popup=document.createElement("div");
  const heading=document.createElement("strong");heading.textContent=city+"（"+members.length+"名）";popup.append(heading);
- for(const s of members){const a=document.createElement("a");a.href="#student-"+s.id;a.textContent=s.name;Object.assign(a.style,{display:"block",padding:"10px 0",borderBottom:"1px solid #dce4eb"});a.addEventListener("click",e=>{e.preventDefault();huMap.closePopup();renderStudents(getDefaultStudents());setHitLabel("全学生："+getDefaultStudents().length+"名");document.getElementById("student-"+s.id)?.scrollIntoView({block:"start",behavior:"smooth"});history.replaceState(null,"",a.href)});popup.append(a);}
+ for(const s of members){const a=document.createElement("a");a.href="#student-"+s.id;a.textContent=s.name;const uni=document.createElement('small');uni.textContent=s.university||'';Object.assign(uni.style,{display:'block',fontSize:'12px',lineHeight:'1.5',color:'#52677b',marginTop:'3px',whiteSpace:'normal'});a.append(uni);Object.assign(a.style,{display:"block",padding:"10px 0",borderBottom:"1px solid #dce4eb"});a.addEventListener("click",e=>{e.preventDefault();huMap.closePopup();renderStudents(getDefaultStudents());setHitLabel("全学生："+getDefaultStudents().length+"名");document.getElementById("student-"+s.id)?.scrollIntoView({block:"start",behavior:"smooth"});history.replaceState(null,"",a.href)});popup.append(a);}
  const width=Math.min(310,mapEl.clientWidth-58);
  L.popup({minWidth:width,maxWidth:width,autoPanPadding:[14,22],offset:[0,-6]})
  .setLatLng(pin.getLatLng()).setContent(popup).openOn(huMap);

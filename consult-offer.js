@@ -109,7 +109,11 @@
     ["ポーランド","Himari","ヤゲヴォ大学","東欧研究","HIMARI10","uj-hirami-40"]
   ];
   const host = document.createElement("div");
-  script.before(host);
+  const service = document.getElementById("service");
+  const action = service?.querySelector(".sectionActions, .europe-price-action");
+  if (action) action.before(host);
+  else if (service) service.append(host);
+  else script.before(host);
   const root = host.attachShadow({mode:"open"});
   root.innerHTML = `
     <style>
@@ -118,15 +122,15 @@
       :host{container-type:inline-size}
       summary{cursor:pointer;list-style:none;color:#fff;background:radial-gradient(ellipse at 85% 150%,#25538a,transparent 62%),#0b2350}
       summary::-webkit-details-marker{display:none}
-      .offer{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5cqw,88px);padding:26px 4%;line-height:1.4}
-      .ticket{position:relative;background:#ffda80;color:#10264d;border-radius:12px;padding:12px 24px;font-weight:900;white-space:nowrap;line-height:1;font-size:clamp(26px,3cqw,46px);transform:rotate(-3deg)}
+      .offer{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3cqw,36px);padding:16px 3%;line-height:1.4}
+      .ticket{position:relative;background:#ffda80;color:#10264d;border-radius:12px;padding:12px 24px;font-weight:900;white-space:nowrap;line-height:1;font-size:clamp(20px,2cqw,28px);transform:rotate(-3deg)}
       .ticket:before,.ticket:after{content:"";position:absolute;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#0b2350}
       .ticket:before{left:-9px}.ticket:after{right:-9px}
       .ticket strong{font-size:1.85em;letter-spacing:-.06em}
-      .offer-title{display:flex;align-items:center;flex-wrap:wrap;gap:.15em .45em;font-weight:800;font-size:clamp(23px,2.6cqw,38px)}
+      .offer-title{display:flex;align-items:center;flex-wrap:wrap;gap:.15em .45em;font-weight:800;font-size:clamp(18px,2cqw,24px)}
       .until{color:#ffde94;font-weight:bold;font-size:16px}
       .offer small{display:block;color:#e2ebfa;font-size:13px;margin-top:5px}
-      .action{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:40px;background:white;color:#10264d;padding:15px 23px;font-weight:700;white-space:nowrap}
+      .action{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:40px;background:white;color:#10264d;padding:10px 16px;font-weight:700;white-space:nowrap}
       .action:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
       .channels{display:inline-flex;align-items:center;white-space:nowrap}
       .channels svg{width:1.23em;height:1.23em;margin-right:.26em}
@@ -183,7 +187,7 @@
   const card = root.querySelector("article");
   const status = card.querySelector("div");
   const code = card.querySelector("code");
-  country.value = script.dataset.country;
+  country.value = script.dataset.country || '';
   function showStudent() {
     status.textContent = "";
     const selected = students.find(row => row[4] === student.value);

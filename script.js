@@ -615,7 +615,7 @@ async function loadColumns() {
  })
  .join("");
 
- const bookingBtn = disabled
+ const bookingBtn = stu.paused ? `<button type="button" disabled style="background:#b42332;color:white;border:0;border-radius:7px;padding:10px;width:100%;font-weight:700">相談休止中</button>` : disabled
  ? `
    <a class="btn" href="#" aria-disabled="true" onclick="return false;">
      <img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談（準備中）

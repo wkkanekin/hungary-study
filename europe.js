@@ -71,10 +71,10 @@
   }
   async function drawMap(){
     const container=document.getElementById('europe-map');if(!container||!window.L)return;
-    const focus=findCountry(container.dataset.country);const map=L.map(container,{zoomControl:true,zoomSnap:0.25,zoomDelta:0.75,scrollWheelZoom:false,attributionControl:false,worldCopyJump:false});
+    const map=L.map(container,{zoomControl:true,zoomSnap:0.25,zoomDelta:0.75,scrollWheelZoom:false,attributionControl:false,worldCopyJump:false});
     const geo=await get('/data/europe-map.json');
-    const layer=L.geoJSON(geo,{style:f=>{const c=countries.find(x=>x.code===f.properties.code);return {color:'#9eb0bd',weight:1,fillColor:focus&&c?.id!==focus.id?'#f3f5f3':c?(c.site?'#326a9d':'#e7bd5a'):'#f3f5f3',fillOpacity:1}},onEachFeature:(f,l)=>{
-      const c=countries.find(x=>x.code===f.properties.code);if(!c||(focus&&c.id!==focus.id))return;
+    const layer=L.geoJSON(geo,{style:f=>{const c=countries.find(x=>x.code===f.properties.code);return {color:'#9eb0bd',weight:1,fillColor:c?(c.site?'#326a9d':'#e7bd5a'):'#f3f5f3',fillOpacity:1}},onEachFeature:(f,l)=>{
+      const c=countries.find(x=>x.code===f.properties.code);if(!c)return;
       const label=el('div');label.append(el('strong','',c.name));if(c.site){const link=el('a','','国別留学ラボを見る');link.href=c.site;label.append(link)}
       const students=el('a','','現役留学生一覧');students.href='/students.html?country='+c.id;label.append(students);l.bindPopup(label);l.bindTooltip(c.name);
       l.on('mouseover',()=>l.setStyle({weight:2,color:'#133e6b'}));l.on('mouseout',()=>layer.resetStyle(l));
@@ -82,7 +82,7 @@
     const schools=await get('/data/europe-universities.json');
     const pins=[];
     for(const school of schools){
-      const students=rows.filter(s=>(!focus||s.country===focus.id)&&school.members.includes(s.country+':'+s.localId));
+      const students=rows.filter(s=>school.members.includes(s.country+':'+s.localId));
       if(!students.length)continue;
       const popup=el('div');popup.append(el('strong','',school.name),el('div','','代表キャンパス付近'));
       for(const s of students){const label=s.name.replace(/[（(]([1-9][0-9])歳[）)]/g,(_,age)=>'（'+Math.floor(Number(age)/10)*10+'代）');const a=el('a','',label);a.href=s.url||'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name);popup.append(a)}
@@ -90,9 +90,9 @@
       L.marker([school.lat,school.lon],{icon,title:school.name,alt:school.name}).bindPopup(popup).bindTooltip(school.name).addTo(map);
       pins.push([school.lat,school.lon]);
     }
-    const bounds=L.latLngBounds(pins.length?pins:focus?[]:[[43,4],[54,24]]);
-    if(focus){layer.eachLayer(l=>{if(l.feature?.properties?.code===focus.code)bounds.extend(l.getBounds())});}else{bounds.extend([41,-2]);bounds.extend([55,24]);}
-    const fit=()=>{map.invalidateSize();if(bounds.isValid())map.fitBounds(bounds,{padding:[20,20],maxZoom:8})};fit();
+    const bounds=L.latLngBounds(pins.length?pins:[[43,4],[54,24]]);
+    bounds.extend([41,-2]);bounds.extend([55,24]);
+    const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[20,20]})};fit();
     window.addEventListener('resize',fit);
   }
   function setupSearch(){

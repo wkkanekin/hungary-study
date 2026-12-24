@@ -7,7 +7,7 @@ if (mapElement && window.L && campusMapData) {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   const outline = L.geoJSON(campusMapData.outline, {
-    style: {color: '#982044', weight: 2, fillColor: '#f1b9c8', fillOpacity: 0.08}
+    style: {color: '#15345a', weight: 3, fillColor: '#6599c8', fillOpacity: 0.14}
   }).addTo(map);
   map.fitBounds(outline.getBounds(), {padding: [22, 22]});
   map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a>');

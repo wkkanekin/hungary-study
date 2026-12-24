@@ -250,7 +250,7 @@ body:has(.sh27Card[data-show]) #lala-language-banner{display:none!important}
 </style>
 <link rel="stylesheet" href="/lab-portal.css?v=20261223-v4">
 <script>if(location.hash==="#contact")location.replace("/#contact");</script><link rel="stylesheet" href="/responsive-lab.css?v=20261223-r2">
-<link rel="stylesheet" href="/portal-unified.css?v=20261223-r4"><style>.lab-portal-hero .lab-hero-service-title{color:#fff!important;background:transparent!important;font-size:clamp(20px,2.2vw,30px);line-height:1.55;font-weight:750;max-width:550px;margin:0 0 16px;padding:0;border:0;text-align:left;letter-spacing:0}.lab-portal-hero .lab-hero-service-note{font-size:14px;font-weight:500;line-height:1.8;margin-bottom:12px}.lab-portal-hero .lab-country-consult{position:absolute;right:clamp(24px,7vw,100px);bottom:36px;z-index:3;background:#e9c66b!important;color:#15345a!important;min-height:48px;min-width:220px;box-shadow:0 4px 20px #10243b55;box-sizing:border-box}.lab-portal-hero .lab-hero-content{box-sizing:border-box}@media(min-width:901px){.lab-portal-hero .lab-hero-service-title,.lab-portal-hero .lab-hero-lead{max-width:min(550px,48vw)}}@media(max-width:900px){.lab-portal-hero .lab-country-consult{position:relative;right:auto;bottom:auto;align-self:center;width:90%;max-width:320px;margin:0 auto 24px}.lab-portal-hero .lab-hero-service-title{font-size:20px;line-height:1.55}.lab-portal-hero .lab-hero-service-note{font-size:14px}}</style><link rel="stylesheet" href="/germany/vendor/leaflet/leaflet.css"><style>.country-peer-map .peer-map-layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(180px,.75fr);gap:24px;align-items:center;background:#fff;border:1px solid #dce4eb;border-radius:12px;overflow:hidden}.country-peer-map #europe-map{height:465px;background:#e4edf4;isolation:isolate;min-width:0}.peer-map-copy{padding:20px;color:#40516a}.peer-map-action{display:flex;justify-content:center;margin:32px auto 16px}.peer-map-action a{box-sizing:border-box;width:90%;max-width:320px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#15345a!important;color:white!important}.country-peer-map .leaflet-popup-content a{display:block;margin:6px 0}.country-peer-map .university-marker{background:#c34438;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:22px;height:22px;box-shadow:0 2px 5px #0005;display:grid;place-items:center}.country-peer-map .university-marker b{transform:rotate(45deg);font-size:10px;line-height:1;color:white}@media(max-width:767px){.country-peer-map .peer-map-layout{grid-template-columns:1fr;gap:0}.country-peer-map #europe-map{height:380px}.peer-map-copy{padding:14px}}</style></head>
+<link rel="stylesheet" href="/portal-unified.css?v=20261223-r4"><style>.lab-portal-hero .lab-hero-service-title{color:#fff!important;background:transparent!important;font-size:clamp(20px,2.2vw,30px);line-height:1.55;font-weight:750;max-width:550px;margin:0 0 16px;padding:0;border:0;text-align:left;letter-spacing:0}.lab-portal-hero .lab-hero-service-note{font-size:14px;font-weight:500;line-height:1.8;margin-bottom:12px}.lab-portal-hero .lab-country-consult{position:absolute;right:clamp(24px,7vw,100px);bottom:36px;z-index:3;background:#e9c66b!important;color:#15345a!important;min-height:48px;min-width:220px;box-shadow:0 4px 20px #10243b55;box-sizing:border-box}.lab-portal-hero .lab-hero-content{box-sizing:border-box}@media(min-width:901px){.lab-portal-hero .lab-hero-service-title,.lab-portal-hero .lab-hero-lead{max-width:min(550px,48vw)}}@media(max-width:900px){.lab-portal-hero .lab-country-consult{position:relative;right:auto;bottom:auto;align-self:center;width:90%;max-width:320px;margin:0 auto 24px}.lab-portal-hero .lab-hero-service-title{font-size:20px;line-height:1.55}.lab-portal-hero .lab-hero-service-note{font-size:14px}}</style></head>
 <body class="country-lab">
   <aside class="sh27Card" aria-label="奨学金のお知らせ" inert>
     <button type="button" aria-label="奨学金のお知らせを閉じる">×</button>
@@ -519,7 +519,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
 
 
     <section class="section" id="search"><span id="recent-students"></span>
-      <h2 class="secTitle">現役生を探す</h2>
+      <h2 class="secTitle">現役生を探す</h2><div class="country-search-panel"><p>ハンガリーの現役留学生を条件で絞り込む</p><form class="quick-search country-search-form" action="/students.html"><input type="hidden" name="country" value="hu"><label>キーワード<input name="q" placeholder="大学名、専攻、留学経験など"></label><label>分野<select name="field"><option value="">すべて</option><option value="文系">文系</option><option value="理系">理系</option><option value="文理融合">文理融合</option><option value="その他・未記載">その他・未記載</option></select></label><label>課程<select name="degree"><option value="">すべて</option><option value="学士">学士</option><option value="修士">修士</option><option value="博士">博士</option><option value="その他・未記載">その他・未記載</option></select></label><label>社会人経験<select name="work"><option value="">すべて</option><option value="あり">あり</option><option value="なし">なし</option><option value="未記載">未記載</option></select></label><label>奨学金<select name="scholarship"><option value="">すべて</option><option value="あり">あり</option><option value="なし">なし</option><option value="未記載">未記載</option></select></label><button class="btn primary" type="submit">検索する</button></form></div>
 
       <div class="card searchBox" hidden>
         <div class="searchRow">
@@ -573,7 +573,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
       </div>
     </section>
 
-    <section style="display:none!important" aria-hidden="true" class="section" id="mapSearch">
+    <section class="section" id="mapSearch">
       <h2 class="secTitle">地図から大学を探す</h2>
       <p class="muted">
         青い丸か都市名を選ぶと大学一覧が開きます。大学名を選ぶと、その大学の現役生を検索できます。
@@ -600,7 +600,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
       </div>
     </section>
 
-   <section class="section country-peer-map" id="country-peer-map"><h2 class="secTitle">現役留学生を探す</h2><p>ハンガリーの大学から、相談できる現役留学生を探せます。</p><div class="peer-map-layout"><div id="europe-map" data-country="hu" aria-label="ハンガリーの現役留学生が在籍する大学の地図"></div><div class="peer-map-copy"><p>地図上の大学のピンを押すと、在籍する現役留学生を確認できます。名前を押すとプロフィールに移動します。</p><p>🔴 大学所在地（代表キャンパス付近）</p><small>地図データ：Natural Earth（Public Domain）</small></div></div><div class="peer-map-action"><a class="btn primary" href="/students.html?country=hu">すべての現役生を見る →</a></div></section><section class="section" id="students">
+   <section class="section" id="students">
 
   <div class="studentListHeader">
 
@@ -922,7 +922,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
 <script src="articles.js?v=20261210-split" defer></script>
 
 <script src="/lala-language-banner.js?v=20261206" defer></script>
-<script src="/europe.js?v=20261225-country-map" defer></script></body>
+</body>
 </html>
 
 

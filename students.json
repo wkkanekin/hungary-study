@@ -1,75 +1,76 @@
-[{
-  "id": "kaneko",
-  "enabled": true,
-  "featured": false,
-  "name": "カネコ（30代）",
-  "region": "ブダペスト",
-  "course": "経営",
-  "university": "Budapest University of Economics and Business",
-  "major": "Tourism Management（修士）",
-  "entryYear": "2025",
-  "year": "修士2年",
-  "admissionEnglish": "IELTS 7",
-  "selectionFormat": "書類＋面接（オンライン）",
-  "timeToPass": "英語対策4年以上＋出願準備1～2ヶ月",
-  "previousEducation": "日本の大学 卒",
-  "workYears": 10,
-  "language": "CEFR C1（英語）",
-  "meeting": "Zoomのみ",
-  "stipendium": {
-    "has": true,
-    "name": "スティペンディウム・ハンガリカム"
+[
+  {
+    "id": "kaneko",
+    "enabled": true,
+    "featured": false,
+    "name": "カネコ（30代）",
+    "region": "ブダペスト",
+    "course": "経営",
+    "university": "Budapest University of Economics and Business",
+    "major": "Tourism Management（修士）",
+    "entryYear": "2025",
+    "year": "修士2年",
+    "admissionEnglish": "IELTS 7",
+    "selectionFormat": "書類＋面接（オンライン）",
+    "timeToPass": "英語対策4年以上＋出願準備1～2ヶ月",
+    "previousEducation": "日本の大学 卒",
+    "workYears": 10,
+    "language": "CEFR C1（英語）",
+    "meeting": "Zoomのみ",
+    "stipendium": {
+      "has": true,
+      "name": "スティペンディウム・ハンガリカム"
+    },
+    "onlineConversation": [
+      {
+        "label": "IELTS 7.0まで上げたオンライン英会話（QQ English）",
+        "url": "https://px.a8.net/svt/ejp?a8mat=4AZE01+6DTCAA+4HHM+5ZU29&id1=kaneko&id2=qqenglish&id3=profile",
+        "ready": true
+      },
+      {
+        "label": "ネイティブキャンプ（英語学習用）",
+        "url": "https://px.a8.net/svt/ejp?a8mat=4AZE01+6S3QSY+35VG+64JTE&id1=kaneko&id2=nativecamp&id3=profile",
+        "ready": true
+      }
+    ],
+    "studyMaterials": [
+      {
+        "label": "IELTS公式問題集18",
+        "url": "https://amzn.to/4bfNreT",
+        "ready": true
+      },
+      {
+        "label": "実践IELTS英単語3500 改訂版",
+        "url": "https://amzn.to/4711KBC",
+        "ready": true
+      }
+    ],
+    "bio": "日本の大学を卒業後、外資系製薬会社に約8年間勤務しました。その後、軽井沢のホテルでコンシェルジュ、フィリピンで語学学校マネージャーを経験し、現在はBudapest University of Economics and Businessの修士課程でTourism Managementを専攻しています。もともと20代のうちに海外大学院で学びたいと考えていましたが、仕事に追われる中で、その目標を少しずつ後回しにしていました。しかし、30歳を迎えた頃から、このまま挑戦しないまま終われば後悔するという気持ちが強くなり、長年の目標だった海外大学院進学に本格的に挑戦しました。英語は英検2級レベルからの再スタートでしたが、仕事と両立しながら学習を続け、IELTS 7.0と英検1級を取得しました。IELTSは何度も受験しており、スコアが思うように伸びない時期や、勉強方法を試行錯誤した経験もあります。出願では、ハンガリーの大学院だけでなく、イギリスの大学院やドイツの応用科学大学院にも合格しました。一方で、資金面の問題から進学を断念した大学もあり、合格後の学費や生活費まで含めて進学計画を立てる重要性も実感しています。また、2024年にはハンガリー政府奨学金の選考で不採用となりましたが、書類構成や志望動機を見直して翌年に再挑戦し、Stipendium Hungaricumに採用されました。社会人留学、英語学習、IELTS対策、海外大学院出願、奨学金対策、ハンガリーでの生活について、実体験をもとに具体的にお話しできます。",
+    "tags": [
+      "#社会人留学",
+      "#不合格経験",
+      "#英語学習",
+      "#海外大学院",
+      "#奨学金",
+      "#生活費"
+    ],
+    "links": [
+      {
+        "label": "大学公式サイト",
+        "url": "https://www.bge.hu/",
+        "ready": true
+      }
+    ],
+    "avatar": "images/students/kaneko.jpg",
+    "reviews": [
+      {
+        "reviewer": "soyaさん",
+        "date": "2026-03",
+        "text": "海外大学院に進学された方から、海外生活のリアルな話や進学までの具体的な準備について、近い距離感で聞くことができました。業者の方からの説明だけでは分からない、実際に現地で生活しているからこそ分かる雰囲気や大変なこと、進学前にやっておくべきことなどを知ることができ、とても参考になりました。海外大学院に少しでも興味がある方や、進学するかどうか迷っている方は、まず気軽に話を聞いてみるだけでも大きなヒントになると思います。"
+      }
+    ],
+    "bookingUrl": "https://calendly.com/hungarystudy-info/kinya-40min"
   },
-  "onlineConversation": [
-    {
-      "label": "IELTS 7.0まで上げたオンライン英会話（QQ English）",
-      "url": "https://px.a8.net/svt/ejp?a8mat=4AZE01+6DTCAA+4HHM+5ZU29&id1=kaneko&id2=qqenglish&id3=profile",
-      "ready": true
-    },
-    {
-      "label": "ネイティブキャンプ（英語学習用）",
-      "url": "https://px.a8.net/svt/ejp?a8mat=4AZE01+6S3QSY+35VG+64JTE&id1=kaneko&id2=nativecamp&id3=profile",
-      "ready": true
-    }
-  ],
-  "studyMaterials": [
-    {
-      "label": "IELTS公式問題集18",
-      "url": "https://amzn.to/4bfNreT",
-      "ready": true
-    },
-    {
-      "label": "実践IELTS英単語3500 改訂版",
-      "url": "https://amzn.to/4711KBC",
-      "ready": true
-    }
-  ],
-  "bio": "日本の大学を卒業後、外資系製薬会社に約8年間勤務しました。その後、軽井沢のホテルでコンシェルジュ、フィリピンで語学学校マネージャーを経験し、現在はBudapest University of Economics and Businessの修士課程でTourism Managementを専攻しています。もともと20代のうちに海外大学院で学びたいと考えていましたが、仕事に追われる中で、その目標を少しずつ後回しにしていました。しかし、30歳を迎えた頃から、このまま挑戦しないまま終われば後悔するという気持ちが強くなり、長年の目標だった海外大学院進学に本格的に挑戦しました。英語は英検2級レベルからの再スタートでしたが、仕事と両立しながら学習を続け、IELTS 7.0と英検1級を取得しました。IELTSは何度も受験しており、スコアが思うように伸びない時期や、勉強方法を試行錯誤した経験もあります。出願では、ハンガリーの大学院だけでなく、イギリスの大学院やドイツの応用科学大学院にも合格しました。一方で、資金面の問題から進学を断念した大学もあり、合格後の学費や生活費まで含めて進学計画を立てる重要性も実感しています。また、2024年にはハンガリー政府奨学金の選考で不採用となりましたが、書類構成や志望動機を見直して翌年に再挑戦し、Stipendium Hungaricumに採用されました。社会人留学、英語学習、IELTS対策、海外大学院出願、奨学金対策、ハンガリーでの生活について、実体験をもとに具体的にお話しできます。",
-  "tags": [
-    "#社会人留学",
-    "#不合格経験",
-    "#英語学習",
-    "#海外大学院",
-    "#奨学金",
-    "#生活費"
-  ],
-  "links": [
-    {
-      "label": "大学公式サイト",
-      "url": "https://www.bge.hu/",
-      "ready": true
-    }
-  ],
-  "avatar": "images/students/kaneko.jpg",
-  "reviews": [
-    {
-      "reviewer": "soyaさん",
-      "date": "2026-03",
-      "text": "海外大学院に進学された方から、海外生活のリアルな話や進学までの具体的な準備について、近い距離感で聞くことができました。業者の方からの説明だけでは分からない、実際に現地で生活しているからこそ分かる雰囲気や大変なこと、進学前にやっておくべきことなどを知ることができ、とても参考になりました。海外大学院に少しでも興味がある方や、進学するかどうか迷っている方は、まず気軽に話を聞いてみるだけでも大きなヒントになると思います。"
-    }
-  ],
-  "bookingUrl": "https://calendly.com/hungarystudy-info/kinya-40min"
-},
   {
     "id": "yu",
     "enabled": false,
@@ -126,7 +127,7 @@
   {
     "id": "ryota",
     "enabled": false,
-    "featured":false,
+    "featured": false,
     "name": "リョウタ（20代）",
     "region": "ジェール",
     "course": "社会系",
@@ -239,23 +240,18 @@
       }
     ],
     "avatar": "images/students/okada.jpg",
-
-
-"reviews": [
-  {
-    "reviewer": "匿名",
-    "date": "2026-05",
-    "text": "YUGOさんの受験時の GPA や数学のテストのスコアなどまで教えていただけたので、合格ラインの目安ができ大変参考になった。"
-  },
-{
-    "reviewer": "onoさん",
-    "date": "2026-03",
-    "text": "テスト範囲や、試験に向けて何を勉強すれば良いかまで具体的に教えていただけてとても参考になりました。また、面接で聞かれやすい質問や事前に準備しておくと良い回答内容についても丁寧にアドバイスしていただき、不安がかなり減りました。自分が知りたかった情報についても知っている範囲で詳しく教えてくださり、終始親切で丁寧な対応でした。デブレツェン大学のCS学部で留学を考えている方には、とてもおすすめです。"
-  }
-
-
-
-],
+    "reviews": [
+      {
+        "reviewer": "匿名",
+        "date": "2026-05",
+        "text": "YUGOさんの受験時の GPA や数学のテストのスコアなどまで教えていただけたので、合格ラインの目安ができ大変参考になった。"
+      },
+      {
+        "reviewer": "onoさん",
+        "date": "2026-03",
+        "text": "テスト範囲や、試験に向けて何を勉強すれば良いかまで具体的に教えていただけてとても参考になりました。また、面接で聞かれやすい質問や事前に準備しておくと良い回答内容についても丁寧にアドバイスしていただき、不安がかなり減りました。自分が知りたかった情報についても知っている範囲で詳しく教えてくださり、終始親切で丁寧な対応でした。デブレツェン大学のCS学部で留学を考えている方には、とてもおすすめです。"
+      }
+    ],
     "bookingUrl": "https://calendly.com/hungarystudy-info/yugo-40min"
   },
   {
@@ -567,171 +563,166 @@
     "avatar": "images/students/nana.jpg",
     "bookingUrl": "https://calendly.com/hungarystudy-info/nana-40min"
   },
-{
-  "id": "sakurako",
-  "enabled": true,
-  "featured": false,
-  "recent": true,
-  "name": "サクラコ（20代）",
-  "region": "ブダペスト",
-  "course": "経済・工学系",
-  "university": "Corvinus University of Budapest",
-  "major": "Data Science in Business BA（学士）",
-  "entryYear": "2024",
-  "year": "学士2年",
-  "admissionEnglish": "IELTS 6.5",
-  "selectionFormat": "オンラインテスト（数学）",
-  "timeToPass": "Preparatory course 半年",
-  "previousEducation": "日本の公立高校 卒",
-  "workYears": 0,
-  "language": "合格時以降英語試験未受験",
-  "meeting": "Zoomのみ",
-  "stipendium": {
-    "has": false,
-    "name": ""
-  },
-  "onlineConversation": [],
-  "studyMaterials": [],
-  "bio": "日本の公立高校を卒業後、海外大学進学を目指し、現在通っている大学の準備コースで英語を学びながら奨学金と入学試験の準備をして現在に至ります。高校は普通科で全員が国内の大学に進学するような学校だったため、日本の大学と海外大学の両方を比較した視点でアドバイスできます。また、大学の数学試験と同時にACTも受験したため、受験勉強についても具体的にお話しできます。現在は大学と同じキャンパス内の寮に住んでおり、海外での共同生活や大学の授業の難易度など、進学前に気になるリアルな情報をお伝えできます。現地で生活しているからこそ分かることを何でもお話しできるので、お気軽にご相談ください。",
-  "tags": [
-    "#Corvinus",
-    "#DataScience",
-    "#準備コース",
-    "#数学試験",
-    "#ACT",
-    "#寮生活",
-    "#高校卒業後すぐ留学"
-  ],
-  "links": [
-    {
-      "label": "大学公式サイト",
-      "url": "https://www.uni-corvinus.hu/",
-      "ready": true
-    }
-  ],
-  "avatar": "images/students/sakurako.png",
-
-"reviews": [
   {
-    "reviewer": "",
-    "date": "2026-05",
-    "text": "実際にあったハプニングやその対処法を教えていただき大変役に立った。キャンパスからの参加だったためキャンパスの様子がのぞけてよかった。私が入試の内容で認識違いをしていた点があり、その場で修正いただいたおかげで受験候補となった。"
-  }
-],
-
-  "bookingUrl": "https://calendly.com/hungarystudy-info/sakurako-40min"
-},
-
-{
-  "id": "yukina",
-  "enabled": true,
-  "featured": false,
-  "recent": true,
-  "name": "ユキナ（20代）",
-  "region": "ブダペスト",
-  "course": "コンピュータサイエンス",
-  "university": "Eötvös Loránd University",
-  "major": "Computer Science BSc（学士）",
-  "entryYear": "2025",
-  "year": "学士2年",
-  "admissionEnglish": "IELTS 6.0",
-  "selectionFormat": "書類＋面接＋オンラインテスト",
-  "timeToPass": "英語対策4年以上＋出願準備1〜2ヶ月",
-  "previousEducation": "日本の高校卒業後、マレーシアの大学のファウンデーションコース卒業（1年）",
-  "workYears": 0,
-  "language": "CEFR B2",
-  "meeting": "Zoomのみ",
-  "stipendium": {
-    "has": false,
-    "name": ""
-  },
-  "onlineConversation": [],
-  "studyMaterials": [],
-  "bio": "日本の高校を卒業後、マレーシアの大学のファウンデーションコースを経て、現在はブダペストのEötvös Loránd University（ELTE）でComputer Science BScを専攻しています。出願では書類審査、面接、オンラインテストを経験しており、ELTEのコンピュータサイエンス学部を目指す方に向けて、出願準備や試験の流れ、英語要件、入学前に準備しておくべきことなどを実体験ベースで共有できます。また、日本の高校卒業後すぐに海外進学を目指した経験に加え、マレーシアのファウンデーションコースを経由した進学経験もあるため、直接ハンガリー大学に進学する場合との違いや、海外大学進学前の準備についてもお話しできます。現在はブダペストで生活しているため、大学生活、授業の難易度、生活費、住まい、治安など、現地で感じているリアルな情報をお伝えできます。",
-  "tags": [
-    "#ELTE",
-    "#ComputerScience",
-    "#ブダペスト生活",
-    "#ファウンデーション経験",
-    "#高校卒業後すぐ留学",
-    "#理系留学",
-    "#英語学習"
-  ],
-  "links": [
-    {
-      "label": "大学公式サイト",
-      "url": "https://www.elte.hu/en/",
-      "ready": true
-    }
-  ],
-  "avatar": "images/students/yukina.jpg",
-
-  "bookingUrl": "https://calendly.com/hungarystudy-info/yukina-40min"
-},
-
-{
-  "id": "kota",
-  "enabled": true,
-  "featured": false,
-  "recent": true,
-  "name": "コウタ（10代）",
-  "region": "ブダペスト",
-  "course": "社会系",
-  "university": "Eötvös Loránd University",
-  "major": "International Relations（学士）",
-  "entryYear": "2025",
-  "year": "学士2年",
-  "admissionEnglish": "IELTS 7.0",
-  "selectionFormat": "書類＋オンライン面接",
-  "timeToPass": "英語対策半年＋出願準備1ヶ月",
-  "previousEducation": "都立高校 卒",
-  "workYears": 0,
-  "language": "CEFR C1",
-  "meeting": "Zoomのみ",
-  "stipendium": {
-    "has": true,
-    "name": "スティペンディウム・ハンガリカム"
-  },
-  "onlineConversation": [
-    {
-      "label": "IELTS対策に利用したオンライン英会話（DMM英会話）",
-      "url": "",
-      "ready": false
-    }
-  ],
-  "studyMaterials": [
-    {
-      "label": "文脈で覚えるIELTS英単語4600",
-      "url": "https://amzn.to/3PXID69",
-      "ready": true
+    "id": "sakurako",
+    "enabled": true,
+    "featured": false,
+    "recent": true,
+    "name": "サクラコ（20代）",
+    "region": "ブダペスト",
+    "course": "経済・工学系",
+    "university": "Corvinus University of Budapest",
+    "major": "Data Science in Business BA（学士）",
+    "entryYear": "2024",
+    "year": "学士2年",
+    "admissionEnglish": "IELTS 6.5",
+    "selectionFormat": "オンラインテスト（数学）",
+    "timeToPass": "Preparatory course 半年",
+    "previousEducation": "日本の公立高校 卒",
+    "workYears": 0,
+    "language": "合格時以降英語試験未受験",
+    "meeting": "Zoomのみ",
+    "stipendium": {
+      "has": false,
+      "name": ""
     },
-    {
-      "label": "The Official Cambridge Guide to IELTS",
-      "url": "https://amzn.to/3Q7UtL1",
-      "ready": true
-    }
-  ],
-  "bio": "都立高校を卒業後、ハンガリー政府奨学金（Stipendium Hungaricum）を受給し、Eötvös Loránd University（ELTE）のInternational Relations（国際関係学）へ進学しました。もともと『いつか海外に行ってみたい』という気持ちはありましたが、『海外大学への進学』は全く考えていませんでした。しかし高校3年生のとき、友人が海外進学を目指していることを知り、自分も本格的に海外大学受験に挑戦することを決意しました。\n\n中学生の頃から貧困問題の解決に関心があり、経済・宗教・歴史・政治など幅広い視点から社会課題を学べる国際関係学を専攻しています。受験期はIELTS対策、エッセイ作成、課外活動、文化祭準備、部活動、委員会活動などに追われ、とにかく時間との戦いでした。それでも試行錯誤を続けた結果、ハンガリー留学を実現することができました。\n\n高3の8月に受験したIELTSではOverall 5.5でしたが、学習方法や優先して伸ばすべきセクションを見直し、わずか1か月後の9月にはIELTS 7.0を取得しました。IELTSのスコアアップ方法や短期間で結果を出すための勉強法について、実体験をもとにお話しできます。\n\nまた、もともとはアメリカのリベラルアーツカレッジへの進学を目指していたため、Common AppやJASSO提出用エッセイの作成など、アメリカ大学出願についても経験があります。最終的には政治情勢などを考慮して進学を見送りましたが、出願準備の過程で得た知識や経験を共有できます。\n\n私の高校では海外大学進学者がほとんどおらず、学校側も前例が少ない状況でした。そのため、先生方へどのように協力をお願いするか、推薦状や調査書をどのように依頼するか、自分でどのように情報収集を進めるかなども試行錯誤してきました。同じような環境で海外大学進学を目指している方へ、具体的なアドバイスができると思います。\n\nハンガリーでの学生生活、ELTEの授業や雰囲気、英語学習、IELTS対策、エッセイ作成、課外活動、奨学金対策、面接試験、アメリカ大学出願など、実体験をもとに率直にお話しできます。少しでも皆さんのお役に立てれば嬉しいです。",
-  "tags": [
-    "#ELTE",
-    "#InternationalRelations",
-    "#IELTS5.5から7.0",
-    "#高校卒業後すぐ留学",
-    "#奨学金",
-    "#エッセイ対策",
-    "#アメリカ大学出願経験",
-    "#ブダペスト生活"
-  ],
-  "links": [
-    {
-      "label": "大学公式サイト",
-      "url": "https://www.elte.hu/en/",
-      "ready": true
-    }
-  ],
-  "avatar": "images/students/kota.jpg",
-  "bookingUrl": "https://calendly.com/hungarystudy-info/kota-40min"
-},
+    "onlineConversation": [],
+    "studyMaterials": [],
+    "bio": "日本の公立高校を卒業後、海外大学進学を目指し、現在通っている大学の準備コースで英語を学びながら奨学金と入学試験の準備をして現在に至ります。高校は普通科で全員が国内の大学に進学するような学校だったため、日本の大学と海外大学の両方を比較した視点でアドバイスできます。また、大学の数学試験と同時にACTも受験したため、受験勉強についても具体的にお話しできます。現在は大学と同じキャンパス内の寮に住んでおり、海外での共同生活や大学の授業の難易度など、進学前に気になるリアルな情報をお伝えできます。現地で生活しているからこそ分かることを何でもお話しできるので、お気軽にご相談ください。",
+    "tags": [
+      "#Corvinus",
+      "#DataScience",
+      "#準備コース",
+      "#数学試験",
+      "#ACT",
+      "#寮生活",
+      "#高校卒業後すぐ留学"
+    ],
+    "links": [
+      {
+        "label": "大学公式サイト",
+        "url": "https://www.uni-corvinus.hu/",
+        "ready": true
+      }
+    ],
+    "avatar": "images/students/sakurako.png",
+    "reviews": [
+      {
+        "reviewer": "",
+        "date": "2026-05",
+        "text": "実際にあったハプニングやその対処法を教えていただき大変役に立った。キャンパスからの参加だったためキャンパスの様子がのぞけてよかった。私が入試の内容で認識違いをしていた点があり、その場で修正いただいたおかげで受験候補となった。"
+      }
+    ],
+    "bookingUrl": "https://calendly.com/hungarystudy-info/sakurako-40min"
+  },
+  {
+    "id": "yukina",
+    "enabled": true,
+    "featured": false,
+    "recent": true,
+    "name": "ユキナ（20代）",
+    "region": "ブダペスト",
+    "course": "コンピュータサイエンス",
+    "university": "Eötvös Loránd University",
+    "major": "Computer Science BSc（学士）",
+    "entryYear": "2025",
+    "year": "学士2年",
+    "admissionEnglish": "IELTS 6.0",
+    "selectionFormat": "書類＋面接＋オンラインテスト",
+    "timeToPass": "英語対策4年以上＋出願準備1〜2ヶ月",
+    "previousEducation": "日本の高校卒業後、マレーシアの大学のファウンデーションコース卒業（1年）",
+    "workYears": 0,
+    "language": "CEFR B2",
+    "meeting": "Zoomのみ",
+    "stipendium": {
+      "has": false,
+      "name": ""
+    },
+    "onlineConversation": [],
+    "studyMaterials": [],
+    "bio": "日本の高校を卒業後、マレーシアの大学のファウンデーションコースを経て、現在はブダペストのEötvös Loránd University（ELTE）でComputer Science BScを専攻しています。出願では書類審査、面接、オンラインテストを経験しており、ELTEのコンピュータサイエンス学部を目指す方に向けて、出願準備や試験の流れ、英語要件、入学前に準備しておくべきことなどを実体験ベースで共有できます。また、日本の高校卒業後すぐに海外進学を目指した経験に加え、マレーシアのファウンデーションコースを経由した進学経験もあるため、直接ハンガリー大学に進学する場合との違いや、海外大学進学前の準備についてもお話しできます。現在はブダペストで生活しているため、大学生活、授業の難易度、生活費、住まい、治安など、現地で感じているリアルな情報をお伝えできます。",
+    "tags": [
+      "#ELTE",
+      "#ComputerScience",
+      "#ブダペスト生活",
+      "#ファウンデーション経験",
+      "#高校卒業後すぐ留学",
+      "#理系留学",
+      "#英語学習"
+    ],
+    "links": [
+      {
+        "label": "大学公式サイト",
+        "url": "https://www.elte.hu/en/",
+        "ready": true
+      }
+    ],
+    "avatar": "images/students/yukina.jpg",
+    "bookingUrl": "https://calendly.com/hungarystudy-info/yukina-40min"
+  },
+  {
+    "id": "kota",
+    "enabled": true,
+    "featured": false,
+    "recent": true,
+    "name": "コウタ（10代）",
+    "region": "ブダペスト",
+    "course": "社会系",
+    "university": "Eötvös Loránd University",
+    "major": "International Relations（学士）",
+    "entryYear": "2025",
+    "year": "学士2年",
+    "admissionEnglish": "IELTS 7.0",
+    "selectionFormat": "書類＋オンライン面接",
+    "timeToPass": "英語対策半年＋出願準備1ヶ月",
+    "previousEducation": "都立高校 卒",
+    "workYears": 0,
+    "language": "CEFR C1",
+    "meeting": "Zoomのみ",
+    "stipendium": {
+      "has": true,
+      "name": "スティペンディウム・ハンガリカム"
+    },
+    "onlineConversation": [
+      {
+        "label": "IELTS対策に利用したオンライン英会話（DMM英会話）",
+        "url": "",
+        "ready": false
+      }
+    ],
+    "studyMaterials": [
+      {
+        "label": "文脈で覚えるIELTS英単語4600",
+        "url": "https://amzn.to/3PXID69",
+        "ready": true
+      },
+      {
+        "label": "The Official Cambridge Guide to IELTS",
+        "url": "https://amzn.to/3Q7UtL1",
+        "ready": true
+      }
+    ],
+    "bio": "都立高校を卒業後、ハンガリー政府奨学金（Stipendium Hungaricum）を受給し、Eötvös Loránd University（ELTE）のInternational Relations（国際関係学）へ進学しました。もともと『いつか海外に行ってみたい』という気持ちはありましたが、『海外大学への進学』は全く考えていませんでした。しかし高校3年生のとき、友人が海外進学を目指していることを知り、自分も本格的に海外大学受験に挑戦することを決意しました。\n\n中学生の頃から貧困問題の解決に関心があり、経済・宗教・歴史・政治など幅広い視点から社会課題を学べる国際関係学を専攻しています。受験期はIELTS対策、エッセイ作成、課外活動、文化祭準備、部活動、委員会活動などに追われ、とにかく時間との戦いでした。それでも試行錯誤を続けた結果、ハンガリー留学を実現することができました。\n\n高3の8月に受験したIELTSではOverall 5.5でしたが、学習方法や優先して伸ばすべきセクションを見直し、わずか1か月後の9月にはIELTS 7.0を取得しました。IELTSのスコアアップ方法や短期間で結果を出すための勉強法について、実体験をもとにお話しできます。\n\nまた、もともとはアメリカのリベラルアーツカレッジへの進学を目指していたため、Common AppやJASSO提出用エッセイの作成など、アメリカ大学出願についても経験があります。最終的には政治情勢などを考慮して進学を見送りましたが、出願準備の過程で得た知識や経験を共有できます。\n\n私の高校では海外大学進学者がほとんどおらず、学校側も前例が少ない状況でした。そのため、先生方へどのように協力をお願いするか、推薦状や調査書をどのように依頼するか、自分でどのように情報収集を進めるかなども試行錯誤してきました。同じような環境で海外大学進学を目指している方へ、具体的なアドバイスができると思います。\n\nハンガリーでの学生生活、ELTEの授業や雰囲気、英語学習、IELTS対策、エッセイ作成、課外活動、奨学金対策、面接試験、アメリカ大学出願など、実体験をもとに率直にお話しできます。少しでも皆さんのお役に立てれば嬉しいです。",
+    "tags": [
+      "#ELTE",
+      "#InternationalRelations",
+      "#IELTS5.5から7.0",
+      "#高校卒業後すぐ留学",
+      "#奨学金",
+      "#エッセイ対策",
+      "#アメリカ大学出願経験",
+      "#ブダペスト生活"
+    ],
+    "links": [
+      {
+        "label": "大学公式サイト",
+        "url": "https://www.elte.hu/en/",
+        "ready": true
+      }
+    ],
+    "avatar": "images/students/kota.jpg",
+    "bookingUrl": "https://calendly.com/hungarystudy-info/kota-40min"
+  },
   {
     "id": "souichiro",
     "enabled": true,
@@ -781,5 +772,58 @@
     ],
     "avatar": "images/students/souichiro.jpg",
     "bookingUrl": "https://calendly.com/hungarystudy-info/bme-1-40"
+  },
+  {
+    "id": "ono",
+    "enabled": true,
+    "featured": false,
+    "recent": true,
+    "name": "Ono（30代）",
+    "region": "ブダペスト",
+    "course": "理系",
+    "university": "Budapest University of Technology and Economics",
+    "major": "プレエンジニアリングコース（1年間）",
+    "entryYear": "2026",
+    "admissionEnglish": "IELTS 5.0",
+    "selectionFormat": "書類のみ",
+    "previousEducation": "県立工業高校卒",
+    "language": "CEFR B1",
+    "workYears": 12,
+    "paused": true,
+    "meeting": "相談休止中",
+    "onlineConversation": [
+      {
+        "label": "NativeCamp",
+        "url": "",
+        "ready": false
+      }
+    ],
+    "studyMaterials": [
+      {
+        "label": "実践IELTS英単語3500",
+        "url": "",
+        "ready": false
+      },
+      {
+        "label": "IELTSライティング徹底攻略",
+        "url": "",
+        "ready": false
+      },
+      {
+        "label": "IELTS公式問題集",
+        "url": "",
+        "ready": false
+      }
+    ],
+    "bio": "私は昔から勉強が苦手で、県立の工業高校を卒業しました。その後、地方の私立大学に進学し、文系の学部で学びました。\n\n大学在学中には交換留学生として台湾に渡りました。そこでの経験をきっかけに海外への興味が強くなり、いつかヨーロッパにも留学してみたいと思うようになりました。\n\nただ、当時は「ヨーロッパの大学は学費が高い」「高い英語力が必要」というイメージがあり、自分には一生縁のない世界だと思っていました。\n\n30歳で会社を退職したことを機に、それまで苦手意識のあった英語の勉強を始めました。次第に海外留学についても調べるようになり、ヨーロッパ留学を少しずつ現実的に考えるようになりました。\n\n調べていくうちに、ヨーロッパにも自分が進学できる大学があるのではないかと思うようになり、ハンガリー留学に興味を持ち始めました。\n\n私が現在在籍しているBME（ブダペスト工科経済大学）の予備コースは、IELTS 4.0以上の英語力と書類選考で出願できる機会があります。\n\n海外の大学に進学してみたいけれど、英語力や学力に不安があるという方は、ぜひ一度調べてみてください。\n\n正直なところ、私自身も基礎学力が十分にあるわけではないので、勉強そのものについて的確なアドバイスをするのは難しいかもしれません。\n\nただ、予備コースではどのような勉強をするのか、入学までにどんな準備をしておけばいいのかといったことなら、自分の経験をもとにお伝えできると思います。\n\n勉強が苦手で、進学してから授業についていけるか不安な方や、30歳を過ぎてからの留学で、若い学生たちとうまく馴染めるか不安な社会人の方もいると思います。\n\nそんな方は、ぜひ気軽に声をかけてください。\n\n自分の経験が、誰かの新しい挑戦や夢を後押しするきっかけになれば嬉しいです。",
+    "tags": [
+      "#BME",
+      "#予備コース",
+      "#社会人留学",
+      "#理系留学"
+    ],
+    "links": [],
+    "avatar": "",
+    "bookingUrl": ""
   }
 ]

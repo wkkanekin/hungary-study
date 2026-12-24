@@ -1679,18 +1679,22 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  byCity.forEach((list, city) => {
  const c = cityCoords[city];
  if (!c) return;
+ const members=getDefaultStudents().filter(s=>s.region===city);
+ if(!members.length)return;
 
  if(popupMode){
  const pin=L.marker([c.lat,c.lng],{title:city,icon:L.divIcon({className:"cityDot",iconSize:[18,18],html:"<span></span>"})}).addTo(huMap);
  const label=pin.getElement().firstChild;
- label.textContent=city;
+ label.textContent=city+"（"+members.length+"名）";
  pins.push({pin,label});
  pin.on("click",()=>{
- renderUniversityList(city,list);
+ const popup=document.createElement("div");
+ const heading=document.createElement("strong");heading.textContent=city+"（"+members.length+"名）";popup.append(heading);
+ for(const s of members){const a=document.createElement("a");a.href="#student-"+s.id;a.textContent=s.name;Object.assign(a.style,{display:"block",padding:"10px 0",borderBottom:"1px solid #dce4eb"});a.addEventListener("click",e=>{e.preventDefault();huMap.closePopup();renderStudents(getDefaultStudents());setHitLabel("全学生："+getDefaultStudents().length+"名");document.getElementById("student-"+s.id)?.scrollIntoView({block:"start",behavior:"smooth"});history.replaceState(null,"",a.href)});popup.append(a);}
  const width=Math.min(310,mapEl.clientWidth-58);
  L.popup({minWidth:width,maxWidth:width,autoPanPadding:[14,22],offset:[0,-6]})
- .setLatLng(pin.getLatLng()).setContent(uniListEl).openOn(huMap);
- L.DomEvent.disableScrollPropagation(uniListEl);
+ .setLatLng(pin.getLatLng()).setContent(popup).openOn(huMap);
+ L.DomEvent.disableScrollPropagation(popup);
  });
  cityCount++;
  return;
@@ -1741,7 +1745,7 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  mapCountsEl.style.display = "inline-flex";
  mapCountsEl.textContent = `都市：${cityCount} / 大学：${universities.length}`;
  }
- if (mapStatusEl) mapStatusEl.textContent = "都市をクリックすると大学一覧が表示されます";
+ if (mapStatusEl) mapStatusEl.textContent = "都市をクリックすると現役生の名前が表示されます";
  }
 
  // ----------------------------

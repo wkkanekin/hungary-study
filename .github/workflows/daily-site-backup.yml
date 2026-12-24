@@ -1,0 +1,49 @@
+name: Daily website backup
+on:
+  schedule:
+    # 02:23 Japan time (17:23 UTC, previous day).
+    - cron: '23 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-website-backup
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Save verified daily snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          day="$(TZ=Asia/Tokyo date +%F)"
+          backup="backup-${day}"
+          ref="refs/heads/${backup}"
+          git fetch --no-tags origin refs/heads/main
+          main_sha="$(git rev-parse FETCH_HEAD)"
+          existing="$(git ls-remote --heads origin "$ref")"
+          if [[ -n "$existing" ]]; then
+            existing_sha="$(printf '%s\n' "$existing" | awk '{print $1}')"
+            echo "Snapshot already exists: $backup ($existing_sha); keeping it unchanged."
+            printf 'Existing snapshot: `%s` at `%s` (preserved)\n' "$backup" "$existing_sha" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Never force-push or touch main.
+          git push origin "$main_sha:$ref"
+          actual="$(git ls-remote --heads origin "$ref" | awk '{print $1}')"
+          if [[ "$actual" != "$main_sha" ]]; then
+            echo "::error::Snapshot verification failed"
+            exit 1
+          fi
+          printf 'Verified snapshot: `%s` at `%s`\n' "$backup" "$actual" >> "$GITHUB_STEP_SUMMARY"

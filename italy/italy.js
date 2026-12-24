@@ -103,6 +103,7 @@ window.ITALY_MAP = {bounds:[[35.4,6.3],[47.3,19]],addContext(map){const pane=map
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
     window.ITALY_MAP?.addContext(map);
+fetch('/data/europe-map.json').then(r=>r.json()).then(data=>{const feature=data.features.find(f=>f.properties.code==='ITA');if(!feature)return;const pane=map.getPane('labNationalBorder')||map.createPane('labNationalBorder');pane.style.zIndex='405';pane.style.pointerEvents='none';const border=L.geoJSON(feature,{pane:'labNationalBorder',interactive:false,style:{color:'#15345a',weight:3,fillColor:'#6599c8',fillOpacity:.14}}).addTo(map);map.fitBounds(border.getBounds(),{padding:[24,24]});}).catch(()=>{});
     cities.forEach(c=>{
       const ids=new Set(universities.filter(u=>u.cityId===c.id).flatMap(u=>u.studentIds));
       const members=cards.filter(card=>ids.has(card.id.replace('student-','')));

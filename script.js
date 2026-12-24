@@ -1673,7 +1673,7 @@ setHitLabel(`全学生：${enabledStudents.length}名`);
  maxZoom: 18,
  }).addTo(huMap);
 
- fetch('/data/europe-map.json').then(r=>r.json()).then(data=>{const feature=data.features.find(f=>f.properties.code==='HUN');if(!feature)return;const pane=huMap.getPane('labNationalBorder')||huMap.createPane('labNationalBorder');pane.style.zIndex='405';pane.style.pointerEvents='none';const border=L.geoJSON(feature,{pane:'labNationalBorder',interactive:false,smoothFactor:0,style:{color:'#15345a',weight:2,opacity:.95,fillColor:'#6599c8',fillOpacity:.10,lineJoin:'round',lineCap:'round'}}).addTo(huMap);huMap.fitBounds(border.getBounds(),{padding:[24,24]});}).catch(()=>{});
+ fetch('/data/europe-map.json').then(r=>r.json()).then(data=>{const feature=data.features.find(f=>f.properties.code==='HUN');if(!feature)return;const pane=huMap.getPane('labNationalBorder')||huMap.createPane('labNationalBorder');pane.style.zIndex='405';pane.style.pointerEvents='none';const border=L.geoJSON(feature,{pane:'labNationalBorder',interactive:false,smoothFactor:0,style:{color:'#15345a',weight:2,opacity:.95,fillColor:'#6599c8',fillOpacity:.10,lineJoin:'round',lineCap:'round'}}).addTo(huMap);huMap.fitBounds(border.getBounds(),{padding:[24,24]});huMap.setZoom(Math.max(huMap.getMinZoom(),huMap.getZoom()-0.75));}).catch(()=>{});
 const byCity = groupByCity(universities);
 
  let cityCount = 0;

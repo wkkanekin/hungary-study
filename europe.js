@@ -31,7 +31,7 @@
   async function hungary(){
     const list=await get('/students.json');
     return list.filter(s=>s.enabled===true).map(s=>({
-      id:'hu:'+s.id,localId:s.id,country:'hu',name:s.name,university:s.university,major:s.major,
+      id:'hu:'+s.id,localId:s.id,country:'hu',paused:s.paused===true,name:s.name,university:s.university,major:s.major,
       degree:degree([s.major,s.year].join(' ')),work:workOf(s.workYears),scholarship:scholarshipOf(s.stipendium?.has),photo:absolute(s.avatar||'','/'),url:'/hungary.html#student-'+encodeURIComponent(s.id),search:[s.region,s.course,s.bio,safeText(s.tags)].join(' ')
     })).filter(valid);
   }
@@ -114,7 +114,7 @@
         details.append(locationLine,el('h3','',s.name));top.append(image,details);card.append(top);
         for(const a of group){card.append(el('p','student-university',a.university),el('p','student-major',a.major||'専攻情報はプロフィールをご確認ください。'),el('p','student-category',a.degree+' ・ '+fieldOf(a)+' ・ 社会人経験：'+a.work+' ・ 奨学金：'+a.scholarship))}
         const actions=el('div','profile-actions');
-        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link)}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
+        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link);if(a.paused){const b=el('button','btn','相談休止中');b.disabled=true;Object.assign(b.style,{background:'#b42332',color:'#fff',border:'0',width:'100%',fontWeight:'700',opacity:'1'});actions.append(b)}}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
           const dl=el('dl','student-fields');for(const [key,val] of Object.entries(a.fields||{})){dl.append(el('dt','',key),el('dd','',val))}
           det.append(dl,el('p','',a.bio));if(params.get('q')&&terms.length&&matches.length===1)det.open=true;
           for(const [label,url] of [['大学公式サイト',a.schoolUrl],['noteを読む',a.note]]){if(url&&/^https:\/\//.test(url)){const link=el('a','student-link',label);link.href=url;link.rel='noopener noreferrer';link.target='_blank';det.append(link)}}

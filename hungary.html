@@ -511,8 +511,8 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
 
 
 
-    <section class="section" id="search"><span id="recent-students"></span>
-      <h2 class="secTitle">現役生を探す</h2><div class="country-search-panel"><p>ハンガリーの現役留学生を条件で絞り込む</p><form class="quick-search country-search-form" action="/students.html"><input type="hidden" name="country" value="hu"><label>キーワード<input name="q" placeholder="大学名、専攻、留学経験など"></label><label>分野<select name="field"><option value="">すべて</option><option value="文系">文系</option><option value="理系">理系</option><option value="文理融合">文理融合</option><option value="その他・未記載">その他・未記載</option></select></label><label>課程<select name="degree"><option value="">すべて</option><option value="学士">学士</option><option value="修士">修士</option><option value="博士">博士</option><option value="その他・未記載">その他・未記載</option></select></label><label>社会人経験<select name="work"><option value="">すべて</option><option value="あり">あり</option><option value="なし">なし</option><option value="未記載">未記載</option></select></label><label>奨学金<select name="scholarship"><option value="">すべて</option><option value="あり">あり</option><option value="なし">なし</option><option value="未記載">未記載</option></select></label><button class="btn primary" type="submit">検索する</button></form></div>
+    <section class="section" id="search" hidden style="display:none!important">
+      <h2 class="secTitle">現役生を探す</h2>
 
       <div class="card searchBox" hidden>
         <div class="searchRow">
@@ -567,7 +567,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
     </section>
 
     <section class="section" id="mapSearch">
-      <h2 class="secTitle">地図から大学を探す</h2>
+      <h2 class="secTitle">地図から現役生を探す</h2>
       <p class="muted">
         青い丸か都市名を選ぶと大学一覧が開きます。大学名を選ぶと、その大学の現役生を検索できます。
       </p>
@@ -593,7 +593,7 @@ root.innerHTML=posts.slice(0,3).map(p=>'<a class="topNoteCard" href="'+escapeHtm
       </div>
     </section>
 
-   <section class="section" id="students">
+   <span id="recent-students"></span><section class="section" id="students">
 
   <div class="studentListHeader">
 

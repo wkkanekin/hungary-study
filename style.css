@@ -2366,3 +2366,8 @@ img.labFlag {
   margin: 0 6px 0 0 !important;
   vertical-align: -1px !important;
 }
+
+/* Shared desktop content width aligned with Europe portal hero inner grid. */
+:root{--lab-content-width:1160px;--lab-content-gutter:48px}
+@media(min-width:761px){body .container{box-sizing:border-box;width:min(var(--lab-content-width),calc(100% - var(--lab-content-gutter)))!important;max-width:var(--lab-content-width)!important;padding-inline:0!important;margin-inline:auto!important}body .container .section{box-sizing:border-box;width:100%!important;max-width:100%!important;margin-inline:auto!important}body .container :is(#service .grid3,#studentList,.memberGrid,.basicGrid,.mapLayout,.featuredGuideGrid,.featuredGuides,.dailyGuideGrid,.topNoteGrid,.topColumnGrid,.columnListWrap){width:100%!important;max-width:100%!important;box-sizing:border-box;margin-inline:auto!important}body .container .articleBody{max-width:960px;margin-inline:auto}}
+@media(max-width:760px){:root{--lab-content-gutter:28px}body .container{box-sizing:border-box;width:calc(100% - var(--lab-content-gutter))!important;max-width:100%!important;padding-inline:0!important;margin-inline:auto!important}body .container :is(.section,#studentList,.memberGrid,.basicGrid,.mapLayout,.featuredGuideGrid,.featuredGuides){max-width:100%!important;min-width:0;box-sizing:border-box}}

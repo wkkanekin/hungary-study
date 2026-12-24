@@ -18,12 +18,12 @@
     const emails = {"ハンガリー":"info@hungarystudy.org","ドイツ":"germany.info@hungarystudy.org","イタリア":"italy.info@hungarystudy.org","ポーランド":"poland.info@hungarystudy.org"};
     const email = emails[region] || script.dataset.email;
     const box = document.createElement("aside");
-    box.style.cssText = "margin:14px 0;padding:14px 18px;background:#eef5fc;border-radius:12px;color:#10264d;line-height:1.75;font-size:15px;overflow-wrap:anywhere";
-    box.innerHTML = `<strong>Zoom相談の希望日時に空きがない場合</strong>
-      <p style="margin:4px 0">現役生は試験や授業の都合で、予約枠が少ない時期や、空きがない時期があります。ご希望の現役生の名前と候補日時（日本時間）を運営までメールでお知らせください。本人に確認し、可能な範囲で日程を調整します。</p>
-      <a style="font-weight:700;color:#124e80;text-decoration:underline">運営に日程を相談する</a>`;
+    box.style.cssText = "margin:12px 0 18px;padding:12px 16px;background:#f1f6fb;border:1px solid #dce6ef;border-radius:8px;color:#15345a;line-height:1.65;font-size:14px;overflow-wrap:anywhere";
+    box.innerHTML = `<strong>ご希望の相談日時が見つからない場合</strong>
+      <p style="margin:4px 0">現役生の予約枠にご希望の日時がない場合は、運営事務局までお気軽にお問い合わせください。日程調整が可能か確認いたします。</p>
+      <a style="font-weight:700;color:#124e80;text-decoration:underline">日程調整について問い合わせる →</a>`;
     const link = box.querySelector("a");
-    link.textContent += "（" + email + "）";
+    link.title = email;
     link.href = "mailto:" + email + "?subject=" + encodeURIComponent("Zoom個別相談の日程調整のお願い") + "&body=" + encodeURIComponent(["留学ラボ運営ご担当者様","","以下の日程でZoom相談は可能でしょうか。","","希望する現役生：" + name,"候補日時（日本時間）","第1希望：","第2希望（任意）：","お名前：","","よろしくお願いいたします。"].join("\r\n"));
     return box;
   }
@@ -65,7 +65,9 @@
       section.querySelector("h2").after(row);
       badge.textContent = "全学生：" + section.querySelectorAll(".memberGrid .studentCard").length + "名";
     }
-    (header || bar || badge.parentElement).after(scheduleHelp(script.dataset.country));
+    const list = section.querySelector("#studentList, .memberGrid");
+    if (list) list.before(scheduleHelp(script.dataset.country));
+    else (header || bar || badge.parentElement).after(scheduleHelp(script.dataset.country));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addScheduleHelp, {once:true});
   else addScheduleHelp();

@@ -1,23 +1,23 @@
 {
-  "attemptedOn": "2026-12-23",
+  "attemptedOn": "2026-12-24",
   "sources": [
     {
       "name": "DAAD日本",
-      "error": "HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd9adaed0>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd058fb30>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd836b6e0>, 'Connection to www.daad.jp timed out. (connect timeout=20)'))"
+      "error": "HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f54836deff0>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f5471ff4b00>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f5472d4ba40>, 'Connection to www.daad.jp timed out. (connect timeout=20)'))"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "endpoint": "https://ryugaku.jasso.go.jp/news/scholarship_2026.html"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/daigakuin/"
     },
     {
       "name": "JASSO",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "endpoint": "https://www.jasso.go.jp/ryugaku/scholarship_a/gakubu/"
     },
     {
@@ -34,17 +34,17 @@
     },
     {
       "name": "ボン大学",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "endpoint": "https://www.uni-bonn.de/en/studying/consultation-and-service/financing-and-support/the-deutschlandstipendium/application"
     },
     {
       "name": "ボン大学",
-      "checkedOn": "2026-12-23",
+      "checkedOn": "2026-12-24",
       "endpoint": "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students/costs-and-financing-for-international-students"
     }
   ],
   "errors": [
-    "DAAD日本: HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd9adaed0>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd058fb30>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7fcdd836b6e0>, 'Connection to www.daad.jp timed out. (connect timeout=20)'))",
+    "DAAD日本: HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/news/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f54836deff0>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f5471ff4b00>, 'Connection to www.daad.jp timed out. (connect timeout=20)')); HTTPSConnectionPool(host='www.daad.jp', port=443): Max retries exceeded with url: /ja/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daad.jp', port=443) at 0x7f5472d4ba40>, 'Connection to www.daad.jp timed out. (connect timeout=20)'))",
     "在日ドイツ大使館: 400 Client Error: Bad Request for url: https://japan.diplo.de/.enodia/challenge?redirect=%2Fja-ja%2Fservice%2Fstudy-908722",
     "在ドイツ日本国大使館: 403 Client Error: Forbidden for url: https://www.de.emb-japan.go.jp/itprtop_ja/index.html",
     "ミュンヘン工科大学（TUM）: HTTPSConnectionPool(host='www.tum.de', port=443): Max retries exceeded with url: /en/studies/fees-and-financial-aid/scholarships (Caused by NewConnectionError(\"HTTPSConnection(host='www.tum.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"

@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "東浦町若者の海外挑戦応援事業補助金 奨学金情報を更新しました",
+      "url": "https://ryugaku.jasso.go.jp/scholarship/search/data_00259.html",
+      "date": "2026-12-24",
+      "category": "JASSO公式ニュース"
+    },
+    {
       "title": "TUMの奨学金・学費支援の公式情報が更新されました",
       "url": "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships",
       "date": "2026-12-23",
@@ -105,6 +111,6 @@
       "category": "DAAD公式ニュース"
     }
   ],
-  "checkedOn": "2026-12-23",
-  "lastAttempt": "2026-12-23"
+  "checkedOn": "2026-12-24",
+  "lastAttempt": "2026-12-24"
 }

@@ -24,7 +24,7 @@
       <a style="display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #b8cce0;border-radius:7px;background:#fff;font-weight:700;color:#15345a;text-decoration:none">運営に日程を相談する</a>`;
     const link = box.querySelector("a");
     link.title = email;
-    link.href = "mailto:" + email + "?subject=" + encodeURIComponent("Zoom個別相談の日程調整のお願い") + "&body=" + encodeURIComponent(["留学ラボ運営ご担当者様","","以下の日程でZoom相談は可能でしょうか。","","希望する現役生：" + name,"候補日時（日本時間）","第1希望：","第2希望（任意）：","お名前：","","よろしくお願いいたします。"].join("\r\n"));
+    link.href = "/?country="+encodeURIComponent(({"ハンガリー":"hu","ドイツ":"de","イタリア":"it","ポーランド":"pl"})[script.dataset.country]||"")+"&inquiry=schedule#contact";
     return box;
   }
   function addScheduleHelp() {

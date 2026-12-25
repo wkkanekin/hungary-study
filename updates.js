@@ -75,7 +75,7 @@
         if (!Number.isFinite(time) || time > now || !link || !title) continue;
         const type = group.customType && TYPES.has(raw.type) ? raw.type : group.type;
         const date = new Date(time + JST).toISOString().slice(0, 10);
-        const image = typeof raw.image === 'string' && (group.regional ? /^images\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i : /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i).test(raw.image) ? new URL(raw.image,groupBase).pathname : '';
+        const image = typeof raw.image === 'string' && (group.regional ? /^images\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i : /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp|svg)$/i).test(raw.image) ? new URL(raw.image,groupBase).pathname : '';
         items.push({ title, type, time, date, isUpdate, ...link, image, country:group.country||'',
           isPinned: group.customType === true && now < parseDate(raw.pinnedUntil),
           isNew: dayKey(now) - dayKey(time) >= 0 && dayKey(now) - dayKey(time) < 7 });

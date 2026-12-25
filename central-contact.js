@@ -1,17 +1,1 @@
-(() => {
- const form=document.getElementById('central-contact-form');if(!form)return;
- const select=document.getElementById('inquiry-select'),country=document.getElementById('contact-country'),recipient=document.getElementById('contact-recipient');
- const countryNames={hu:'ハンガリー',de:'ドイツ',it:'イタリア',pl:'ポーランド',cz:'チェコ',fr:'フランス',es:'スペイン',at:'オーストリア',nl:'オランダ'};
- const recipients={'ドイツ':'germany.info@hungarystudy.org','イタリア':'italy.info@hungarystudy.org','ポーランド':'poland.info@hungarystudy.org'};
- const address=()=>recipients[country.value]||'info@hungarystudy.org';
- const update=()=>{recipient.textContent=address();recipient.href='mailto:'+address()};
- country.value=countryNames[new URLSearchParams(location.search).get('country')]||'';country.addEventListener('change',update);update();
- function choose(value){if([...select.options].some(o=>o.value===value)){select.value=value}}
- choose(new URLSearchParams(location.search).get('inquiry'));
- for(const link of document.querySelectorAll('[data-inquiry]'))link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(link.dataset.inquiry);history.replaceState(null,'','/?inquiry='+encodeURIComponent(link.dataset.inquiry)+'#contact');document.getElementById('contact').scrollIntoView({behavior:'smooth'});select.focus({preventScroll:true})});
- form.addEventListener('submit',e=>{e.preventDefault();const fields=new FormData(form),subject=select.options[select.selectedIndex].textContent,body=['お名前：'+fields.get('name'),'メールアドレス：'+fields.get('email'),'対象国：'+(fields.get('country')||'総合・未定'),'用件：'+subject,'','お問い合わせ内容：',fields.get('message')].join('\n');
- const to=address();
- if(e.submitter?.value==='mailto')location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
- else window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to,su:subject,body}).toString(),'_blank','noopener,noreferrer');
- });
-})();
+(()=>{const form=document.getElementById('central-contact-form');if(!form)return;const params=new URLSearchParams(location.search),names={hu:'ハンガリー留学ラボ',de:'ドイツ留学ラボ',it:'イタリア留学ラボ',pl:'ポーランド留学ラボ',cz:'チェコ留学ラボ',fr:'フランス留学ラボ',es:'スペイン留学ラボ',at:'オーストリア留学ラボ',nl:'オランダ留学ラボ'},page=names[params.get('country')]||'ヨーロッパ留学ラボ・トップページ',select=form.elements.category,status=document.getElementById('contact-result'),button=form.querySelector('button[type=submit]');function choose(v){if(['school','sponsor'].includes(v))select.value='企業・学校関係者';else if(['pre','post','student','schedule'].includes(v))select.value='学生・保護者';else if(v)select.value='その他';}choose(params.get('inquiry'));for(const a of document.querySelectorAll('[data-inquiry]'))a.addEventListener('click',()=>choose(a.dataset.inquiry));form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;status.textContent='送信中…';try{const data=new FormData(form);data.set('access_key','44f3d65a-e9a6-4c6b-9e4b-6de7ee000b64');data.set('subject','【'+page+'】お問い合わせ');data.set('from_name',page);data.set('source_page',page);data.set('replyto',data.get('email'));const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,headers:{Accept:'application/json'}});const result=await res.json();if(!res.ok||result.success!==true)throw Error('send failed');form.reset();status.textContent='送信しました。お問い合わせありがとうございます。';}catch(err){status.textContent='送信できませんでした。時間をおいて再度お試しください。';}finally{button.disabled=false;}});})();

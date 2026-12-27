@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-26T01:43:31.051899+00:00",
+  "updatedAt": "2026-12-27T01:01:05.601876+00:00",
   "posts": [
+    {
+      "authorId": "daisuke",
+      "author": "Daisuke",
+      "title": "【旅する歴史】 中華大明国の栄華 〜天下を照らす太陽の帝国〜",
+      "date": "2026-12-26",
+      "summary": "これは中国・北京にある紫禁城。日本では映画『ラストエンペラー』の舞台となった宮殿として有名だ。 延床面積はヴェルサイユ宮殿の2.38倍、バッキンガム王宮の約2倍もあり、世界最大の王宮建築とされている。ヨーロッパ最大の王宮建築はルーヴル宮殿と言われているが、現在の規模になったのは紫禁城ができた430年以上も後である。 この紫禁城は15世紀、明という王朝によって",
+      "image": "https://assets.st-note.com/production/uploads/images/355664981/rectangle_large_type_2_d2b5d3a121aba27076810fb3c74fbc66.jpeg?fit=bounds&quality=85&width=1280",
+      "url": "https://note.com/sane_hawk5436/n/nbcdbb8a44f7d"
+    },
     {
       "authorId": "daisuke",
       "author": "Daisuke",

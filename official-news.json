@@ -2,6 +2,20 @@
   {
     "enabled": true,
     "type": "お知らせ",
+    "publishedAt": "2026-12-28",
+    "title": "【海外大学・大学院向け奨学金】JASSO（海外留学情報サイト）：（公財）渡邉財団 第8回渡邉利三国際奨学金 奨学金情報を更新しました（内容変更を検知・詳細は公式へ）",
+    "url": "https://ryugaku.jasso.go.jp/scholarship/search/data_00188.html",
+    "source": "JASSO（海外留学情報サイト）",
+    "sourceTitle": "（公財）渡邉財団 第8回渡邉利三国際奨学金 奨学金情報を更新しました",
+    "sourcePublishedAt": "2026-12-28",
+    "sourceUpdatedAt": null,
+    "detectedAt": "2026-12-28",
+    "dateBasis": "detected_content_change",
+    "priority": 1
+  },
+  {
+    "enabled": true,
+    "type": "お知らせ",
     "publishedAt": "2026-12-24",
     "title": "【海外大学・大学院向け奨学金】JASSO（海外留学情報サイト）：東浦町若者の海外挑戦応援事業補助金 奨学金情報を更新しました（詳細は公式へ）",
     "url": "https://ryugaku.jasso.go.jp/scholarship/search/data_00259.html",
@@ -25,20 +39,6 @@
     "sourceUpdatedAt": null,
     "detectedAt": "2026-12-17",
     "dateBasis": "detected_content_change",
-    "priority": 1
-  },
-  {
-    "enabled": true,
-    "type": "お知らせ",
-    "publishedAt": "2026-12-01",
-    "title": "【海外大学・大学院向け奨学金】JASSO（海外留学情報サイト）：（公財）渡邉財団 第8回渡邉利三国際奨学金 奨学金情報を更新しました（詳細は公式へ）",
-    "url": "https://ryugaku.jasso.go.jp/scholarship/search/data_00188.html",
-    "source": "JASSO（海外留学情報サイト）",
-    "sourceTitle": "（公財）渡邉財団 第8回渡邉利三国際奨学金 奨学金情報を更新しました",
-    "sourcePublishedAt": "2026-12-01",
-    "sourceUpdatedAt": null,
-    "detectedAt": "2026-12-02",
-    "dateBasis": "official",
     "priority": 1
   },
   {

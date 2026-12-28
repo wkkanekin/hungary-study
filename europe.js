@@ -9,7 +9,8 @@
     {id:'fr',name:'フランス',code:'FRA'},
     {id:'es',name:'スペイン',code:'ESP'},
     {id:'at',name:'オーストリア',code:'AUT'},
-    {id:'nl',name:'オランダ',code:'NLD'}
+    {id:'nl',name:'オランダ',code:'NLD'},
+    {id:'ro',name:'ルーマニア',code:'ROU'}
   ];
   const findCountry = id => countries.find(c=>c.id===id);
   const get = async (url, format='json') => {
@@ -22,7 +23,7 @@
   const fieldMap = {
     'hu:kaneko':'文系','hu:okada':'理系','hu:yuri':'理系','hu:tamami':'文系','hu:nana':'文系','hu:sakurako':'文理融合','hu:yukina':'理系','hu:kota':'文系','hu:souichiro':'理系',
     'de:riko-asahi':'文系','de:megumi-yamada':'文系','de:airi-kawakita':'理系','de:momo':'理系','de:aina':'理系','de:mizu':'理系','de:hiroki-oshio':'文系','de:sugimoto':'文系',
-    'it:yuyuka':'文系','it:rio':'文理融合','it:saku':'文系','it:daisuke':'文系','pl:yuyuka':'文系','pl:riko':'文系','pl:akane':'文系','pl:sara':'文系','pl:nanako':'文系','pl:tomoki':'文系','pl:hirami':'文系','cz:haruna':'文系','fr:hiroya':'文理融合'
+    'it:yuyuka':'文系','it:rio':'文理融合','it:saku':'文系','it:daisuke':'文系','pl:yuyuka':'文系','pl:riko':'文系','pl:akane':'文系','pl:sara':'文系','pl:nanako':'文系','pl:tomoki':'文系','pl:hirami':'文系','ro:akane':'文系','cz:haruna':'文系','fr:hiroya':'文理融合'
   };
   const fieldOf = s => s.field||fieldMap[s.country+':'+s.localId]||'その他・未記載';
   const workOf = v => {if(v===null||v===undefined||String(v).trim()==="")return "未記載";const t=String(v).trim();if(/^(?:なし|無|0(?:年)?|未経験|ありません)$/.test(t))return "なし";if(typeof v==="number"&&v>0||/[1-9１-９]|あり|就業|勤務|社会人/.test(t))return "あり";return "未記載"};
@@ -31,7 +32,7 @@
   async function hungary(){
     const list=await get('/students.json');
     return list.filter(s=>s.enabled===true).map(s=>({
-      id:'hu:'+s.id,localId:s.id,country:'hu',paused:s.paused===true,name:s.name,university:s.university,major:s.major,bio:s.bio||'',
+      id:'hu:'+s.id,localId:s.id,country:'hu',paused:s.paused===true,consultationStatus:s.consultationStatus||'',name:s.name,university:s.university,major:s.major,bio:s.bio||'',
       degree:degree([s.major,s.year].join(' ')),work:workOf(s.workYears),scholarship:scholarshipOf(s.stipendium?.has),photo:absolute(s.avatar||'','/'),url:'/hungary.html#student-'+encodeURIComponent(s.id),search:[s.region,s.course,s.bio,safeText(s.tags)].join(' ')
     })).filter(valid);
   }
@@ -54,7 +55,7 @@
   async function otherStudents(){
     const data=await get('/data/europe-students.json');
     return data.filter(s=>s.enabled===true&&findCountry(s.country)&&!findCountry(s.country).site).map(s=>({
-      id:s.personId||s.country+':'+s.id,localId:s.id,country:s.country,paused:s.paused===true,name:s.name,university:s.university,major:s.major,
+      id:s.personId||s.country+':'+s.id,localId:s.id,country:s.country,paused:s.paused===true,consultationStatus:s.consultationStatus||'',name:s.name,university:s.university,major:s.major,
       degree:degree([s.major,s.degree].join(' ')),work:workOf(s.fields?.['社会人経験']),scholarship:scholarshipOf(Object.entries(s.fields||{}).find(([k])=>/奨学金/.test(k))?.[1]),photo:s.photo?absolute(s.photo,'/'):'',url:s.url||'',search:[safeText(s.tags),s.bio].join(' '),bio:s.bio||'',fields:s.fields||{},note:s.note||'',schoolUrl:s.schoolUrl||'',zoomBooking:s.zoomBooking||'',lineConsult:s.lineConsult===true
     })).filter(valid);
   }
@@ -115,7 +116,7 @@
         details.append(locationLine,el('h3','',s.name));top.append(image,details);card.append(top);
         for(const a of group){card.append(el('p','student-university',a.university),el('p','student-major',a.major||'専攻情報はプロフィールをご確認ください。'),el('p','student-category',a.degree+' ・ '+fieldOf(a)+' ・ 社会人経験：'+a.work+' ・ 奨学金：'+a.scholarship))}
         const actions=el('div','profile-actions');
-        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link);if(a.paused){const b=el('button','btn','相談休止中');b.disabled=true;Object.assign(b.style,{background:'#b42332',color:'#fff',border:'0',width:'100%',fontWeight:'700',opacity:'1'});actions.append(b)}}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
+        for(const a of group){if(a.url){const link=el('a','btn primary',group.length>1?findCountry(a.country).name+'のプロフィール':'プロフィール・相談詳細');link.href=a.url;actions.append(link);if(a.paused){const b=el('button','btn',a.consultationStatus||'相談休止中');b.disabled=true;Object.assign(b.style,{background:'#b42332',color:'#fff',border:'0',width:'100%',fontWeight:'700',opacity:'1'});actions.append(b)}}else if(a.bio){const det=el('details');det.append(el('summary','','プロフィールを見る'));
           const dl=el('dl','student-fields');for(const [key,val] of Object.entries(a.fields||{})){dl.append(el('dt','',key),el('dd','',val))}
           det.append(dl,el('p','',a.bio));if(params.get('q')&&terms.length&&matches.length===1)det.open=true;
           for(const [label,url] of [['大学公式サイト',a.schoolUrl],['noteを読む',a.note]]){if(url&&/^https:\/\//.test(url)){const link=el('a','student-link',label);link.href=url;link.rel='noopener noreferrer';link.target='_blank';det.append(link)}}
@@ -124,7 +125,7 @@
           for(const [label,url,icon] of [['LINE相談を申し込む',a.lineConsult?'/europe-line.html?student='+encodeURIComponent(a.localId):'','line'],['Zoom相談を予約する',/^https:\/\/calendly\.com\/hungarystudy-info\//.test(a.zoomBooking||'')?a.zoomBooking:'','zoom']]){
             if(!url)continue;const link=el('a','btn '+(icon==='line'?'outline':'primary')),image=el('img','booking-brand');image.src='/images/brand/'+icon+'.svg';image.alt='';image.width=24;image.height=24;link.append(image,document.createTextNode(label));link.href=url;if(icon==='zoom'){link.target='_blank';link.rel='noopener noreferrer'}bookings.append(link)
           }
-          if(bookings.children.length)actions.append(bookings);else actions.append(el('p','student-status','相談受付準備中'))}}
+          if(bookings.children.length)actions.append(bookings);else actions.append(el('p','student-status',a.consultationStatus||'相談受付準備中'))}}
         card.append(actions);grid.append(card);
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}

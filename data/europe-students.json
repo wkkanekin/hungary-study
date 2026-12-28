@@ -51,5 +51,32 @@
     "schoolUrl": "https://www.st-etienne.archi.fr/",
     "zoomBooking": "https://calendly.com/hungarystudy-info/ensa-40",
     "lineConsult": true
+  },
+  {
+    "id": "akane",
+    "country": "ro",
+    "name": "Akane（20代）",
+    "enabled": true,
+    "paused": true,
+    "consultationStatus": "相談準備中",
+    "university": "バベシュ・ボヨイ大学",
+    "major": "ヨーロッパ学・国際関係学",
+    "degree": "学士",
+    "field": "文系",
+    "photo": "/images/students/akane-romania.webp",
+    "fields": {
+      "地域": "クルージュナポカ",
+      "分野": "国際関係",
+      "入学年": "2025年",
+      "学年": "学士2年",
+      "合格時英語力": "IELTS 6.5",
+      "選考形式": "書類",
+      "合格までの期間": "出願準備 約4か月間",
+      "最終学歴": "日本の高校卒",
+      "社会人経験": "なし",
+      "語学": "合格後以降英語試験未受験",
+      "合格までに使った教材": "IELTS 18 Academic Student's Book with Answers with Audio with Resource Bank Authentic Practice Tests"
+    },
+    "bio": "日本の高校を卒業後、ルーマニア北西部のクルージュナポカにあるバベシュ・ボヨイ大学のヨーロッパ学・国際関係学に在学しております。この学部では、ヨーロッパの歴史や政治、文化を中心に据えて国際関係を学んでいます。東欧ならではの視点が強く反映されている点が興味深いです。\n\n特色が大きく異なるルーマニア国内の特色や大学生活等、幅広い内容についてリアルな情報をお話しできます。また、大学選びのお手伝いも可能です！"
   }
 ]

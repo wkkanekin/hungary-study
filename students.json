@@ -809,7 +809,7 @@
     "language": "CEFR B1",
     "workYears": 12,
     "paused": true,
-    "meeting": "相談休止中",
+    "meeting": "相談準備中",
     "onlineConversation": [
       {
         "label": "NativeCamp",
@@ -844,6 +844,7 @@
     "links": [],
     "avatar": "/images/students/takaaki.svg",
     "bookingUrl": "",
-    "universityOriginal": "Budapest University of Technology and Economics"
+    "universityOriginal": "Budapest University of Technology and Economics",
+    "consultationStatus": "相談準備中"
   }
 ]

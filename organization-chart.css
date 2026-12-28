@@ -1,4 +1,15 @@
-/* Scoped to the homepage organization chart. */
+/* Shared organization chart on the homepage and operator directory. */
+#about .team-chart .team-group{background:#fff;border:1px solid #dce4eb;border-radius:10px}
+#about .team-chart .team-person{display:flex;align-items:center;color:#102e50;text-decoration:none}
+#about .team-chart .team-person:hover strong{text-decoration:underline}
+#about .team-chart .team-person img{display:block;object-fit:cover;border-radius:50%;flex:none}
+#about .team-chart .team-person strong{display:block}
+#about .team-chart .team-person small{color:#52677b}
+#about .team-founder .team-person{gap:10px}
+#about .team-founder .team-person img{width:60px;height:60px}
+#about .team-founder .team-person strong{font-size:15px}
+#about .team-founder .team-person small{font-size:12px}
+
 #about .team-chart{width:100%;max-width:100%;box-sizing:border-box}
 #about .team-founder{position:relative;display:flex;justify-content:center;margin:0 0 24px}
 #about .team-founder>.team-group{width:250px;max-width:70%;box-sizing:border-box;padding:12px 16px;text-align:center}

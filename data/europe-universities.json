@@ -198,5 +198,15 @@
     "members": [
       "fr:hiroya"
     ]
+  },
+  {
+    "name": "バベシュ・ボヨイ大学（クルージュナポカ）",
+    "lat": 46.768,
+    "lon": 23.592,
+    "members": [
+      "ro:akane"
+    ],
+    "address": "1 Emmanuel de Martonne Street, Cluj-Napoca, Romania",
+    "source": "https://euro.ubbcluj.ro/en/contact-en/"
   }
 ]

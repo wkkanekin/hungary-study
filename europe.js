@@ -23,7 +23,7 @@
   const fieldMap = {
     'hu:kaneko':'文系','hu:okada':'理系','hu:yuri':'理系','hu:tamami':'文系','hu:nana':'文系','hu:sakurako':'文理融合','hu:yukina':'理系','hu:kota':'文系','hu:souichiro':'理系',
     'de:riko-asahi':'文系','de:megumi-yamada':'文系','de:airi-kawakita':'理系','de:momo':'理系','de:aina':'理系','de:mizu':'理系','de:hiroki-oshio':'文系','de:sugimoto':'文系',
-    'it:yuyuka':'文系','it:rio':'文理融合','it:saku':'文系','it:daisuke':'文系','pl:yuyuka':'文系','pl:riko':'文系','pl:akane':'文系','pl:sara':'文系','pl:nanako':'文系','pl:tomoki':'文系','pl:hirami':'文系','ro:akane':'文系','cz:taro':'文系','cz:haruna':'文系','fr:hiroya':'文理融合'
+    'it:yuyuka':'文系','it:rio':'文理融合','it:saku':'文系','it:daisuke':'文系','pl:yuyuka':'文系','pl:riko':'文系','pl:akane':'文系','pl:sara':'文系','pl:nanako':'文系','pl:tomoki':'文系','pl:hirami':'文系','ro:akane':'文系','at:rina':'文系','cz:taro':'文系','cz:haruna':'文系','fr:hiroya':'文理融合'
   };
   const fieldOf = s => s.field||fieldMap[s.country+':'+s.localId]||'その他・未記載';
   const workOf = v => {if(v===null||v===undefined||String(v).trim()==="")return "未記載";const t=String(v).trim();if(/^(?:なし|無|0(?:年)?|未経験|ありません)$/.test(t))return "なし";if(typeof v==="number"&&v>0||/[1-9１-９]|あり|就業|勤務|社会人/.test(t))return "あり";return "未記載"};

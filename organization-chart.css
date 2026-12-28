@@ -16,11 +16,11 @@
 #about .team-founder::after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:1px solid #9eb0bd}
 #about .team-founder h3{margin:0 0 8px;font-size:15px}
 #about .team-founder .team-person{justify-content:center;margin:0;text-align:left}
-#about .team-branches{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:24px}
-#about .team-branches::before{content:"";position:absolute;top:0;left:calc((100% - 50px)/12);right:calc((100% - 50px)/12);border-top:1px solid #9eb0bd}
+#about .team-branches{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:24px}
+#about .team-branches::before{content:"";position:absolute;top:0;left:calc((100% - 60px)/14);right:calc((100% - 60px)/14);border-top:1px solid #9eb0bd}
 #about .team-branches>span{position:relative;display:block;min-width:0}
 #about .team-branches>span::after{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1px solid #9eb0bd}
-#about .team-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px;align-items:stretch}
+#about .team-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:10px;align-items:stretch}
 #about .team-grid>.team-group{min-width:0;max-width:100%;padding:10px 6px;box-sizing:border-box}
 #about .team-grid h3{font-size:13px;line-height:1.4;text-align:center;margin:0 0 10px}
 #about .team-grid .team-person{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;margin:10px 0;min-width:0}
@@ -34,7 +34,7 @@
  #about .team-founder .team-person strong{font-size:12px}
  #about .team-founder .team-person small{font-size:10px}
  #about .team-branches,#about .team-grid{gap:4px}
- #about .team-branches::before{left:calc((100% - 20px)/12);right:calc((100% - 20px)/12)}
+ #about .team-branches::before{left:calc((100% - 24px)/14);right:calc((100% - 24px)/14)}
  #about .team-grid>.team-group{padding:7px 2px;border-radius:5px}
  #about .team-grid h3{font-size:clamp(7px,2.1vw,11px);margin:0 0 8px;white-space:nowrap;letter-spacing:-.04em}
  #about .team-grid .team-person{gap:4px;margin:9px 0}
@@ -46,3 +46,5 @@
 #about .team-grid h3{display:flex;align-items:center;justify-content:center;gap:5px}
 #about .team-grid h3 .org-country-flag{display:block;flex:none;width:20px;height:14px;object-fit:contain;border:1px solid #dce4eb;border-radius:1px;box-sizing:content-box}
 @media(max-width:760px){#about .team-grid h3{flex-direction:column;gap:4px}#about .team-grid h3 .org-country-flag{width:16px;height:11px}}
+
+@media(max-width:760px){#about .team-grid h3{white-space:normal;min-height:42px;font-size:clamp(7px,1.9vw,10px)}#about .team-grid h3 span{max-width:100%;overflow-wrap:anywhere;line-height:1.25}}

@@ -208,5 +208,15 @@
     ],
     "address": "1 Emmanuel de Martonne Street, Cluj-Napoca, Romania",
     "source": "https://euro.ubbcluj.ro/en/contact-en/"
+  },
+  {
+    "name": "ウィーン大学（哲学科・NIG）",
+    "lat": 48.21358,
+    "lon": 16.35768,
+    "members": [
+      "at:rina"
+    ],
+    "address": "Universitätsstraße 7, 1010 Vienna, Austria",
+    "source": "https://philosophie.univie.ac.at/en/department/room-overview/"
   }
 ]

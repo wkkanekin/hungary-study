@@ -1,0 +1,33 @@
+/* Scoped to the homepage organization chart. */
+#about .team-chart{width:100%;max-width:100%;box-sizing:border-box}
+#about .team-founder{position:relative;display:flex;justify-content:center;margin:0 0 24px}
+#about .team-founder>.team-group{width:250px;max-width:70%;box-sizing:border-box;padding:12px 16px;text-align:center}
+#about .team-founder::after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:1px solid #9eb0bd}
+#about .team-founder h3{margin:0 0 8px;font-size:15px}
+#about .team-founder .team-person{justify-content:center;margin:0;text-align:left}
+#about .team-branches{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:24px}
+#about .team-branches::before{content:"";position:absolute;top:0;left:calc((100% - 50px)/12);right:calc((100% - 50px)/12);border-top:1px solid #9eb0bd}
+#about .team-branches>span{position:relative;display:block;min-width:0}
+#about .team-branches>span::after{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1px solid #9eb0bd}
+#about .team-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px;align-items:stretch}
+#about .team-grid>.team-group{min-width:0;max-width:100%;padding:10px 6px;box-sizing:border-box}
+#about .team-grid h3{font-size:13px;line-height:1.4;text-align:center;margin:0 0 10px}
+#about .team-grid .team-person{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;margin:10px 0;min-width:0}
+#about .team-grid .team-person img{width:38px;height:38px}
+#about .team-grid .team-person strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#about .team-grid .team-person small{font-size:10px;line-height:1.3;display:block}
+@media(max-width:760px){
+ #about .team-founder>.team-group{width:190px;padding:9px}
+ #about .team-founder h3{font-size:12px}
+ #about .team-founder .team-person img{width:34px;height:34px}
+ #about .team-founder .team-person strong{font-size:12px}
+ #about .team-founder .team-person small{font-size:10px}
+ #about .team-branches,#about .team-grid{gap:4px}
+ #about .team-branches::before{left:calc((100% - 20px)/12);right:calc((100% - 20px)/12)}
+ #about .team-grid>.team-group{padding:7px 2px;border-radius:5px}
+ #about .team-grid h3{font-size:clamp(7px,2.1vw,11px);margin:0 0 8px;white-space:nowrap;letter-spacing:-.04em}
+ #about .team-grid .team-person{gap:4px;margin:9px 0}
+ #about .team-grid .team-person img{width:clamp(20px,6vw,32px);height:clamp(20px,6vw,32px)}
+ #about .team-grid .team-person strong{font-size:clamp(8px,2.3vw,11px);line-height:1.3}
+ #about .team-grid .team-person small{font-size:clamp(7px,1.9vw,9px);line-height:1.3}
+}

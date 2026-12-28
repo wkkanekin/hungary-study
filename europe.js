@@ -125,7 +125,7 @@
           for(const [label,url,icon] of [['LINE相談を申し込む',a.lineConsult?'/europe-line.html?student='+encodeURIComponent(a.localId):'','line'],['Zoom相談を予約する',/^https:\/\/calendly\.com\/hungarystudy-info\//.test(a.zoomBooking||'')?a.zoomBooking:'','zoom']]){
             if(!url)continue;const link=el('a','btn '+(icon==='line'?'outline':'primary')),image=el('img','booking-brand');image.src='/images/brand/'+icon+'.svg';image.alt='';image.width=24;image.height=24;link.append(image,document.createTextNode(label));link.href=url;if(icon==='zoom'){link.target='_blank';link.rel='noopener noreferrer'}bookings.append(link)
           }
-          if(bookings.children.length)actions.append(bookings);else actions.append(el('p','student-status',a.consultationStatus||'相談受付準備中'))}}
+          if(bookings.children.length)actions.append(bookings);else if(a.consultationStatus==='相談準備中'){const b=el('button','btn','相談準備中');b.type='button';b.disabled=true;Object.assign(b.style,{background:'#b42332',color:'#fff',border:'0',borderRadius:'7px',padding:'10px',width:'100%',fontWeight:'700',opacity:'1'});actions.append(b)}else actions.append(el('p','student-status','相談受付準備中'))}}
         card.append(actions);grid.append(card);
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}

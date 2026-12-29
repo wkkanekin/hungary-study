@@ -64,7 +64,12 @@
   function counts(){
     const unique=new Set(rows.map(s=>s.id));
     const publishedCountries=new Set(rows.map(s=>s.country));
-    document.querySelectorAll('[data-sponsor-network]').forEach(e=>e.textContent=failures.length||!unique.size?'欧州から広がる留学生ネットワーク':'欧州'+publishedCountries.size+'か国・'+unique.size+'名から広がる留学生ネットワーク');
+    document.querySelectorAll('[data-sponsor-network]').forEach(e=>{
+      if(failures.length||!unique.size){e.textContent='欧州から広がる留学生ネットワーク';return}
+      const count=el('span','sponsor-network-count',publishedCountries.size+'か国・'+unique.size+'名');
+      count.style.color='#236bb0';count.style.whiteSpace='nowrap';
+      e.replaceChildren('欧州',count,'から広がる留学生ネットワーク');
+    });
     document.querySelectorAll('[data-total]').forEach(e=>e.textContent=failures.length?'一部取得できません':unique.size+'名');
     for(const c of countries){
       const n=new Set(rows.filter(s=>s.country===c.id).map(s=>s.id)).size;

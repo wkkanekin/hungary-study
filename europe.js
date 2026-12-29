@@ -72,17 +72,14 @@
     }
   }
   function uniqueMapStudents(list){return [...new Map(list.map(s=>[s.id,s])).values()]}
-  function clusterCampuses(entries,project,minSeparation=28){
-    const centre=list=>{const points=list.map(e=>project([e.school.lat,e.school.lon]));return {x:points.reduce((n,p)=>n+p.x,0)/points.length,y:points.reduce((n,p)=>n+p.y,0)/points.length}};
-    const groups=entries.map(entry=>({entries:[entry],point:centre([entry])}));
-    let merged=true;
-    while(merged){merged=false;outer:for(let i=0;i<groups.length;i++){for(let j=i+1;j<groups.length;j++){
-      const a=groups[i],b=groups[j];
-      if(Math.abs(a.point.x-b.point.x)<minSeparation&&Math.abs(a.point.y-b.point.y)<minSeparation){
-        a.entries.push(...b.entries);a.point=centre(a.entries);groups.splice(j,1);merged=true;break outer;
-      }
-    }}}
-    return groups;
+  function groupCityCampuses(entries){
+    const groups=new Map();
+    for(const entry of entries){
+      const key=entry.school.members[0].split(':')[0]+':'+entry.school.city;
+      if(!groups.has(key))groups.set(key,{city:entry.school.city,entries:[]});
+      groups.get(key).entries.push(entry);
+    }
+    return [...groups.values()];
   }
   async function drawMap(){
     const container=document.getElementById('europe-map');if(!container||!window.L)return;
@@ -106,25 +103,24 @@
     }
     function renderPins(){
       markerLayer.clearLayers();
-      const groups=clusterCampuses(entries,coords=>map.latLngToContainerPoint(coords));
+      const groups=groupCityCampuses(entries);
       for(const group of groups){
         const people=uniqueMapStudents(group.entries.flatMap(e=>e.students)),combined=group.entries.length>1;
-        const title=combined?'近接する大学（'+group.entries.length+'校）：'+people.length+'名':jpU(group.entries[0].school.name)+'：'+people.length+'名';
+        const title=group.city+'：'+people.length+'名';
         const popup=el('div');
-        popup.append(el('strong','',combined?'近接する大学：合計'+people.length+'名':jpU(group.entries[0].school.name)),el('div','',combined?'拡大すると大学別のピンに分かれます。':'掲載学生 '+people.length+'名・代表キャンパス付近'));
+        popup.append(el('strong','',title),el('div','',group.entries.length+'大学・都市別の掲載学生数'));
         popup.append(el('small','','人数は掲載中の学生数です。相談準備中・休止中の方も含み、同じピン内で重複する学生は1名と数えます。'));
         for(const entry of group.entries){
-          if(combined)popup.append(el('h4','',jpU(entry.school.name)+'（'+entry.students.length+'名）'));
+          popup.append(el('h4','',jpU(entry.school.name)+'（'+entry.students.length+'名）'));
           for(const s of entry.students)addStudentLink(popup,s);
         }
         const icon=L.divIcon({className:'campus-icon'+(combined?' campus-cluster':''),html:'<div class="university-marker"><b>'+people.length+'</b></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]});
-        const position=map.containerPointToLatLng(group.point);
+        const position=[group.entries[0].school.lat,group.entries[0].school.lon];
         L.marker(position,{icon,title,alt:title}).bindPopup(popup,{maxHeight:320}).bindTooltip(title).addTo(markerLayer);
       }
     }
     const bounds=L.latLngBounds(pins.length?pins:[[43,4],[54,24]]);
     bounds.extend([41,-2]);bounds.extend([55,24]);
-    map.on('zoomend',renderPins);
     const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[20,20]});renderPins()};fit();
     window.addEventListener('resize',fit);
   }

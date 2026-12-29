@@ -9,7 +9,6 @@
     {id:'fr',name:'フランス',code:'FRA'},
     {id:'es',name:'スペイン',code:'ESP'},
     {id:'at',name:'オーストリア',code:'AUT'},
-    {id:'nl',name:'オランダ',code:'NLD'},
     {id:'ro',name:'ルーマニア',code:'ROU'}
   ];
   const findCountry = id => countries.find(c=>c.id===id);

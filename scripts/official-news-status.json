@@ -1,13 +1,14 @@
 {
-  "checkedAt": "2026-12-30",
-  "sourcesSuccessful": 6,
+  "checkedAt": "2026-12-31",
+  "sourcesSuccessful": 5,
   "sourcesTotal": 10,
   "publishedItems": 5,
   "errors": [
-    "Stipendium Hungaricum公式: HTTPError: HTTP Error 404: Not Found",
-    "Study in Hungary（Tempus）: ValueError: News selector matched no entries",
+    "Stipendium Hungaricum公式: URLError: <urlopen error timed out>",
+    "Study in Hungary（Tempus）: URLError: <urlopen error timed out>",
     "Tempus Public Foundation: URLError: <urlopen error timed out>",
-    "在ハンガリー日本国大使館: HTTPError: HTTP Error 403: Forbidden"
+    "在ハンガリー日本国大使館: HTTPError: HTTP Error 403: Forbidden",
+    "Tempus Public Foundation: URLError: <urlopen error timed out>"
   ],
   "dryRun": false
 }

@@ -37,9 +37,9 @@ form.addEventListener('submit',e=>{e.preventDefault();const {list,plan,total,pic
   target.append(document.createTextNode(name));
  }
  for(const [country,name] of Object.entries(labels)){
-  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const title=el('h3','line-country-title');countryLabel(title,country,name);section.append(title);
-  const a=el('a','');countryLabel(a,country,name);a.href='#'+section.id;nav.append(a);
-  if(!list.length){section.append(el('p','line-empty','現在受付中の学生情報はありません。'));groups.append(section);continue}
+  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const preparing=['es','at','ro'].includes(country)&&!list.length;const title=el('h3','line-country-title');countryLabel(title,country,name);if(preparing)title.append(el('span','line-preparing','準備中'));section.append(title);
+  const a=el('a','');countryLabel(a,country,name);if(preparing)a.append(el('span','line-preparing','準備中'));a.href='#'+section.id;nav.append(a);
+  if(!list.length){section.append(el('p','line-empty',preparing?'LINE相談の受付開始に向けて準備中です。':'現在受付中の学生情報はありません。'));groups.append(section);continue}
   const grid=el('div','line-students');
   for(const s of list){const card=el('article','line-student');card.id='line-student-'+country+'-'+s.id;const label=el('label','line-student-label'),input=el('input');input.type='checkbox';input.name='students';input.value=s.name;const text=el('span','',s.name);label.append(input);if(s.photo){const img=el('img');img.src=s.photo;img.alt='';img.loading='lazy';label.append(img)}label.append(text);const profile=el('a','line-profile-link','プロフィールを見る');profile.href=s.profile;card.append(label,profile);grid.append(card);choices.push({...s,input,card})}
   section.append(grid);groups.append(section);

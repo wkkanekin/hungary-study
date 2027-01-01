@@ -20,7 +20,7 @@ async function oldChoices(country){
  }).filter(Boolean);
 }
 function german(){if(!Array.isArray(window.GERMANY_STUDENTS))throw Error('germany');return window.GERMANY_STUDENTS.filter(s=>s.enabled!==false&&s.consultationAvailable!==false).map(s=>({country:'de',id:s.id,name:s.name+'（'+s.university+'）',photo:'/germany/images/'+s.photo,profile:'/germany/#student-'+s.id}))}
-async function newer(){return (await get('/data/europe-students.json')).filter(s=>s.enabled===true&&!s.paused&&s.lineConsult===true&&labels[s.country]).map(s=>({country:s.country,id:s.id,name:s.name+'（'+s.university+'）',photo:s.photo,profile:'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name)}))}
+async function newer(){return (await get('/data/europe-students.json')).filter(s=>s.enabled===true&&labels[s.country]&&((!s.paused&&s.lineConsult===true)||['at','ro'].includes(s.country))).map(s=>({country:s.country,id:s.id,name:s.name+'（'+s.university+'）',available:!s.paused&&s.lineConsult===true,photo:s.photo,profile:'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name)}))}
 let choices=[],selectedCountry='';
 const selected=()=>choices.filter(item=>item.input.checked);
 function details(){const list=selected(),plan=form.querySelector('[name=linePlan]:checked');const pickup=list[0]?.country==='hu'?form.querySelector('[name=pickup]:checked'):null;const linePrice=window.labOffer.price(prices[plan.dataset.plan][list.length]),pickupPrice=Number(pickup?.dataset.price||0);return {list,plan,pickup,linePrice,pickupPrice,total:linePrice+pickupPrice}}
@@ -37,11 +37,11 @@ form.addEventListener('submit',e=>{e.preventDefault();const {list,plan,total,pic
   target.append(document.createTextNode(name));
  }
  for(const [country,name] of Object.entries(labels)){
-  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const preparing=['es','at','ro'].includes(country)&&!list.length;const title=el('h3','line-country-title');countryLabel(title,country,name);if(preparing)title.append(el('span','line-preparing','準備中'));section.append(title);
+  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const preparing=['es','at','ro'].includes(country)&&!list.some(s=>s.available!==false);const title=el('h3','line-country-title');countryLabel(title,country,name);if(preparing)title.append(el('span','line-preparing','準備中'));section.append(title);
   const a=el('a','');countryLabel(a,country,name);if(preparing)a.append(el('span','line-preparing','準備中'));a.href='#'+section.id;nav.append(a);
   if(!list.length){section.append(el('p','line-empty',preparing?'LINE相談の受付開始に向けて準備中です。':'現在受付中の学生情報はありません。'));groups.append(section);continue}
   const grid=el('div','line-students');
-  for(const s of list){const card=el('article','line-student');card.id='line-student-'+country+'-'+s.id;const label=el('label','line-student-label'),input=el('input');input.type='checkbox';input.name='students';input.value=s.name;const text=el('span','',s.name);label.append(input);if(s.photo){const img=el('img');img.src=s.photo;img.alt='';img.loading='lazy';label.append(img)}label.append(text);const profile=el('a','line-profile-link','プロフィールを見る');profile.href=s.profile;card.append(label,profile);grid.append(card);choices.push({...s,input,card})}
+  for(const s of list){const card=el('article','line-student');card.id='line-student-'+country+'-'+s.id;const label=el('label','line-student-label'),input=el('input');input.type='checkbox';input.name='students';input.value=s.name;const text=el('span','',s.name);label.append(input);if(s.photo){const img=el('img');img.src=s.photo;img.alt='';img.loading='lazy';label.append(img)}label.append(text);const profile=el('a','line-profile-link','プロフィールを見る');profile.href=s.profile;card.append(label,profile);if(s.available===false){input.disabled=true;card.classList.add('line-student-preparing');card.append(el('span','line-preparing','相談準備中'))}else choices.push({...s,input,card});grid.append(card)}
   section.append(grid);groups.append(section);
  }
  const found=choices.find(s=>s.id===requestedId&&s.country===requestedCountry)||(!requestedCountry&&requestedId&&choices.filter(s=>s.id===requestedId).length===1?choices.find(s=>s.id===requestedId):null);

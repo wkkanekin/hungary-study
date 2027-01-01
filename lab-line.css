@@ -3,3 +3,5 @@
 #lineCountryNav a,.line-country-title{display:inline-flex;align-items:center;gap:8px}.line-country-flag{display:inline-block;width:28px;height:18px;object-fit:fill;flex:none;border:1px solid #dce4eb;border-radius:2px;vertical-align:middle}.line-country-title .line-country-flag{width:34px;height:22px}
 
 .line-preparing{display:inline-block;font-size:12px;line-height:1.4;font-weight:650;color:#795b19;background:#fff5d9;border:1px solid #e7d39b;border-radius:4px;padding:3px 6px;white-space:nowrap}
+
+.line-student-preparing .line-student-label{cursor:default}.line-student-preparing .line-preparing{margin-left:12px}

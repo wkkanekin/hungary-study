@@ -798,9 +798,12 @@ renderStudents(featured);
 
 renderRecentStudents();
 
-if (location.hash.startsWith("#student-")) {
+// Honor an initial direct profile link only before the visitor has moved down the page.
+if (location.hash.startsWith("#student-") && window.scrollY === 0) {
+  const initialProfileHash = location.hash;
   requestAnimationFrame(() => {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+    if (window.scrollY !== 0 || location.hash !== initialProfileHash) return;
+    document.getElementById(initialProfileHash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
   });
 }
 

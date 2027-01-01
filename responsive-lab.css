@@ -219,3 +219,7 @@ body.country-lab #service a.service-consult-gold{box-sizing:border-box;width:90%
 
 /* Keep country map filtering intact; remove redundant outbound search forms. */
 body.country-lab .country-search-panel{display:none!important}
+
+/* Country landing pages: native scrolling and no viewport edge bounce. */
+html:has(body.country-lab){scroll-behavior:auto!important;overscroll-behavior-y:none}
+body.country-lab{overscroll-behavior-y:none}

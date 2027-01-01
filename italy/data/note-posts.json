@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-31T01:55:12.009611+00:00",
+  "updatedAt": "2027-01-01T02:06:33.484665+00:00",
   "posts": [
+    {
+      "authorId": "daisuke",
+      "author": "Daisuke",
+      "title": "【読者の皆様へ】 今年もお世話になりました",
+      "date": "2026-12-31",
+      "summary": "親愛なる読者の皆様、こんにちは。VIATORE-旅人です。 2026年も今日で終わりですね。 もっとも、今年はヒジュラ暦（イスラム圏のカレンダー）で1448年。そうなると西暦2587年にヒジュラ暦2026年がまたやってきます。しかしそれは屁理屈で、 西暦の2026年は今回が最初で最後です。 人類の文明史は六千年以上ありますが、その一年一年はたった一度きり。新",
+      "image": "https://assets.st-note.com/production/uploads/images/358887956/rectangle_large_type_2_1f98462b240450b362cef0d9242f5f31.jpeg?fit=bounds&quality=85&width=1280",
+      "url": "https://note.com/sane_hawk5436/n/nc3d1129a0261"
+    },
     {
       "authorId": "daisuke",
       "author": "Daisuke",

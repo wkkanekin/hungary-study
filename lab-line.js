@@ -29,10 +29,16 @@ function choose(e){const s=choices.find(x=>x.input===e.target);if(!s){refresh();
 form.addEventListener('change',choose);window.addEventListener('pageshow',refresh);
 form.addEventListener('submit',e=>{e.preventDefault();const {list,plan,total,pickup,linePrice,pickupPrice}=details();if(!list.length)return;const country=list[0].country;if(list.some(s=>s.country!==country)||list.length>(multi.has(country)?3:1))return;const d=new FormData(form),v=k=>String(d.get(k)||'').trim()||'未入力',recipient=recipients[country]||'info@hungarystudy.org',subject='【申込】'+labels[country]+'留学ラボ 現役生LINE相談 '+v('name'),body=['【現役生LINE相談のお申込み】','対象国：'+labels[country],'お名前：'+v('name'),'メール：'+v('email'),'LINE表示名：'+v('lineName'),'LINE ID：'+v('lineId'),'進学予定大学・志望大学：'+v('university'),'志望学部・専攻・分野：'+v('major'),'','依頼したい現役生：',...list.map(s=>'・'+s.name),'','LINE相談プラン：'+plan.value,...window.labOffer.note(),...(country==='hu'?['空港ピックアップ：'+(pickup?.value||'希望しない'),'LINE相談料金：'+fmt.format(linePrice),'空港ピックアップ料金：'+fmt.format(pickupPrice)]:[]),'合計金額：'+fmt.format(total),'','相談・依頼したい内容：',v('message')].join('\n');status.textContent='メール作成画面で内容をご確認の上、送信してください。';if(e.submitter?.value==='gmail')window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body}),'_blank','noopener,noreferrer');else location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
 (async()=>{
+ const flagData=get('/data/europe-flags.json').catch(()=>({}));
  const jobs=[oldChoices('hu'),Promise.resolve().then(german),oldChoices('it'),oldChoices('pl'),newer()],result=await Promise.allSettled(jobs),rows=result.flatMap(x=>x.status==='fulfilled'?x.value:[]),fail=result.some(x=>x.status==='rejected');
+ const flags=await flagData;
+ function countryLabel(target,country,name){
+  if(flags[country]){const img=el('img','line-country-flag');img.src=flags[country];img.alt='';img.width=28;img.height=18;target.append(img)}
+  target.append(document.createTextNode(name));
+ }
  for(const [country,name] of Object.entries(labels)){
-  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const title=el('h3','',name);section.append(title);
-  const a=el('a','',name);a.href='#'+section.id;nav.append(a);
+  const list=rows.filter(s=>s.country===country),section=el('section','line-country');section.id='line-country-'+country;const title=el('h3','line-country-title');countryLabel(title,country,name);section.append(title);
+  const a=el('a','');countryLabel(a,country,name);a.href='#'+section.id;nav.append(a);
   if(!list.length){section.append(el('p','line-empty','現在受付中の学生情報はありません。'));groups.append(section);continue}
   const grid=el('div','line-students');
   for(const s of list){const card=el('article','line-student');card.id='line-student-'+country+'-'+s.id;const label=el('label','line-student-label'),input=el('input');input.type='checkbox';input.name='students';input.value=s.name;const text=el('span','',s.name);label.append(input);if(s.photo){const img=el('img');img.src=s.photo;img.alt='';img.loading='lazy';label.append(img)}label.append(text);const profile=el('a','line-profile-link','プロフィールを見る');profile.href=s.profile;card.append(label,profile);grid.append(card);choices.push({...s,input,card})}

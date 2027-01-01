@@ -7,7 +7,7 @@ const prices={trial:[0,5000,9000,12000],standard:[0,15000,27000,36000]},fmt=new 
 const params=new URLSearchParams(location.search),requestedCountry=params.get('country'),requestedId=params.get('student');
 const get=async(p,format='json')=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r[format]()};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-const huIds={'ソウイチロウ':'souichiro','コウタ':'kota','カネコ':'kaneko','ユキナ':'yukina','サクラコ':'sakurako','ユリ':'yuri','ユウゴ':'okada','ナナ':'nana','タマミ':'tamami'};
+const huIds={'ソウイチロウ':'souichiro','コウタ':'kota','金子欣哉':'kaneko','ユキナ':'yukina','サクラコ':'sakurako','ユリ':'yuri','ユウゴ':'okada','ナナ':'nana','タマミ':'tamami'};
 const pathByCountry={hu:'/arrival-support.html',it:'/italy/arrival-support.html',pl:'/poland/arrival-support.html'};
 // Japanese display labels; keep original names in the source profiles.
 const universityJP={

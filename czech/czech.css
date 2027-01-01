@@ -1,0 +1,56 @@
+/* Czech Study Lab — existing country-lab styles, locally scoped. */
+body.czech-lab{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#182d43;background:#f4f7fb;font-size:16px;line-height:1.75}
+body.czech-lab .container{width:min(1160px,calc(100% - 48px))!important;max-width:1160px!important;margin:auto!important;padding:0!important}
+body.czech-lab .lab-portal-header,body.czech-lab #top.lab-portal-hero{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+body.czech-lab .lab-portal-header{padding-inline:max(24px,calc((100vw - 1160px)/2))!important}
+body.czech-lab .lab-portal-hero{min-height:550px!important;background:#15345a!important}
+body.czech-lab .lab-hero-photo{display:block!important}
+body.czech-lab .lab-hero-city{height:100%;background:var(--lab-city) center 43%/cover no-repeat!important}
+body.czech-lab .lab-hero-person{display:none!important}
+body.czech-lab .lab-hero-content{box-sizing:border-box;width:min(1160px,calc(100% - 48px));padding:48px 0 56px;margin:auto;position:relative}
+body.czech-lab .country-flag-title{display:flex;align-items:center;gap:14px;color:#fff!important}
+body.czech-lab .country-hero-flag{width:clamp(30px,3.2vw,54px);height:auto;flex:none;border:1px solid #ffffffa6;border-radius:2px}
+body.czech-lab .lab-hero-service-title{color:white!important;background:transparent!important;font-size:clamp(20px,2.2vw,30px);line-height:1.55;font-weight:750;max-width:min(660px,58%);margin:0 0 16px;padding:0;border:0;text-align:left}
+body.czech-lab .lab-hero-lead{max-width:min(660px,58%);color:#fff!important}
+body.czech-lab .lab-hero-service-note{font-size:14px;font-weight:500;line-height:1.8}
+body.czech-lab .lab-country-consult{position:absolute;right:max(24px,calc((100vw - 1160px)/2));bottom:36px;z-index:3;background:#e9c66b!important;color:#102e50!important;width:320px;max-width:100%;min-height:64px;padding:16px;font-size:20px;border-radius:8px;box-sizing:border-box}
+body.czech-lab .section{box-sizing:border-box;width:100%!important;max-width:100%!important;min-width:0;margin:24px auto}
+body.czech-lab .secTitle{font-size:clamp(25px,2.7vw,36px)!important;line-height:1.45!important;color:#15345a}
+body.czech-lab #service .section-heading h2,body.czech-lab #consultation-flow .section-heading h2{font-size:clamp(25px,2.7vw,36px);color:#15345a}
+body.czech-lab .europe-pricing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.czech-lab .unified-consult-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:16px 0 0}
+body.czech-lab .unified-consult-flow li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px 14px;border:1px solid #dce4eb;border-radius:12px;background:#fff;color:#182d43}
+body.czech-lab .unified-consult-flow img{max-width:220px;width:100%;height:auto}
+body.czech-lab .unified-consult-flow strong{color:#15345a;font-size:17px}
+body.czech-lab .flow-subheading{display:block;font-size:15px;font-weight:600;color:#52677b}
+body.czech-lab .mapLayout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+body.czech-lab .mapCard{background:#fff;border:1px solid #dce4eb;border-radius:10px;padding:14px;min-width:0}
+#czechMap{height:450px!important;min-height:340px;background:#eef2f4;border-radius:8px;overflow:hidden;isolation:isolate}
+.cz-legend{width:15px;height:15px;display:inline-block;border-radius:50%;vertical-align:middle;margin:0 6px 0 12px;border:1px solid #fff;box-shadow:0 0 0 1px #64748b}
+.cz-legend.yellow,.cz-city-marker.has-students .cz-pin{background:#e9c66b;color:#163252}
+.cz-legend.blue,.cz-city-marker .cz-pin{background:#3479b7;color:#fff}
+.cz-city-marker{border:0!important;background:transparent!important}
+.cz-city-marker .cz-pin{width:28px;height:28px;border:2px solid #fff;box-shadow:0 0 0 1px #15345a55,0 2px 5px #15345a55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.cz-city-marker .cz-label{display:block;font-size:11px;line-height:1.2;font-weight:700;color:#15345a;white-space:nowrap;text-shadow:0 1px white,1px 0 white,-1px 0 white}
+.cz-country-label{background:none!important;border:0!important;box-shadow:none!important;color:#64748b;font-weight:700;font-size:12px;white-space:nowrap;pointer-events:none}
+.cz-country-label.current{font-size:15px;color:#15345a}
+#universityList a{font-weight:700;color:#15345a}
+#universityList .cz-city-result{padding:10px 0;border-bottom:1px solid #dce4eb}
+#students .memberGrid,#recent-students .recentStudentGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+#students .studentCard.compact-profile{box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) 24px;align-items:start;gap:8px 12px;padding:12px!important;width:100%!important;min-width:0;max-width:none!important;border:1px solid #dce4ec;border-radius:10px;background:#fff;box-shadow:none;overflow:hidden;cursor:default}
+#students .studentCard[hidden],#students .compact-profile-details[hidden],#clearStudentFilter[hidden]{display:none!important}
+#students .compact-profile .studentTop{grid-column:1;grid-row:1;display:flex!important;gap:12px;align-items:center;min-width:0;margin:0!important;text-align:left}
+#students .compact-profile .studentTop>div:last-child{flex:1;min-width:0}
+#students .compact-profile .avatar{width:64px!important;height:64px!important;flex:0 0 64px;border-radius:50%;overflow:hidden}
+#students .compact-profile .avatar img{width:100%!important;height:100%!important;object-fit:cover}
+#students .compact-profile .studentName{font-size:16px!important;color:#15345a;line-height:1.45;margin:2px 0!important}
+#students .compact-profile .profileUniversity{font-size:13px!important;line-height:1.45;margin:2px 0!important;overflow-wrap:anywhere}
+#students .compact-profile .operatorBadge{font-size:11px}
+#students .compact-detail-toggle{grid-column:2;grid-row:1;position:static!important;width:24px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:24px!important;color:#15345a!important;font-weight:700;cursor:pointer}
+#students .pickup-preview-bio{grid-column:1/-1;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:3.1em;font-size:12px;line-height:1.55;color:#52677b;margin:2px 0 0}
+#students .studentCard>.consultStatus{grid-column:1/-1;font-size:11px;line-height:1.4;margin:0;color:#64748b;background:none;border:0;padding:0}
+.cz-recent{display:grid;grid-template-columns:72px minmax(0,1fr) 16px;align-items:center;gap:12px;background:#fff;border:1px solid #dce4eb;border-radius:10px;color:#15345a;text-decoration:none;padding:12px;font-size:13px;line-height:1.5}
+.cz-recent img{width:72px;height:72px;border-radius:50%;object-fit:cover}.cz-recent strong{font-size:16px}
+@media(max-width:1000px){body.czech-lab .lab-portal-header .lab-portal-links{display:none}#students .memberGrid,#recent-students .recentStudentGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){body.czech-lab .container{width:calc(100% - 28px)!important}body.czech-lab .lab-portal-header{padding-inline:14px!important}body.czech-lab .lab-portal-hero{min-height:0!important}body.czech-lab .lab-hero-photo{position:relative!important;height:245px!important;order:-1;z-index:0}body.czech-lab .lab-hero-city{background-position:center center!important}body.czech-lab .lab-portal-hero:before{display:none!important}body.czech-lab .lab-hero-content{width:calc(100% - 28px);padding:22px 0!important}body.czech-lab .lab-hero-service-title,body.czech-lab .lab-hero-lead{max-width:100%!important}body.czech-lab .lab-country-consult{position:relative;right:auto;bottom:auto;align-self:center;margin:0 auto 22px;max-width:90%;min-height:48px;font-size:18px}body.czech-lab .mapLayout,body.czech-lab .europe-pricing,body.czech-lab .unified-consult-flow{grid-template-columns:1fr}#czechMap{height:360px!important}}
+@media(max-width:600px){#students .memberGrid,#recent-students .recentStudentGrid{grid-template-columns:1fr!important}}

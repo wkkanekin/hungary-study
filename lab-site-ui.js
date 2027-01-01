@@ -1,9 +1,9 @@
 (()=>{
 'use strict';
-const countries=[['hu','ハンガリー','/hungary.html'],['de','ドイツ','/germany/'],['it','イタリア','/italy/'],['pl','ポーランド','/poland/'],['cz','チェコ'],['fr','フランス'],['es','スペイン'],['at','オーストリア'],['ro','ルーマニア']];
-const countryFor=p=>p.startsWith('/germany/')?'de':p.startsWith('/italy/')?'it':p.startsWith('/poland/')?'pl':'hu';
+const countries=[['hu','ハンガリー','/hungary.html'],['de','ドイツ','/germany/'],['it','イタリア','/italy/'],['pl','ポーランド','/poland/'],['cz','チェコ','/czech/'],['fr','フランス'],['es','スペイン'],['at','オーストリア'],['ro','ルーマニア']];
+const countryFor=p=>p.startsWith('/germany/')?'de':p.startsWith('/italy/')?'it':p.startsWith('/poland/')?'pl':p.startsWith('/czech/')?'cz':'hu';
 const oldBlogPaths={'/column.html':'hu','/germany/column.html':'de','/italy/column.html':'it','/poland/column.html':'pl'};
-const blogCountryFor=p=>oldBlogPaths[p]||(/^\/germany\//.test(p)?'de':/^\/italy\//.test(p)?'it':/^\/poland\//.test(p)?'pl':p==='/hungary.html'||/^\/column-/.test(p)?'hu':'');
+const blogCountryFor=p=>oldBlogPaths[p]||(/^\/germany\//.test(p)?'de':/^\/italy\//.test(p)?'it':/^\/poland\//.test(p)?'pl':/^\/czech\//.test(p)?'cz':p==='/hungary.html'||/^\/column-/.test(p)?'hu':'');
 const blogURL=country=>'/blog.html'+(country?'?country='+country:'');
 const lineURL=(country,id)=>'/europe-line.html?'+new URLSearchParams({country,...(id?{student:id}:{})});
 const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
@@ -12,7 +12,7 @@ function countryBranch(){const d=node('details','country-menu-branch lab-country
 function authorConsultation(){if(!/^\/column-yugo-/.test(location.pathname))return;for(const a of document.querySelectorAll('a[href*="calendly.com"]')){if(!/ユウゴに相談する/.test(a.textContent)||a.closest('.lab-author-actions'))continue;const wrap=node('div','lab-author-actions');const zoom=link('Zoom相談',a.href);zoom.target='_blank';zoom.rel='noopener';const line=link('LINE相談',lineURL('hu','okada'));for(const [el,brand] of [[zoom,'zoom'],[line,'line']]){const img=node('img');img.src='/images/brand/'+brand+'.svg';img.alt='';el.prepend(img)}wrap.append(zoom,line);a.replaceWith(wrap)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',authorConsultation);else authorConsultation();
 function menu(){
- const countryHome=['/hungary.html','/germany/','/germany/index.html','/italy/','/italy/index.html','/poland/','/poland/index.html'].includes(location.pathname);
+ const countryHome=['/hungary.html','/germany/','/germany/index.html','/italy/','/italy/index.html','/poland/','/poland/index.html','/czech/','/czech/index.html'].includes(location.pathname);
  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='ご意見箱')a.remove()});
  let menus=[...document.querySelectorAll('.portal-mobile-menu nav,.lab-portal-menu nav,.lab-portal-menu .lab-portal-menu-panel,.lab-shared-menu nav')];
  menus=menus.filter(m=>!menus.some(other=>other!==m&&m.contains(other)));
@@ -45,7 +45,7 @@ function lineLinks(root=document){
  }
 }
 const path=location.pathname;
-if(/\/(?:germany|italy|poland)\/arrival-support\.html$/.test(path)||path==='/arrival-support.html'&&new URLSearchParams(location.search).has('student')){
+if(/\/(?:germany|italy|poland|czech)\/arrival-support\.html$/.test(path)||path==='/arrival-support.html'&&new URLSearchParams(location.search).has('student')){
  location.replace(lineURL(countryFor(path),new URLSearchParams(location.search).get('student')));return;
 }
 function esc(str) {
@@ -330,7 +330,7 @@ document.addEventListener('click',e=>{
  const summary=e.target.closest('.student-card .profile-actions details > summary');if(summary&&!dialog?.contains(summary)){e.preventDefault();e.stopImmediatePropagation();openLocal(summary,summary.closest('.student-card'));return}
  const a=e.target.closest('a[href]');if(!a||dialog?.contains(a))return;
  let u;try{u=new URL(a.href)}catch{return}
- if(u.origin!==location.origin||!/^#(?:student-|zoom-)/.test(u.hash)||!/^\/(?:hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)$/.test(u.pathname))return;
+ if(u.origin!==location.origin||!/^#(?:student-|zoom-)/.test(u.hash)||!/^\/(?:hungary\.html|(?:germany|italy|poland|czech)\/(?:index\.html)?)$/.test(u.pathname))return;
  e.preventDefault();e.stopImmediatePropagation();openLink(a,u);
 },true);
 // Only published guide pages receive this byline; original articles retain their authors.
@@ -340,7 +340,7 @@ function update(){
  menu();lineLinks();guideByline();
  const body=document.body;
  // Country landing pages keep their existing photo-based hero.
- if(!/^\/(?:index\.html|hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)?$/.test(path))body.classList.add('lab-subpage');
+ if(!/^\/(?:index\.html|hungary\.html|(?:germany|italy|poland|czech)\/(?:index\.html)?)?$/.test(path))body.classList.add('lab-subpage');
  const obs=new MutationObserver(records=>{for(const r of records)for(const added of r.addedNodes)if(added.nodeType===1){if(added.matches('a[href]'))lineLinks(added.parentNode);else lineLinks(added)}});
  obs.observe(body,{childList:true,subtree:true});
 }

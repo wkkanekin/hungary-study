@@ -1,5 +1,21 @@
 [
   {
+    "title": "ドイツの現役留学生・ハヤトさん（ミュンヘン工科大学／持続可能な資源管理）が参加しました。",
+    "type": "お知らせ",
+    "date": "2027-01-02",
+    "url": "/germany/#student-hayato",
+    "image": "germany/images/hayato.webp",
+    "enabled": true
+  },
+  {
+    "title": "チェコの現役留学生・アサヒさん（カレル大学／政治学・哲学・経済学）が参加しました。",
+    "type": "お知らせ",
+    "date": "2027-01-02",
+    "url": "/students.html?country=cz&q=%E3%82%A2%E3%82%B5%E3%83%92",
+    "image": "images/students/asahi.jpeg",
+    "enabled": true
+  },
+  {
     "title": "ハンガリー政府奨学金（Stipendium Hungaricum）2027年秋入学：応募締切が2月1日22時（日本時間）まで延長されました。",
     "type": "お知らせ",
     "date": "2027-01-01",

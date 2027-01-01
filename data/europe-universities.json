@@ -244,5 +244,25 @@
     "address": "Universitätsstraße 7, 1010 Vienna, Austria",
     "source": "https://philosophie.univie.ac.at/en/department/room-overview/",
     "city": "ウィーン"
+  },
+  {
+    "name": "ミュンヘン工科大学（TUM）",
+    "lat": 48.398,
+    "lon": 11.724,
+    "members": [
+      "de:hayato"
+    ],
+    "city": "フライジング",
+    "source": "https://www.ls.tum.de/en/ls/studies/courses-and-programs/sustainable-resource-management-msc/"
+  },
+  {
+    "name": "カレル大学",
+    "lat": 50.088,
+    "lon": 14.421,
+    "members": [
+      "cz:asahi"
+    ],
+    "city": "プラハ",
+    "source": "https://cuni.cz/uken-1.html"
   }
 ]

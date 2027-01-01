@@ -3,7 +3,7 @@
 const form=document.getElementById('arrivalForm'),groups=document.getElementById('lineStudentGroups'),nav=document.getElementById('lineCountryNav'),loadStatus=document.getElementById('lineLoadStatus'),notice=document.getElementById('lineSelectionNotice'),status=document.getElementById('lineFormStatus');
 const labels={hu:'ハンガリー',de:'ドイツ',it:'イタリア',pl:'ポーランド',cz:'チェコ',fr:'フランス',es:'スペイン',at:'オーストリア',ro:'ルーマニア'};
 const recipients={hu:'info@hungarystudy.org',de:'germany.info@hungarystudy.org',it:'italy.info@hungarystudy.org',pl:'poland.info@hungarystudy.org'};
-const multi=new Set(['hu','it','pl']),prices={trial:[0,5000,9000,12000],standard:[0,15000,27000,36000]},fmt=new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY'});
+const prices={trial:[0,5000,9000,12000],standard:[0,15000,27000,36000]},fmt=new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY'});
 const params=new URLSearchParams(location.search),requestedCountry=params.get('country'),requestedId=params.get('student');
 const get=async(p,format='json')=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r[format]()};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
@@ -21,13 +21,51 @@ async function oldChoices(country){
 }
 function german(){if(!Array.isArray(window.GERMANY_STUDENTS))throw Error('germany');return window.GERMANY_STUDENTS.filter(s=>s.enabled!==false&&s.consultationAvailable!==false).map(s=>({country:'de',id:s.id,name:s.name+'（'+s.university+'）',photo:'/germany/images/'+s.photo,profile:'/germany/#student-'+s.id}))}
 async function newer(){return (await get('/data/europe-students.json')).filter(s=>s.enabled===true&&labels[s.country]&&((!s.paused&&s.lineConsult===true)||['at','ro'].includes(s.country))).map(s=>({country:s.country,id:s.id,name:s.name+'（'+s.university+'）',available:!s.paused&&s.lineConsult===true,photo:s.photo,profile:'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name)}))}
-let choices=[],selectedCountry='';
+let choices=[];
 const selected=()=>choices.filter(item=>item.input.checked);
-function details(){const list=selected(),plan=form.querySelector('[name=linePlan]:checked');const pickup=list[0]?.country==='hu'?form.querySelector('[name=pickup]:checked'):null;const linePrice=window.labOffer.price(prices[plan.dataset.plan][list.length]),pickupPrice=Number(pickup?.dataset.price||0);return {list,plan,pickup,linePrice,pickupPrice,total:linePrice+pickupPrice}}
-function refresh(){const {list,plan,total}=details();selectedCountry=list[0]?.country||'';document.getElementById('linePickup').hidden=selectedCountry!=='hu';if(selectedCountry!=='hu')form.querySelector('[name=pickup][data-price="0"]').checked=true;document.getElementById('arrivalSelectedSummary').textContent=list.length?'選択中：'+plan.value+'／'+list.map(s=>labels[s.country]+' '+s.name).join('、'):'選択中：なし';document.getElementById('arrivalTotalAmount').textContent=fmt.format(total);document.getElementById('lineRecipient').textContent=selectedCountry?'申込先：'+(recipients[selectedCountry]||'info@hungarystudy.org'):'';form.elements.lineId.required=!selectedCountry||['hu','de','it','pl'].includes(selectedCountry);form.querySelector('[data-line-id-label]').textContent=form.elements.lineId.required?'LINE ID（必須）':'LINE ID（任意）';form.querySelectorAll('button[type=submit]').forEach(b=>b.disabled=!list.length);for(const s of choices)s.card.classList.toggle('selected',s.input.checked)}
-function choose(e){const s=choices.find(x=>x.input===e.target);if(!s){refresh();return}notice.textContent='';if(s.input.checked){const other=selected().filter(x=>x.country!==s.country);if(other.length){s.input.checked=false;notice.textContent='国別運営窓口で受付するため、別の国は現在の選択を解除してからお選びください。'}else if(selected().length>(multi.has(s.country)?3:1)){s.input.checked=false;notice.textContent=multi.has(s.country)?'最大3名まで選択できます。':'この国は1名ずつお申し込みください。'}}refresh()}
+const selectedCountries=list=>[...new Set(list.map(s=>s.country))];
+const groupRecipient=list=>{const countries=selectedCountries(list);return countries.length===1?(recipients[countries[0]]||'info@hungarystudy.org'):'info@hungarystudy.org'};
+const personKey=s=>s.id==='yuyuka'&&['it','pl'].includes(s.country)?'shared:yuyuka':s.country+':'+s.id;
+function details(){
+ const list=selected(),plan=form.querySelector('[name=linePlan]:checked'),hasHungary=list.some(s=>s.country==='hu');
+ const pickup=hasHungary?form.querySelector('[name=pickup]:checked'):null;
+ const linePrice=window.labOffer.price(prices[plan.dataset.plan][Math.min(list.length,3)]),pickupPrice=Number(pickup?.dataset.price||0);
+ return {list,plan,pickup,linePrice,pickupPrice,total:linePrice+pickupPrice,hasHungary};
+}
+function refresh(){
+ const {list,plan,total,hasHungary}=details();
+ document.getElementById('linePickup').hidden=!hasHungary;if(!hasHungary)form.querySelector('[name=pickup][data-price="0"]').checked=true;
+ document.getElementById('arrivalSelectedSummary').textContent=list.length?'選択中：'+plan.value+'／'+list.map(s=>labels[s.country]+' '+s.name).join('、'):'選択中：なし';
+ document.getElementById('arrivalTotalAmount').textContent=fmt.format(total);
+ document.getElementById('lineRecipient').textContent=list.length?'申込先：'+(selectedCountries(list).length>1?'総合運営窓口（':'')+groupRecipient(list)+(selectedCountries(list).length>1?'）':''):'';
+ form.elements.lineId.required=!list.length||list.some(s=>['hu','de','it','pl'].includes(s.country));
+ form.querySelector('[data-line-id-label]').textContent=form.elements.lineId.required?'LINE ID（必須）':'LINE ID（任意）';
+ form.querySelectorAll('button[type=submit]').forEach(b=>b.disabled=!list.length||list.length>3);
+ for(const s of choices)s.card.classList.toggle('selected',s.input.checked)
+}
+function choose(e){
+ const s=choices.find(x=>x.input===e.target);if(!s){refresh();return}
+ notice.textContent='';
+ if(s.input.checked){
+  const list=selected();
+  if(list.some(x=>x!==s&&personKey(x)===personKey(s))){s.input.checked=false;notice.textContent='同じ現役留学生は1名としてお選びください。'}
+  else if(list.length>3){s.input.checked=false;notice.textContent='現役留学生は国を問わず最大3名まで選択できます。'}
+ }
+ refresh();
+}
 form.addEventListener('change',choose);window.addEventListener('pageshow',refresh);
-form.addEventListener('submit',e=>{e.preventDefault();const {list,plan,total,pickup,linePrice,pickupPrice}=details();if(!list.length)return;const country=list[0].country;if(list.some(s=>s.country!==country)||list.length>(multi.has(country)?3:1))return;const d=new FormData(form),v=k=>String(d.get(k)||'').trim()||'未入力',recipient=recipients[country]||'info@hungarystudy.org',subject='【申込】'+labels[country]+'留学ラボ 現役生LINE相談 '+v('name'),body=['【現役生LINE相談のお申込み】','対象国：'+labels[country],'お名前：'+v('name'),'メール：'+v('email'),'LINE表示名：'+v('lineName'),'LINE ID：'+v('lineId'),'進学予定大学・志望大学：'+v('university'),'志望学部・専攻・分野：'+v('major'),'','依頼したい現役生：',...list.map(s=>'・'+s.name),'','LINE相談プラン：'+plan.value,...window.labOffer.note(),...(country==='hu'?['空港ピックアップ：'+(pickup?.value||'希望しない'),'LINE相談料金：'+fmt.format(linePrice),'空港ピックアップ料金：'+fmt.format(pickupPrice)]:[]),'合計金額：'+fmt.format(total),'','相談・依頼したい内容：',v('message')].join('\n');status.textContent='メール作成画面で内容をご確認の上、送信してください。';if(e.submitter?.value==='gmail')window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body}),'_blank','noopener,noreferrer');else location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const {list,plan,total,pickup,linePrice,pickupPrice,hasHungary}=details();
+ if(!list.length||list.length>3||new Set(list.map(personKey)).size!==list.length)return;
+ const countries=selectedCountries(list),countryNames=countries.map(c=>labels[c]).join('・');
+ const d=new FormData(form),v=k=>String(d.get(k)||'').trim()||'未入力',recipient=groupRecipient(list);
+ const subject='【申込】'+(countries.length===1?countryNames+'留学ラボ':'ヨーロッパ留学ラボ（複数国）')+' 現役生LINE相談 '+v('name');
+ const body=['【現役生LINE相談のお申込み】','対象国：'+countryNames,'お名前：'+v('name'),'メール：'+v('email'),'LINE表示名：'+v('lineName'),'LINE ID：'+v('lineId'),'進学予定大学・志望大学：'+v('university'),'志望学部・専攻・分野：'+v('major'),'','依頼したい現役生：',...list.map(s=>'・'+labels[s.country]+'：'+s.name),'','LINE相談プラン：'+plan.value,...window.labOffer.note(),...(hasHungary?['空港ピックアップ（ハンガリー）：'+(pickup?.value||'希望しない'),'LINE相談料金：'+fmt.format(linePrice),'空港ピックアップ料金：'+fmt.format(pickupPrice)]:[]),'合計金額：'+fmt.format(total),'','相談・依頼したい内容：',v('message')].join('\n');
+ status.textContent='メール作成画面で内容をご確認の上、送信してください。';
+ if(e.submitter?.value==='gmail')window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body}),'_blank','noopener,noreferrer');
+ else location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+});
 (async()=>{
  const flagData=get('/data/europe-flags.json').catch(()=>({}));
  const jobs=[oldChoices('hu'),Promise.resolve().then(german),oldChoices('it'),oldChoices('pl'),newer()],result=await Promise.allSettled(jobs),rows=result.flatMap(x=>x.status==='fulfilled'?x.value:[]),fail=result.some(x=>x.status==='rejected');

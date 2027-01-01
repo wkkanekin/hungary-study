@@ -57,8 +57,8 @@
     "country": "ro",
     "name": "Amane（20代）",
     "enabled": true,
-    "paused": true,
-    "consultationStatus": "相談準備中",
+    "paused": false,
+    "consultationStatus": "Zoom相談準備中",
     "university": "バベシュ・ボヨイ大学",
     "major": "ヨーロッパ学・国際関係学",
     "degree": "学士",
@@ -75,9 +75,11 @@
       "最終学歴": "日本の高校卒",
       "社会人経験": "なし",
       "語学": "合格後以降英語試験未受験",
-      "合格までに使った教材": "IELTS 18 Academic Student's Book with Answers with Audio with Resource Bank Authentic Practice Tests"
+      "合格までに使った教材": "IELTS 18 Academic Student's Book with Answers with Audio with Resource Bank Authentic Practice Tests",
+      "相談方法": "LINE相談受付中（Zoom相談準備中）"
     },
-    "bio": "日本の高校を卒業後、ルーマニア北西部のクルージュナポカにあるバベシュ・ボヨイ大学のヨーロッパ学・国際関係学に在学しております。この学部では、ヨーロッパの歴史や政治、文化を中心に据えて国際関係を学んでいます。東欧ならではの視点が強く反映されている点が興味深いです。\n\n特色が大きく異なるルーマニア国内の特色や大学生活等、幅広い内容についてリアルな情報をお話しできます。また、大学選びのお手伝いも可能です！"
+    "bio": "日本の高校を卒業後、ルーマニア北西部のクルージュナポカにあるバベシュ・ボヨイ大学のヨーロッパ学・国際関係学に在学しております。この学部では、ヨーロッパの歴史や政治、文化を中心に据えて国際関係を学んでいます。東欧ならではの視点が強く反映されている点が興味深いです。\n\n特色が大きく異なるルーマニア国内の特色や大学生活等、幅広い内容についてリアルな情報をお話しできます。また、大学選びのお手伝いも可能です！",
+    "lineConsult": true
   },
   {
     "id": "taro",
@@ -115,8 +117,8 @@
     "country": "at",
     "name": "Rina",
     "enabled": true,
-    "paused": true,
-    "consultationStatus": "相談準備中",
+    "paused": false,
+    "consultationStatus": "Zoom相談準備中",
     "university": "ウィーン大学",
     "major": "哲学（学士）",
     "degree": "学士",
@@ -133,11 +135,11 @@
       "最終学歴": "日本の大学 中退",
       "社会人経験": "1年",
       "語学": "CEFR C1（英語）／CEFR C1（ドイツ語）",
-      "面談": "Zoomのみ"
+      "面談": "Zoom相談準備中（LINE相談受付中）"
     },
     "bio": "東京の私立高校を卒業後、美容の専門学校へ進学したのち、東京の私立大学文学部に入学しました。\n\n在籍中、大手外資系IT企業、英会話教室での秘書業務と旅行代理店会社でのマネジメント業務に従事しました。その後ウィーンに渡航し、ドイツ語の学習を続け、2026年3月からウィーン大学の哲学科に在籍しています。\n\nウィーン大学の学部ではほとんどの場合高いドイツ語力が入学要件で必要だったため、英語を話せる状態からドイツ語の学習を始め、二年弱でドイツ語C1を取得しました。現在はウィーン市内で一人暮らしをしています。\n\nウィーン大学に正規で在籍している日本人はかなり少ないので、大学のことに限らず生活のこともお伝えできます。お気軽にご連絡ください！",
     "schoolUrl": "https://www.univie.ac.at/en/",
     "programUrl": "https://philosophie.univie.ac.at/",
-    "lineConsult": false
+    "lineConsult": true
   }
 ]

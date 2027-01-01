@@ -1,0 +1,30 @@
+/* Country basic information, scoped to the three-card section */
+.lab-basic-section{margin-block:32px;padding:0}
+.lab-basic-section .secTitle{margin-bottom:20px}
+.lab-basic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.lab-basic-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dbe3ec;border-radius:14px;background:#fff;color:#163252;box-shadow:0 3px 10px #183b5c0a}
+.lab-basic-card>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.lab-basic-card .lab-basic-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:20px}
+.lab-basic-card h3{margin:0;font-size:clamp(18px,1.65vw,23px);line-height:1.4;color:#153654}
+.lab-basic-card p{margin:0;color:#475569;font-size:15px;line-height:1.75}
+.lab-basic-card a,.lab-basic-cta a.lab-cta-main{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:#153654;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;line-height:1.4}
+.lab-basic-card a{margin-top:auto;align-self:flex-start}
+.lab-basic-card a:hover,.lab-basic-cta a.lab-cta-main:hover{background:#234f76;color:#fff}
+.lab-basic-card a:focus-visible,.lab-basic-cta a:focus-visible{outline:3px solid #377bb0;outline-offset:3px}
+.lab-basic-credit{font-size:12px;text-align:right;margin:9px 0 0;color:#64748b}
+.lab-basic-credit a{color:inherit}
+.lab-basic-cta,.lab-cost-panel{margin:24px 0;padding:24px;border:1px solid #dbe3ec;border-radius:12px;background:#fff;color:#153654;min-width:0;max-width:100%;box-sizing:border-box}
+.lab-basic-cta h2,.lab-cost-panel h2{margin:0 0 12px;font-size:clamp(21px,3vw,27px)}
+.lab-basic-cta p,.lab-cost-panel p{line-height:1.75;color:#475569}
+.lab-basic-cta .lab-cta-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lab-cost-table{max-width:100%;overflow-x:auto}
+.lab-cost-table table{width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;line-height:1.5}
+.lab-cost-table th,.lab-cost-table td{padding:12px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+.lab-cost-table thead th{background:#edf3f8;color:#163252}
+.lab-cost-table tbody th{font-weight:600}
+.lab-cost-table td{font-variant-numeric:tabular-nums}
+.lab-cost-table small{display:block;color:#64748b;font-weight:400}
+.lab-cost-panel .lab-cost-source,.lab-cost-sources{font-size:13px}
+.lab-cost-panel h3{margin:24px 0 10px}
+.lab-cost-sources summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.lab-basic-grid{grid-template-columns:1fr;gap:14px}.lab-basic-section{margin-block:24px}.lab-basic-card .lab-basic-body{padding:16px}.lab-basic-card a{width:100%;box-sizing:border-box}.lab-basic-cta,.lab-cost-panel{padding:15px}.lab-cost-table th,.lab-cost-table td{padding:8px 6px;font-size:13px}}

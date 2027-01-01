@@ -1,0 +1,253 @@
+{
+  "examples_checked": "2027-01-01",
+  "examples": {
+    "DE": {
+      "rows": [
+        [
+          "全国",
+          "学生生活費",
+          900,
+          1200,
+          "月",
+          1
+        ],
+        [
+          "ハイデルベルク",
+          "住居費（学生寮〜民間）",
+          350,
+          950,
+          "月",
+          2
+        ],
+        [
+          "ハイデルベルク",
+          "食費",
+          200,
+          400,
+          "月",
+          2
+        ],
+        [
+          "ミュンヘン",
+          "シェア住居の部屋",
+          790,
+          null,
+          "月",
+          3
+        ],
+        [
+          "イェーナ",
+          "シェア住居の部屋",
+          328,
+          null,
+          "月",
+          3
+        ]
+      ],
+      "sources": [
+        [
+          "DAAD：生活費と資金計画",
+          "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+        ],
+        [
+          "ハイデルベルク大学：留学生の生活費",
+          "https://www.uni-heidelberg.de/en/study-financing-for-international-students?overlay=search"
+        ],
+        [
+          "DAAD：住居費と都市別の例",
+          "https://www.daad.de/en/studying-in-germany/living-in-germany/renting/"
+        ]
+      ]
+    },
+    "IT": {
+      "rows": [
+        [
+          "ボローニャ",
+          "個室（光熱費別）",
+          400,
+          null,
+          "月",
+          1
+        ],
+        [
+          "ボローニャ",
+          "相部屋（光熱費別）",
+          300,
+          null,
+          "月",
+          1
+        ],
+        [
+          "ボローニャ",
+          "食料品",
+          60,
+          null,
+          "週",
+          1
+        ],
+        [
+          "ボローニャ",
+          "学生食堂",
+          4.5,
+          6,
+          "1食",
+          1
+        ],
+        [
+          "ボローニャ",
+          "学生バス定期（27歳以下）",
+          27,
+          null,
+          "月",
+          1
+        ],
+        [
+          "ミラノ",
+          "個室・調査平均",
+          637,
+          null,
+          "月",
+          2
+        ],
+        [
+          "ミラノ",
+          "相部屋・調査平均",
+          492,
+          null,
+          "月",
+          2
+        ]
+      ],
+      "sources": [
+        [
+          "ボローニャ大学：Living costs in Bologna",
+          "https://www.unibo.it/en/study/life-at-university-and-in-the-city/living-in-the-city/living-costs-in-bologna"
+        ],
+        [
+          "ミラノ工科大学：About Milan housing（調査値）",
+          "https://www.studentslivinginmilan.polimi.it/about-milan-housing/"
+        ]
+      ]
+    },
+    "PL": {
+      "rows": [
+        [
+          "ワルシャワ",
+          "学生の生活費",
+          3000,
+          5000,
+          "月",
+          1
+        ],
+        [
+          "ワルシャワ",
+          "学生寮",
+          480,
+          1100,
+          "月",
+          1
+        ],
+        [
+          "ワルシャワ",
+          "食費（下限例）",
+          700,
+          null,
+          "月",
+          1
+        ],
+        [
+          "ワルシャワ",
+          "学生交通定期",
+          55,
+          null,
+          "月",
+          1
+        ],
+        [
+          "クラクフ",
+          "学生寮",
+          640,
+          null,
+          "月",
+          2
+        ],
+        [
+          "クラクフ",
+          "食費",
+          600,
+          1000,
+          "月",
+          2
+        ],
+        [
+          "ワルシャワ",
+          "牛乳",
+          4,
+          null,
+          "1L",
+          3
+        ],
+        [
+          "ワルシャワ",
+          "パン",
+          5,
+          6,
+          "1個",
+          3
+        ],
+        [
+          "ワルシャワ",
+          "りんご",
+          4.5,
+          null,
+          "1kg",
+          3
+        ]
+      ],
+      "sources": [
+        [
+          "ワルシャワ大学：Living costs",
+          "https://welcome.uw.edu.pl/before-you-arrive/living-costs/"
+        ],
+        [
+          "ヤギェウォ大学：留学生ガイド",
+          "https://welcome.uj.edu.pl/more/guide"
+        ],
+        [
+          "ワルシャワ大学：2026年案内冊子（食品価格例）",
+          "https://wnpism.uw.edu.pl/wp-content/uploads/2026/04/broszura_informacyjna_2026_en_compressed-1.pdf#page=13"
+        ]
+      ]
+    }
+  },
+  "indices": {
+    "DE": {
+      "E011": 106.9,
+      "A0101": 102.0,
+      "A0104": 112.7,
+      "A0107": 106.2,
+      "A0111": 108.6
+    },
+    "IT": {
+      "E011": 98.0,
+      "A0101": 100.8,
+      "A0104": 92.4,
+      "A0107": 101.4,
+      "A0111": 112.2
+    },
+    "PL": {
+      "E011": 74.5,
+      "A0101": 89.4,
+      "A0104": 52.1,
+      "A0107": 84.7,
+      "A0111": 83.2
+    }
+  },
+  "index_year": 2025,
+  "index_updated": "2026-12-17",
+  "fx_date": "2026-12-31",
+  "jpy": {
+    "EUR": 172.11,
+    "PLN": 38.708589164024026
+  }
+}

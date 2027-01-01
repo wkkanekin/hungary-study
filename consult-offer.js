@@ -24,7 +24,7 @@
       <a style="display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #b8cce0;border-radius:7px;background:#fff;font-weight:700;color:#15345a;text-decoration:none">運営に日程を相談する</a>`;
     const link = box.querySelector("a");
     link.title = email;
-    link.href = "/?country="+encodeURIComponent(({"ハンガリー":"hu","ドイツ":"de","イタリア":"it","ポーランド":"pl"})[script.dataset.country]||"")+"&inquiry=schedule#contact";
+    link.href = "/?country="+encodeURIComponent(({"ハンガリー":"hu","ドイツ":"de","イタリア":"it","ポーランド":"pl","チェコ":"cz"})[script.dataset.country]||"")+"&inquiry=schedule#contact";
     return box;
   }
   function addScheduleHelp() {

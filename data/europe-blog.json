@@ -1,0 +1,500 @@
+[
+  {
+    "country": "hu",
+    "title": "ベンチャー・カップ CHIBAで優秀賞をいただきました",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-12-10",
+    "image": "/images/columns/kaneko-venture-cup-chiba-hero.jpg",
+    "summary": "地元・千葉での受賞と、ハンガリー留学ラボを始めたきっかけ。大学院に通いながら活動を続けるカネコが振り返ります。",
+    "tags": [
+      "起業",
+      "海外進学",
+      "一時帰国"
+    ],
+    "url": "/column-kaneko-venture-cup-chiba.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学のスマホ・SIM事情！渡航初日のネット確保から月800円の通信費まで徹底解説【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-11-23",
+    "image": "/images/columns/okada-20-airport-smartphone-04.jpg",
+    "summary": "デブレツェン大学のユウゴが、渡航初日のeSIM、OneのプリペイドSIM、日本の電話番号保管と一時帰国時の通信を体験から紹介します。",
+    "tags": [
+      "スマホ",
+      "SIM",
+      "デブレツェン"
+    ],
+    "url": "/column-yugo-mobile-sim.html"
+  },
+  {
+    "country": "hu",
+    "title": "日本の大学とここが違う！ハンガリーの「授業スタイル」と教科書代0円のリアル【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-11-16",
+    "image": "/images/columns/okada-19-lecture-hall-01.jpg",
+    "summary": "デブレツェン大学CS専攻のユウゴが、講義と演習、出席ルール、TAへの質問、教科書を買わずに学んだ体験を紹介します。",
+    "tags": [
+      "授業",
+      "デブレツェン",
+      "コンピュータ科学"
+    ],
+    "url": "/column-yugo-class-style.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー・デブレツェンの治安は実際どう？自転車盗難の失敗談とリアルな防犯対策【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-11-09",
+    "image": "/images/columns/okada-18-night-plaza-01.jpg",
+    "summary": "デブレツェン大学の現役生ユウゴが、夜道で感じたこと、自転車盗難の体験、留学生活で実践する防犯対策を紹介します。",
+    "tags": [
+      "治安",
+      "デブレツェン",
+      "留学生活"
+    ],
+    "url": "/column-yugo-safety.html"
+  },
+  {
+    "country": "hu",
+    "title": "月1,000円で電車も乗り放題！？デブレツェンの交通事情とおすすめ移動手段【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-11-02",
+    "image": "/images/columns/okada-17-debrecen-tram-city-02.jpg",
+    "summary": "デブレツェン大学のユウゴが、自転車・トラム・バスの使い分け、学生向けハンガリーパス、中古自転車の購入について紹介します。",
+    "tags": [
+      "交通",
+      "デブレツェン",
+      "留学生活"
+    ],
+    "url": "/column-yugo-transport.html"
+  },
+  {
+    "country": "hu",
+    "title": "「海外で働きたい」から「日本最高！」へ？ハンガリー留学で変わった僕の価値観とリアルな成長【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-24",
+    "image": "/images/columns/okada-16-study-desk-01.jpg",
+    "summary": "ハンガリー留学で変わった価値観と、変わらなかった生活習慣。デブレツェン大学のユウゴが、自己管理、日本への思い、自分の軸について本音で語ります。",
+    "tags": [
+      "留学生活",
+      "価値観",
+      "デブレツェン",
+      "自己管理"
+    ],
+    "url": "/column-yugo-values-growth.html"
+  },
+  {
+    "country": "de",
+    "title": "留学を、一部の人の特権にしない。",
+    "author": "カネコ",
+    "university": "ハンガリー留学ラボ運営者",
+    "date": "2026-10-12",
+    "image": "/germany/images/column-kaneko-study-for-everyone-budapest.webp",
+    "summary": "ドイツ留学を目指した実体験から、現役生と志願者をつなぐ留学ラボの理念を語ります。",
+    "tags": [
+      "留学ラボの理念",
+      "挑戦",
+      "留学準備"
+    ],
+    "url": "/germany/column-kaneko-study-for-everyone.html"
+  },
+  {
+    "country": "de",
+    "title": "ドイツ留学よくある質問",
+    "author": "山田恵",
+    "university": "オスナブリュック大学",
+    "date": "2026-10-11",
+    "image": "/germany/images/column-megumi-campus.jpg",
+    "summary": "出願とGPA、入学時期、ビザ、アルバイト、治安。オスナブリュック大学で学ぶ山田恵が、よく聞かれる5つの質問に経験を交えて答えます。",
+    "tags": [
+      "出願",
+      "ビザ",
+      "現地生活"
+    ],
+    "url": "/germany/column-megumi-germany-faq.html"
+  },
+  {
+    "country": "hu",
+    "title": "海外大CS学科は課題漬け？デブレツェン大学の日々の授業とプログラミング勉強法【CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-10",
+    "image": "/images/columns/yugo-second-semester-daily-programming.JPG",
+    "summary": "デブレツェン大学CS専攻の現役生が、日々の課題提出の実態、未経験からのプログラミング学習、友人やGoogle Geminiの活用法を紹介します。",
+    "tags": [
+      "コンピュータ科学",
+      "プログラミング",
+      "大学生活",
+      "デブレツェン"
+    ],
+    "url": "/column-yugo-programming-study.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーでの家探し・アパート契約のリアル！後悔しない部屋選びのポイント【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-05",
+    "image": "/images/columns/yugo-apartment-hero.jpg",
+    "summary": "デブレツェン大学CS専攻のユウゴが、渡航前のアパート契約、譲れない部屋の条件、家賃の送金、安さだけで選んだ失敗談を実体験から紹介します。",
+    "tags": [
+      "家探し",
+      "住まい",
+      "デブレツェン",
+      "留学生活"
+    ],
+    "url": "/column-yugo-apartment.html"
+  },
+  {
+    "country": "hu",
+    "title": "35歳、修士2年。ハンガリーに戻る前に、日本での時間を振り返る",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-10-02",
+    "image": "/images/columns/kaneko-japan-return-hero.jpg",
+    "summary": "35歳・修士2年のカネコが、一時帰国中のビジコン挑戦、イベントの裏方、英語学習と、ハンガリーに戻る前の正直な気持ちを振り返ります。",
+    "tags": [
+      "一時帰国",
+      "社会人留学",
+      "観光経営学",
+      "英語学習"
+    ],
+    "url": "/column-kaneko-japan-return.html"
+  },
+  {
+    "country": "hu",
+    "title": "海外大の夏休み・冬休みってどのくらい長いの？一時帰国や航空券事情まで解説【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-02",
+    "image": "/images/columns/yugo-holidays-hero.jpg",
+    "summary": "デブレツェン大学CS専攻のユウゴが、夏休み・冬休みの長さ、試験日程との関係、日本への一時帰国や航空券の費用について実体験を紹介します。",
+    "tags": [
+      "大学生活",
+      "長期休み",
+      "一時帰国",
+      "デブレツェン"
+    ],
+    "url": "/column-yugo-holidays.html"
+  },
+  {
+    "country": "hu",
+    "title": "デブレツェンでの食生活リアル！自炊・スーパー事情から外食・食費まで徹底解説【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-01",
+    "image": "/images/columns/yugo-food-life-hero.jpg",
+    "summary": "デブレツェン大学CS専攻のユウゴが、1ヶ月の食費、自炊メニュー、Coop・Sparの使い分け、日本食が恋しい時の工夫を紹介します。",
+    "tags": [
+      "食生活",
+      "自炊",
+      "デブレツェン",
+      "留学費用"
+    ],
+    "url": "/column-yugo-food-life.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー渡航時に「日本から持ってきて本気で良かったもの／いらなかったもの」リアルなパッキング事情【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-10-01",
+    "image": "/images/columns/yugo-packing-hero.jpg",
+    "summary": "デブレツェン大学CS専攻のユウゴが、日本から持参して良かった食品・タンブラー・ガジェット、現地調達できたもの、重量管理などパッキングのコツを紹介します。",
+    "tags": [
+      "持ち物",
+      "渡航準備",
+      "デブレツェン",
+      "留学生活"
+    ],
+    "url": "/column-yugo-packing.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーの大学のテスト期間（Exam Period）って実際どうなの？【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-09-30",
+    "image": "/images/columns/yugo-exam-period-hero.jpg",
+    "summary": "デブレツェン大学CS専攻の現役生が、ハンガリーの大学のテスト期間、Final Exam、口頭試問、再試験制度、試験勉強のリアルを紹介します。",
+    "tags": [
+      "テスト",
+      "試験期間",
+      "デブレツェン",
+      "コンピュータ科学"
+    ],
+    "url": "/column-yugo-exam-period.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学での友達作りと人間関係！国籍バランスからリアルな付き合い方まで解説【デブレツェン大学CS専攻】",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-09-30",
+    "image": "/images/columns/yugo-friendship-hero.png",
+    "summary": "デブレツェン大学CS専攻の現役生が、多国籍な同級生、日本人コミュニティ、最初の友達ができたきっかけ、英語への不安と文化の違いを紹介します。",
+    "tags": [
+      "友達作り",
+      "デブレツェン",
+      "コンピュータ科学",
+      "留学生活"
+    ],
+    "url": "/column-yugo-friendship.html"
+  },
+  {
+    "country": "hu",
+    "title": "突然、鍵が変えられていた。ハンガリーで大家と大トラブルになった話",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-08-19",
+    "image": "/images/columns/rental-trouble-broken-door.jpg",
+    "summary": "ハンガリー留学中、個人大家との賃貸トラブルで突然部屋の鍵を変えられ、デポジットや荷物も戻らなくなった実体験。消費者保護への相談や、個人契約で学んだ注意点を紹介します。",
+    "tags": [
+      "ブダペスト",
+      "賃貸トラブル",
+      "住まい"
+    ],
+    "url": "/column-kaneko-rental-trouble.html"
+  },
+  {
+    "country": "hu",
+    "title": "海外留学を考えるきっかけ1位は「身近な人の話」――海外進学にロールモデルが必要な理由",
+    "author": "ハンガリー留学ラボ",
+    "date": "2026-08-10",
+    "image": "/images/guides/guide-overseas-study-role-model-hero.png",
+    "summary": "日本の若者の留学意欲、海外進学者数、費用や就職への不安をデータで整理し、海外進学を現実的な選択肢に変える「身近なロールモデル」との接点について考えます。",
+    "tags": [
+      "海外進学",
+      "留学準備",
+      "ロールモデル"
+    ],
+    "url": "/guide-overseas-study-role-model.html"
+  },
+  {
+    "country": "hu",
+    "title": "なぜ34歳で仕事を辞め、ハンガリーの大学院へ進学したのか",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-08-08",
+    "image": "/images/columns/kaneko-career-change.jpg",
+    "summary": "製薬会社、軽井沢のホテル、英語塾での経験を経て、34歳で観光学を学ぶことにした経緯を紹介します。",
+    "tags": [
+      "社会人留学",
+      "観光学",
+      "ホスピタリティ",
+      "キャリア"
+    ],
+    "url": "/column-kaneko-career-change.html"
+  },
+  {
+    "country": "hu",
+    "title": "なぜ私はハンガリーの大学院を選んだのか",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-08-08",
+    "image": "/images/columns/kaneko-bueb-hero.jpg",
+    "summary": "イギリスやドイツも検討する中で、費用、スティペンディウム・ハンガリカム、BUEBの教育内容、ヨーロッパで学べる環境からハンガリーを選んだ理由を紹介します。",
+    "tags": [
+      "BUEB",
+      "大学院",
+      "奨学金",
+      "観光学"
+    ],
+    "url": "/column-kaneko-why-hungary-bueb.html"
+  },
+  {
+    "country": "hu",
+    "title": "デブレツェン大生の日常（1年後期編）",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-08-03",
+    "image": "/images/columns/yugo-second-semester-daily.JPG",
+    "summary": "Computer Science1年後期の時間割や授業内容、昼食、体育、週末の過ごし方まで、デブレツェン大学でのリアルな1週間を紹介します。",
+    "tags": [
+      "大学生活",
+      "デブレツェン",
+      "コンピュータ科学",
+      "授業"
+    ],
+    "url": "/column-yugo-second-semester-daily.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーの大学卒でも就職できるの？",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-08-03",
+    "image": "/images/columns/yugo-career.jpg",
+    "summary": "ハンガリーの大学卒業後の就職活動、キャリアフォーラム、オンライン就活、デブレツェン大学CS卒業生の進路について紹介します。",
+    "tags": [
+      "就職活動",
+      "キャリア",
+      "デブレツェン",
+      "コンピュータ科学"
+    ],
+    "url": "/column-yugo-career.html"
+  },
+  {
+    "country": "hu",
+    "title": "現地でのお金事情！",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-08-03",
+    "image": "/images/columns/yugo-money.jpg",
+    "summary": "ハンガリーでの現金・カード決済、Wise、海外送金、学費の支払い、ヨーロッパ旅行中の決済について紹介します。",
+    "tags": [
+      "お金",
+      "Wise",
+      "海外送金",
+      "デブレツェン"
+    ],
+    "url": "/column-yugo-money.html"
+  },
+  {
+    "country": "hu",
+    "title": "文系でもCS留学できる？",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-07-17",
+    "image": "/images/columns/yugo-humanities-cs.jpg",
+    "summary": "文系出身でもComputer Scienceへ進学できるのか。数学・物理・プログラミングの難易度を実体験をもとに紹介します。",
+    "tags": [
+      "コンピュータ科学",
+      "文系",
+      "デブレツェン",
+      "大学生活"
+    ],
+    "url": "/column-yugo-humanities-cs.html"
+  },
+  {
+    "country": "hu",
+    "title": "意外と知らない？留学するまでにかかるお金！",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-07-16",
+    "image": "/images/columns/yugo-pre-departure-cost.jpg",
+    "summary": "留学前に必要だった健康診断、家賃、残高証明、航空券など、実際にかかった費用を体験ベースで紹介します。",
+    "tags": [
+      "留学費用",
+      "デブレツェン",
+      "渡航準備",
+      "大学生活"
+    ],
+    "url": "/column-yugo-pre-departure-cost.html"
+  },
+  {
+    "country": "hu",
+    "title": "デブレツェン大学生の日常（1年前期編）",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-07-03",
+    "image": "/images/columns/yugo-debrecen-daily-hero.jpg",
+    "summary": "Computer Science1年前期の時間割や授業内容、図書館での勉強、三連休の過ごし方まで、デブレツェン大学でのリアルな1週間を紹介します。",
+    "tags": [
+      "大学生活",
+      "デブレツェン",
+      "コンピュータ科学",
+      "授業"
+    ],
+    "url": "/column-yugo-first-semester.html"
+  },
+  {
+    "country": "hu",
+    "title": "大学に寮がない！？ハンガリーで部屋探しに苦労した話",
+    "author": "カネコ",
+    "university": "ブダペスト商科大学",
+    "date": "2026-07-01",
+    "image": "/images/columns/room-search-hero.jpg",
+    "summary": "BUEB入学後、大学に寮がないことを知り、約1か月間ホステル生活を送りながら部屋探しをした実体験。FacebookやIngatlanでの探し方や、留学前に知っておきたい注意点を紹介します。",
+    "tags": [
+      "ブダペスト",
+      "物件探し",
+      "住まい"
+    ],
+    "url": "/column-kaneko-budapest-room.html"
+  },
+  {
+    "country": "hu",
+    "title": "結構しんどい！ホームシックについて",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-06-28",
+    "image": "/images/columns/yugo-homesick.jpg",
+    "summary": "ハンガリー留学中に感じたホームシックの実体験と、時間経過・日々の過ごし方・思い出の品などを通じた乗り越え方を紹介します。",
+    "tags": [
+      "ホームシック",
+      "留学生活",
+      "メンタル",
+      "デブレツェン"
+    ],
+    "url": "/column-yugo-homesick.html"
+  },
+  {
+    "country": "hu",
+    "title": "2学期やる気なくなる問題",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-06-27",
+    "image": "/images/columns/yugo-second-semester.JPG",
+    "summary": "留学生活2学期でモチベーションが下がってしまった実体験と、その乗り越え方について紹介します。",
+    "tags": [
+      "大学生活",
+      "モチベーション",
+      "デブレツェン",
+      "留学生活"
+    ],
+    "url": "/column-yugo-second-semester.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーでの英語について",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-06-25",
+    "image": "/images/columns/yugo-english.jpg",
+    "summary": "IELTS5.5でハンガリーへ進学したユウゴが、大学・友達・日常生活で実際にどれくらい英語を使うのかを体験ベースで紹介します。",
+    "tags": [
+      "英語",
+      "IELTS",
+      "デブレツェン",
+      "大学生活"
+    ],
+    "url": "/column-yugo-english.html"
+  },
+  {
+    "country": "hu",
+    "title": "在学中にハンガリー政府奨学金を獲得した話",
+    "author": "ユウゴ",
+    "university": "デブレツェン大学",
+    "date": "2026-06-24",
+    "image": "/images/columns/yugo-scholarship.JPG",
+    "summary": "University of Debrecen在学中にスティペンディウム・ハンガリカムを獲得した体験談。",
+    "tags": [
+      "奨学金",
+      "デブレツェン",
+      "コンピュータ科学"
+    ],
+    "url": "/column-yugo-scholarship.html"
+  },
+  {
+    "country": "hu",
+    "title": "日本人の海外留学はなぜ増えない？",
+    "author": "ハンガリー留学ラボ",
+    "date": "2026-03-16",
+    "image": "/images/guides/study-abroad-japan.jpg",
+    "summary": "日本人の海外留学の現状、費用の壁、政策、奨学金の全体像を整理し、ハンガリー留学という選択肢につなげて解説します。",
+    "tags": [
+      "海外進学",
+      "留学費用",
+      "奨学金"
+    ],
+    "url": "/guide-study-abroad-japan.html"
+  }
+]

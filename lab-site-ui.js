@@ -2,6 +2,9 @@
 'use strict';
 const countries=[['hu','ハンガリー','/hungary.html'],['de','ドイツ','/germany/'],['it','イタリア','/italy/'],['pl','ポーランド','/poland/'],['cz','チェコ'],['fr','フランス'],['es','スペイン'],['at','オーストリア'],['ro','ルーマニア']];
 const countryFor=p=>p.startsWith('/germany/')?'de':p.startsWith('/italy/')?'it':p.startsWith('/poland/')?'pl':'hu';
+const oldBlogPaths={'/column.html':'hu','/germany/column.html':'de','/italy/column.html':'it','/poland/column.html':'pl'};
+const blogCountryFor=p=>oldBlogPaths[p]||(/^\/germany\//.test(p)?'de':/^\/italy\//.test(p)?'it':/^\/poland\//.test(p)?'pl':p==='/hungary.html'||/^\/column-/.test(p)?'hu':'');
+const blogURL=country=>'/blog.html'+(country?'?country='+country:'');
 const lineURL=(country,id)=>'/europe-line.html?'+new URLSearchParams({country,...(id?{student:id}:{})});
 const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 function link(text,href){const a=node('a','',text);a.href=href;return a}
@@ -17,18 +20,21 @@ function menu(){
   // Keep only one direct home link inside each menu (the header logo is untouched).
   for(const a of m.querySelectorAll('a[href]')){
    let url;try{url=new URL(a.getAttribute('href'),location.href)}catch{continue}
-   if(url.origin===location.origin&&['/','/index.html'].includes(url.pathname)&&!url.search&&!url.hash)a.remove();
+   if(url.origin===location.origin&&((['/','/index.html'].includes(url.pathname)&&!url.search&&!url.hash)||oldBlogPaths[url.pathname]||url.pathname==='/blog.html'))a.remove();
   }
   m.querySelectorAll('.country-menu-branch,.lab-country-branch').forEach(e=>e.remove());
   const home=link('ヨーロッパ留学ラボ TOP','/');home.className='lab-home-menu-link';
   if(location.pathname==='/'||location.pathname==='/index.html')home.setAttribute('aria-current','page');
-  m.prepend(home,countryBranch());
+  const blog=link('現役留学生ブログ',blogURL(blogCountryFor(location.pathname)));blog.className='lab-blog-menu-link';
+  m.prepend(home,countryBranch(),blog);
  }
 }
 function lineLinks(root=document){
  for(const a of root.querySelectorAll('a[href]')){
   let url;try{url=new URL(a.getAttribute('href'),location.href)}catch{continue}
-  if(url.origin!==location.origin||!url.pathname.endsWith('/arrival-support.html'))continue;
+  if(url.origin!==location.origin)continue;
+  if(oldBlogPaths[url.pathname]){a.href=blogURL(oldBlogPaths[url.pathname]);continue}
+  if(!url.pathname.endsWith('/arrival-support.html'))continue;
   const country=countryFor(url.pathname),id=url.searchParams.get('student');
   // The Hungarian no-student arrival page is also the airport pickup service.
   if(country==='hu'&&!id&&!/LINE|ライン/i.test(a.textContent)&&!a.classList.contains('lineConsultBtn'))continue;

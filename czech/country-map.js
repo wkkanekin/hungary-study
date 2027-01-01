@@ -44,7 +44,7 @@ async function init(){
  for(const [label,lat,lon] of labels)L.marker([lat,lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"cz-country-label"+(label==="チェコ"?" current":""),html:label,iconSize:[92,20],iconAnchor:[46,10]})}).addTo(map);
  for(const city of cities){const people=members(city),pin=node("div","","cz-pin");pin.textContent=people.length?String(people.length):"";
  const wrap=node("div");wrap.append(pin);const label=node("span",city.name,"cz-label");wrap.append(label);
- const marker=L.marker([city.lat,city.lon],{title:city.name+"（"+people.length+"名）",alt:city.name,icon:L.divIcon({className:"cz-city-marker"+(people.length?" has-students":""),html:wrap.innerHTML,iconSize:[32,42],iconAnchor:[16,15]}),zIndexOffset:people.length?1000:0}).addTo(map);
+ const marker=L.marker([city.lat,city.lon],{title:city.name+"（"+people.length+"名）",alt:city.name,icon:L.divIcon({className:"cz-city-marker "+city.id+(people.length?" has-students":""),html:wrap.innerHTML,iconSize:[32,42],iconAnchor:[16,15]}),zIndexOffset:people.length?1000:0}).addTo(map);
  const popup=node("div");popup.append(node("strong",city.name+"（"+city.local+"） · "+people.length+"名"));
  for(const a of people){const p=node("p"),link=node("a",a.querySelector(".studentName").textContent+" ›");link.href="/czech/#"+a.id;p.append(node("span",a.querySelector(".profileUniversity").childNodes[0].textContent),document.createElement("br"),link);popup.append(p)}
  if(!people.length)popup.append(node("p","現在、掲載中の現役生はいません。"));

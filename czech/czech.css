@@ -1,7 +1,7 @@
 /* Czech Study Lab — existing country-lab styles, locally scoped. */
 body.czech-lab{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#182d43;background:#f4f7fb;font-size:16px;line-height:1.75}
 body.czech-lab .container{width:min(1160px,calc(100% - 48px))!important;max-width:1160px!important;margin:auto!important;padding:0!important}
-body.czech-lab .lab-portal-header,body.czech-lab #top.lab-portal-hero{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+body.czech-lab .lab-portal-header,body.czech-lab #top.lab-portal-hero{width:100%!important;max-width:none!important;margin-inline:0!important;border-radius:0!important;border:0!important;box-shadow:none!important}
 body.czech-lab .lab-portal-header{padding-inline:max(24px,calc((100vw - 1160px)/2))!important}
 body.czech-lab .lab-portal-hero{min-height:550px!important;background:#15345a!important}
 body.czech-lab .lab-hero-photo{display:block!important}
@@ -54,3 +54,14 @@ body.czech-lab .mapCard{background:#fff;border:1px solid #dce4eb;border-radius:1
 @media(max-width:1000px){body.czech-lab .lab-portal-header .lab-portal-links{display:none}#students .memberGrid,#recent-students .recentStudentGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:760px){body.czech-lab .container{width:calc(100% - 28px)!important}body.czech-lab .lab-portal-header{padding-inline:14px!important}body.czech-lab .lab-portal-hero{min-height:0!important}body.czech-lab .lab-hero-photo{position:relative!important;height:245px!important;order:-1;z-index:0}body.czech-lab .lab-hero-city{background-position:center center!important}body.czech-lab .lab-portal-hero:before{display:none!important}body.czech-lab .lab-hero-content{width:calc(100% - 28px);padding:22px 0!important}body.czech-lab .lab-hero-service-title,body.czech-lab .lab-hero-lead{max-width:100%!important}body.czech-lab .lab-country-consult{position:relative;right:auto;bottom:auto;align-self:center;margin:0 auto 22px;max-width:90%;min-height:48px;font-size:18px}body.czech-lab .mapLayout,body.czech-lab .europe-pricing,body.czech-lab .unified-consult-flow{grid-template-columns:1fr}#czechMap{height:360px!important}}
 @media(max-width:600px){#students .memberGrid,#recent-students .recentStudentGrid{grid-template-columns:1fr!important}}
+
+body.czech-lab{overflow-x:clip}
+body.czech-lab .lab-portal-header,.czech-lab .lab-portal-menu summary{box-shadow:none!important}
+body.czech-lab .lab-portal-menu summary{border:0!important;background:transparent!important}
+body.czech-lab .lab-modal-card>.pickup-preview-bio,body.czech-lab .lab-modal-card>.consultStatus{display:none!important}
+.cz-city-marker:not(.has-students) .cz-pin{width:21px;height:21px;margin:3px 0 0 3px}
+.cz-city-marker.hradec-kralove .cz-label{position:absolute;top:-15px;left:12px}
+.cz-city-marker.pardubice .cz-label{position:absolute;top:27px;left:0}
+.cz-city-marker.usti-nad-labem .cz-label{position:absolute;top:27px;right:0;text-align:right}
+.cz-city-marker.liberec .cz-label{position:absolute;top:-15px;left:0}
+@media(max-width:760px){.cz-city-marker:not(.has-students) .cz-label{font-size:10px}.cz-city-marker:not(.has-students) .cz-pin{width:18px;height:18px;margin:5px 0 0 5px}.cz-city-marker.hradec-kralove .cz-label,.cz-city-marker.usti-nad-labem .cz-label,.cz-city-marker.liberec .cz-label{display:none}}

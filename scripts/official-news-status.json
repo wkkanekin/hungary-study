@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31",
-  "sourcesSuccessful": 5,
+  "checkedAt": "2027-01-01",
+  "sourcesSuccessful": 4,
   "sourcesTotal": 10,
   "publishedItems": 5,
   "errors": [
@@ -8,7 +8,8 @@
     "Study in Hungary（Tempus）: URLError: <urlopen error timed out>",
     "Tempus Public Foundation: URLError: <urlopen error timed out>",
     "在ハンガリー日本国大使館: HTTPError: HTTP Error 403: Forbidden",
-    "Tempus Public Foundation: URLError: <urlopen error timed out>"
+    "Tempus Public Foundation: URLError: <urlopen error timed out>",
+    "JASSO（海外留学情報サイト）: ValueError: News selector matched no entries"
   ],
   "dryRun": false
 }

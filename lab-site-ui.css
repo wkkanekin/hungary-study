@@ -70,3 +70,8 @@ body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-home-menu-l
 /* The unified blog is also reachable from every shared menu. */
 body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-blog-menu-link{box-sizing:border-box;display:block!important;grid-column:1/-1;width:100%;padding:10px 14px!important;border-bottom:1px solid var(--lab-line);color:var(--lab-navy)!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important;white-space:normal!important}
 body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-blog-menu-link:hover{background:#f3f7fa}
+
+/* Readable light badges and breadcrumb links on article and blog pages. */
+body.lab-subpage :is(.articleHero,.columnHero,.columnListHero,.pageHero) :is(.chip,.relatedChip,.columnCategory){background:#fff!important;color:#15345a!important;border:1px solid #dce4eb!important}
+body .topBar.card :is(a,.topLink){color:#15345a!important;background:#fff!important}
+body .blog-hero a{color:#15345a!important;background:#fff!important;display:inline-block;padding:4px 10px;border-radius:5px;font-size:13px}

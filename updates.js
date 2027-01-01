@@ -76,7 +76,8 @@
         const type = group.customType && TYPES.has(raw.type) ? raw.type : group.type;
         const date = new Date(time + JST).toISOString().slice(0, 10);
         const image = typeof raw.image === 'string' && (group.regional ? /^images\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i : /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp|svg)$/i).test(raw.image) ? new URL(raw.image,groupBase).pathname : '';
-        items.push({ title, type, time, date, isUpdate, ...link, image, country:group.country||'',
+        const deadlineText = typeof raw.deadlineText === 'string' && raw.deadlineText.trim() && title.includes(raw.deadlineText) ? raw.deadlineText : '';
+        items.push({ title, type, time, date, isUpdate, ...link, image, deadlineText, country:group.country||'',
           isPinned: group.customType === true && now < parseDate(raw.pinnedUntil),
           isNew: dayKey(now) - dayKey(time) >= 0 && dayKey(now) - dayKey(time) < 7 });
       }
@@ -129,7 +130,14 @@
         type.className = 'updatesType'; type.textContent = item.country ? item.country+'・'+item.type : item.type;
         const title = document.createElement('span');
         title.className = 'updatesTitle';
-        title.textContent = ['ガイド', 'コラム', 'YouTube'].includes(item.type) ? `「${item.title}」を${item.isUpdate ? '更新' : '公開'}しました` : item.title;
+        const displayTitle = ['ガイド', 'コラム', 'YouTube'].includes(item.type) ? `「${item.title}」を${item.isUpdate ? '更新' : '公開'}しました` : item.title;
+        if (item.deadlineText && displayTitle.includes(item.deadlineText)) {
+          const at = displayTitle.indexOf(item.deadlineText);
+          const deadline = document.createElement('strong');
+          deadline.className = 'updatesDeadline';
+          deadline.textContent = item.deadlineText;
+          title.append(document.createTextNode(displayTitle.slice(0, at)), deadline, document.createTextNode(displayTitle.slice(at + item.deadlineText.length)));
+        } else { title.textContent = displayTitle; }
         if (item.external) {
           const external = document.createElement('span');
           external.className = 'updatesExternal'; external.textContent = '↗';

@@ -7,7 +7,8 @@
     "enabled": true,
     "pinnedUntil": "2027-02-01T22:00:00+09:00",
     "source": "Tempus Public Foundation／JASSO（2026年12月28日更新）",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-01",
+    "deadlineText": "2月1日22時（日本時間）"
   },
   {
     "title": "フランス政府奨学金（France Excellence Eiffel 2027）：修士課程の大学推薦提出期限は1月6日（学生の学内応募締切は大学ごとに異なります）。",
@@ -17,6 +18,16 @@
     "enabled": true,
     "pinnedUntil": "2027-01-07T00:00:00+01:00",
     "source": "Campus France",
+    "checkedAt": "2027-01-01",
+    "deadlineText": "1月6日"
+  },
+  {
+    "title": "今後の政府奨学金募集スケジュール（目安）：ルーマニア1～3月頃／イタリア3～6月頃／ポーランド3～5月頃。公式募集開始を確認次第、新着情報でご案内します。",
+    "type": "お知らせ",
+    "date": "2027-01-01",
+    "url": "/scholarship-schedule-2027.html",
+    "enabled": true,
+    "pinnedUntil": "2027-07-01",
     "checkedAt": "2027-01-01"
   },
   {

@@ -13,7 +13,7 @@
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   });
   document.querySelectorAll('[data-booking-status]').forEach(p => {
-    p.textContent = booking(p.dataset.bookingStatus) ? 'Zoomの予約はCalendlyで行います。日時・決済条件をご確認ください。' : 'Zoom予約受付は準備中です。ボタンから相談内容・料金を確認できます。';
+    p.textContent = booking(p.dataset.bookingStatus) ? '' : 'Zoom予約受付は準備中です。ボタンから相談内容・料金を確認できます。';
   });
   document.querySelectorAll('[data-service-availability]').forEach(p => {
     const available = students.some(s => booking(s.id)) || https(config.lineApplicationUrl) || config.lineApplicationEmail;

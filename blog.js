@@ -13,7 +13,7 @@ function unique(items){return [...new Set(items.filter(Boolean))].sort((a,b)=>a.
 function card(p){
  const article=el('article','blog-card'),cover=el('a','blog-cover');cover.href=p.url;cover.setAttribute('aria-label',p.title);const image=el('img');image.src=p.image;image.alt='';image.loading='lazy';image.addEventListener('error',()=>image.replaceWith(el('span','',p.title)),{once:true});cover.append(image);
  const body=el('div','blog-body'),head=el('h2'),title=el('a','',p.title);title.href=p.url;head.append(title);
- const meta=el('div','blog-meta'),by=el('button','','執筆：'+p.author);by.type='button';by.addEventListener('click',()=>{author=p.author;tag='';render(true)});meta.append(by);const date=el('time','',p.date);date.dateTime=p.date;meta.append(date);if(p.university)meta.append(el('span','blog-university',p.university));
+ const meta=el('div','blog-meta'),by=el('button','','執筆：'+p.author);by.type='button';by.addEventListener('click',()=>{author=p.author;tag='';render(true)});meta.append(by);if(p.date){const date=el('time','',(p.dateLabel?p.dateLabel+'：':'')+p.date);date.dateTime=p.date;meta.append(date);}if(p.university)meta.append(el('span','blog-university',p.university));
  const tags=el('div','blog-tags');for(const t of p.tags||[]){const b=el('button','blog-tag','#'+t);b.type='button';b.setAttribute('aria-pressed',String(t===tag));b.addEventListener('click',()=>{tag=tag===t?'':t;render(true)});tags.append(b)}
  const read=el('a','blog-read','記事を読む →');read.href=p.url;body.append(countryBadge(p.country),head,meta,el('p','blog-summary',p.summary),tags,read);article.append(cover,body);return article;
 }

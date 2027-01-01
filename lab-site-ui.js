@@ -25,7 +25,7 @@ function menu(){
   m.querySelectorAll('.country-menu-branch,.lab-country-branch').forEach(e=>e.remove());
   const home=link('ヨーロッパ留学ラボ TOP','/');home.className='lab-home-menu-link';
   if(location.pathname==='/'||location.pathname==='/index.html')home.setAttribute('aria-current','page');
-  const blog=link('現役留学生ブログ',blogURL(blogCountryFor(location.pathname)));blog.className='lab-blog-menu-link';
+  const blog=link('留学ブログ',blogURL(blogCountryFor(location.pathname)));blog.className='lab-blog-menu-link';
   m.prepend(home,countryBranch(),blog);
  }
 }
@@ -309,8 +309,11 @@ document.addEventListener('click',e=>{
  if(u.origin!==location.origin||!/^#(?:student-|zoom-)/.test(u.hash)||!/^\/(?:hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)$/.test(u.pathname))return;
  e.preventDefault();e.stopImmediatePropagation();openLink(a,u);
 },true);
+// Only published guide pages receive this byline; original articles retain their authors.
+const publishedGuidePaths=new Set(["/guide-overseas-study-role-model.html","/guide-study-abroad-japan.html","/guide-stipendium-hungaricum-2027.html","/guide-hungary-living-cost.html","/guide-erasmus-mundus.html","/university-pecs.html","/university-szeged.html","/university-bme.html","/university-elte.html","/university-corvinus.html","/university-debrecen.html","/university-bueb.html","/guide-university-ranking.html","/guide-budapest-districts.html","/guide-hungary-university-cost.html","/guide-hungary-cost-compare.html","/guide-scholarship-odds.html","/guide-scholarship-nationality.html","/guide-scholarship-university.html","/guide-hungary-safety.html","/stipendium-hungaricum-requirements.html","/guide-juminhyo-insurance.html","/guide-japan-vs-hungary-university-exam.html","/guide-hungary-d-visa.html","/guide-elte-bme-concentration.html","/guide-hungary-packing-list-personal.html","/guide-hungary-food-prices.html","/guide-student-debt-overseas-scholarship.html","/guide-hungary-living.html","/guide-hungary-friendship-debrecen.html","/germany/guide-bayreuth.html","/germany/guide-tum.html","/germany/guide-heidelberg.html","/germany/guide-tuhh.html","/germany/guide-iu.html","/germany/guide-osnabrueck.html","/germany/guide-bonn.html","/germany/guide-dhbw.html","/germany/guide-lmu.html","/germany/guide-fu-berlin.html","/germany/guide-rwth.html"]);
+function guideByline(){if(!publishedGuidePaths.has(path))return;const h=document.querySelector('main h1, article h1, .container h1, h1');if(!h||document.querySelector('.lab-guide-byline'))return;const by=node('p','lab-guide-byline','執筆：');by.append(link('カネコ','/blog.html?country='+countryFor(path)+'&author='+encodeURIComponent('カネコ')));by.style.cssText='font-size:16px;margin:12px 0;font-weight:700';h.after(by);}
 function update(){
- menu();lineLinks();
+ menu();lineLinks();guideByline();
  const body=document.body;
  // Country landing pages keep their existing photo-based hero.
  if(!/^\/(?:index\.html|hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)?$/.test(path))body.classList.add('lab-subpage');

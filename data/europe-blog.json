@@ -8,6 +8,7 @@
     "image": "/images/columns/kaneko-venture-cup-chiba-hero.jpg",
     "summary": "地元・千葉での受賞と、ハンガリー留学ラボを始めたきっかけ。大学院に通いながら活動を続けるカネコが振り返ります。",
     "tags": [
+      "コラム",
       "起業",
       "海外進学",
       "一時帰国"
@@ -23,6 +24,7 @@
     "image": "/images/columns/okada-20-airport-smartphone-04.jpg",
     "summary": "デブレツェン大学のユウゴが、渡航初日のeSIM、OneのプリペイドSIM、日本の電話番号保管と一時帰国時の通信を体験から紹介します。",
     "tags": [
+      "コラム",
       "スマホ",
       "SIM",
       "デブレツェン"
@@ -38,6 +40,7 @@
     "image": "/images/columns/okada-19-lecture-hall-01.jpg",
     "summary": "デブレツェン大学CS専攻のユウゴが、講義と演習、出席ルール、TAへの質問、教科書を買わずに学んだ体験を紹介します。",
     "tags": [
+      "コラム",
       "授業",
       "デブレツェン",
       "コンピュータ科学"
@@ -53,6 +56,7 @@
     "image": "/images/columns/okada-18-night-plaza-01.jpg",
     "summary": "デブレツェン大学の現役生ユウゴが、夜道で感じたこと、自転車盗難の体験、留学生活で実践する防犯対策を紹介します。",
     "tags": [
+      "コラム",
       "治安",
       "デブレツェン",
       "留学生活"
@@ -68,6 +72,7 @@
     "image": "/images/columns/okada-17-debrecen-tram-city-02.jpg",
     "summary": "デブレツェン大学のユウゴが、自転車・トラム・バスの使い分け、学生向けハンガリーパス、中古自転車の購入について紹介します。",
     "tags": [
+      "コラム",
       "交通",
       "デブレツェン",
       "留学生活"
@@ -83,6 +88,7 @@
     "image": "/images/columns/okada-16-study-desk-01.jpg",
     "summary": "ハンガリー留学で変わった価値観と、変わらなかった生活習慣。デブレツェン大学のユウゴが、自己管理、日本への思い、自分の軸について本音で語ります。",
     "tags": [
+      "コラム",
       "留学生活",
       "価値観",
       "デブレツェン",
@@ -99,6 +105,7 @@
     "image": "/germany/images/column-kaneko-study-for-everyone-budapest.webp",
     "summary": "ドイツ留学を目指した実体験から、現役生と志願者をつなぐ留学ラボの理念を語ります。",
     "tags": [
+      "コラム",
       "留学ラボの理念",
       "挑戦",
       "留学準備"
@@ -114,6 +121,7 @@
     "image": "/germany/images/column-megumi-campus.jpg",
     "summary": "出願とGPA、入学時期、ビザ、アルバイト、治安。オスナブリュック大学で学ぶ山田恵が、よく聞かれる5つの質問に経験を交えて答えます。",
     "tags": [
+      "コラム",
       "出願",
       "ビザ",
       "現地生活"
@@ -129,6 +137,7 @@
     "image": "/images/columns/yugo-second-semester-daily-programming.JPG",
     "summary": "デブレツェン大学CS専攻の現役生が、日々の課題提出の実態、未経験からのプログラミング学習、友人やGoogle Geminiの活用法を紹介します。",
     "tags": [
+      "コラム",
       "コンピュータ科学",
       "プログラミング",
       "大学生活",
@@ -145,6 +154,7 @@
     "image": "/images/columns/yugo-apartment-hero.jpg",
     "summary": "デブレツェン大学CS専攻のユウゴが、渡航前のアパート契約、譲れない部屋の条件、家賃の送金、安さだけで選んだ失敗談を実体験から紹介します。",
     "tags": [
+      "コラム",
       "家探し",
       "住まい",
       "デブレツェン",
@@ -161,6 +171,7 @@
     "image": "/images/columns/kaneko-japan-return-hero.jpg",
     "summary": "35歳・修士2年のカネコが、一時帰国中のビジコン挑戦、イベントの裏方、英語学習と、ハンガリーに戻る前の正直な気持ちを振り返ります。",
     "tags": [
+      "コラム",
       "一時帰国",
       "社会人留学",
       "観光経営学",
@@ -177,6 +188,7 @@
     "image": "/images/columns/yugo-holidays-hero.jpg",
     "summary": "デブレツェン大学CS専攻のユウゴが、夏休み・冬休みの長さ、試験日程との関係、日本への一時帰国や航空券の費用について実体験を紹介します。",
     "tags": [
+      "コラム",
       "大学生活",
       "長期休み",
       "一時帰国",
@@ -193,6 +205,7 @@
     "image": "/images/columns/yugo-food-life-hero.jpg",
     "summary": "デブレツェン大学CS専攻のユウゴが、1ヶ月の食費、自炊メニュー、Coop・Sparの使い分け、日本食が恋しい時の工夫を紹介します。",
     "tags": [
+      "コラム",
       "食生活",
       "自炊",
       "デブレツェン",
@@ -209,6 +222,7 @@
     "image": "/images/columns/yugo-packing-hero.jpg",
     "summary": "デブレツェン大学CS専攻のユウゴが、日本から持参して良かった食品・タンブラー・ガジェット、現地調達できたもの、重量管理などパッキングのコツを紹介します。",
     "tags": [
+      "コラム",
       "持ち物",
       "渡航準備",
       "デブレツェン",
@@ -225,6 +239,7 @@
     "image": "/images/columns/yugo-exam-period-hero.jpg",
     "summary": "デブレツェン大学CS専攻の現役生が、ハンガリーの大学のテスト期間、Final Exam、口頭試問、再試験制度、試験勉強のリアルを紹介します。",
     "tags": [
+      "コラム",
       "テスト",
       "試験期間",
       "デブレツェン",
@@ -241,6 +256,7 @@
     "image": "/images/columns/yugo-friendship-hero.png",
     "summary": "デブレツェン大学CS専攻の現役生が、多国籍な同級生、日本人コミュニティ、最初の友達ができたきっかけ、英語への不安と文化の違いを紹介します。",
     "tags": [
+      "コラム",
       "友達作り",
       "デブレツェン",
       "コンピュータ科学",
@@ -257,6 +273,7 @@
     "image": "/images/columns/rental-trouble-broken-door.jpg",
     "summary": "ハンガリー留学中、個人大家との賃貸トラブルで突然部屋の鍵を変えられ、デポジットや荷物も戻らなくなった実体験。消費者保護への相談や、個人契約で学んだ注意点を紹介します。",
     "tags": [
+      "コラム",
       "ブダペスト",
       "賃貸トラブル",
       "住まい"
@@ -266,11 +283,13 @@
   {
     "country": "hu",
     "title": "海外留学を考えるきっかけ1位は「身近な人の話」――海外進学にロールモデルが必要な理由",
-    "author": "ハンガリー留学ラボ",
+    "author": "カネコ",
     "date": "2026-08-10",
     "image": "/images/guides/guide-overseas-study-role-model-hero.png",
     "summary": "日本の若者の留学意欲、海外進学者数、費用や就職への不安をデータで整理し、海外進学を現実的な選択肢に変える「身近なロールモデル」との接点について考えます。",
     "tags": [
+      "ガイド",
+      "コラム",
       "海外進学",
       "留学準備",
       "ロールモデル"
@@ -286,6 +305,7 @@
     "image": "/images/columns/kaneko-career-change.jpg",
     "summary": "製薬会社、軽井沢のホテル、英語塾での経験を経て、34歳で観光学を学ぶことにした経緯を紹介します。",
     "tags": [
+      "コラム",
       "社会人留学",
       "観光学",
       "ホスピタリティ",
@@ -302,6 +322,7 @@
     "image": "/images/columns/kaneko-bueb-hero.jpg",
     "summary": "イギリスやドイツも検討する中で、費用、スティペンディウム・ハンガリカム、BUEBの教育内容、ヨーロッパで学べる環境からハンガリーを選んだ理由を紹介します。",
     "tags": [
+      "コラム",
       "BUEB",
       "大学院",
       "奨学金",
@@ -318,6 +339,7 @@
     "image": "/images/columns/yugo-second-semester-daily.JPG",
     "summary": "Computer Science1年後期の時間割や授業内容、昼食、体育、週末の過ごし方まで、デブレツェン大学でのリアルな1週間を紹介します。",
     "tags": [
+      "コラム",
       "大学生活",
       "デブレツェン",
       "コンピュータ科学",
@@ -334,6 +356,7 @@
     "image": "/images/columns/yugo-career.jpg",
     "summary": "ハンガリーの大学卒業後の就職活動、キャリアフォーラム、オンライン就活、デブレツェン大学CS卒業生の進路について紹介します。",
     "tags": [
+      "コラム",
       "就職活動",
       "キャリア",
       "デブレツェン",
@@ -350,6 +373,7 @@
     "image": "/images/columns/yugo-money.jpg",
     "summary": "ハンガリーでの現金・カード決済、Wise、海外送金、学費の支払い、ヨーロッパ旅行中の決済について紹介します。",
     "tags": [
+      "コラム",
       "お金",
       "Wise",
       "海外送金",
@@ -366,6 +390,7 @@
     "image": "/images/columns/yugo-humanities-cs.jpg",
     "summary": "文系出身でもComputer Scienceへ進学できるのか。数学・物理・プログラミングの難易度を実体験をもとに紹介します。",
     "tags": [
+      "コラム",
       "コンピュータ科学",
       "文系",
       "デブレツェン",
@@ -382,6 +407,7 @@
     "image": "/images/columns/yugo-pre-departure-cost.jpg",
     "summary": "留学前に必要だった健康診断、家賃、残高証明、航空券など、実際にかかった費用を体験ベースで紹介します。",
     "tags": [
+      "コラム",
       "留学費用",
       "デブレツェン",
       "渡航準備",
@@ -398,6 +424,7 @@
     "image": "/images/columns/yugo-debrecen-daily-hero.jpg",
     "summary": "Computer Science1年前期の時間割や授業内容、図書館での勉強、三連休の過ごし方まで、デブレツェン大学でのリアルな1週間を紹介します。",
     "tags": [
+      "コラム",
       "大学生活",
       "デブレツェン",
       "コンピュータ科学",
@@ -414,6 +441,7 @@
     "image": "/images/columns/room-search-hero.jpg",
     "summary": "BUEB入学後、大学に寮がないことを知り、約1か月間ホステル生活を送りながら部屋探しをした実体験。FacebookやIngatlanでの探し方や、留学前に知っておきたい注意点を紹介します。",
     "tags": [
+      "コラム",
       "ブダペスト",
       "物件探し",
       "住まい"
@@ -429,6 +457,7 @@
     "image": "/images/columns/yugo-homesick.jpg",
     "summary": "ハンガリー留学中に感じたホームシックの実体験と、時間経過・日々の過ごし方・思い出の品などを通じた乗り越え方を紹介します。",
     "tags": [
+      "コラム",
       "ホームシック",
       "留学生活",
       "メンタル",
@@ -445,6 +474,7 @@
     "image": "/images/columns/yugo-second-semester.JPG",
     "summary": "留学生活2学期でモチベーションが下がってしまった実体験と、その乗り越え方について紹介します。",
     "tags": [
+      "コラム",
       "大学生活",
       "モチベーション",
       "デブレツェン",
@@ -461,6 +491,7 @@
     "image": "/images/columns/yugo-english.jpg",
     "summary": "IELTS5.5でハンガリーへ進学したユウゴが、大学・友達・日常生活で実際にどれくらい英語を使うのかを体験ベースで紹介します。",
     "tags": [
+      "コラム",
       "英語",
       "IELTS",
       "デブレツェン",
@@ -477,6 +508,7 @@
     "image": "/images/columns/yugo-scholarship.JPG",
     "summary": "University of Debrecen在学中にスティペンディウム・ハンガリカムを獲得した体験談。",
     "tags": [
+      "コラム",
       "奨学金",
       "デブレツェン",
       "コンピュータ科学"
@@ -486,15 +518,601 @@
   {
     "country": "hu",
     "title": "日本人の海外留学はなぜ増えない？",
-    "author": "ハンガリー留学ラボ",
+    "author": "カネコ",
     "date": "2026-03-16",
     "image": "/images/guides/study-abroad-japan.jpg",
     "summary": "日本人の海外留学の現状、費用の壁、政策、奨学金の全体像を整理し、ハンガリー留学という選択肢につなげて解説します。",
     "tags": [
+      "ガイド",
+      "コラム",
       "海外進学",
       "留学費用",
       "奨学金"
     ],
     "url": "/guide-study-abroad-japan.html"
+  },
+  {
+    "country": "hu",
+    "title": "2027年度ハンガリー政府奨学金の募集が始まりました",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-12-16",
+    "image": "/images/scholarship-university/mate-campus.webp",
+    "summary": "Stipendium Hungaricumの申請締切が2027年2月1日（月）日本時間22時まで延長されました。募集要項と申請先をまとめました。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-stipendium-hungaricum-2027.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学の生活費｜大学公式データで6都市を比較",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-25",
+    "image": "/images/universities/corvinus-guide-2.jpg",
+    "summary": "ハンガリー留学には毎月いくら必要？ブダペストやデブレツェンなど6都市の住居費と、大学が公表する生活費を日本円で分かりやすく紹介します。",
+    "tags": [
+      "ガイド",
+      "費用"
+    ],
+    "url": "/guide-hungary-living-cost.html"
+  },
+  {
+    "country": "hu",
+    "title": "Erasmus Mundus奨学金｜日本人の応募条件・倍率・2027年募集",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-17",
+    "image": "/images/erasmus-mundus/ppke-campus.webp",
+    "summary": "共同修士の月額給付、選考実績、日本からの採用統計、SHとの併用と参加課程を公式資料で確認。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-erasmus-mundus.html"
+  },
+  {
+    "country": "hu",
+    "title": "University of Pécs（ペーチ大学）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/pecs-guide-20261005.jpg",
+    "summary": "ペーチ大学の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-pecs.html"
+  },
+  {
+    "country": "hu",
+    "title": "University of Szeged（セゲド大学）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/szeged-guide-20261005.jpg",
+    "summary": "セゲド大学の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-szeged.html"
+  },
+  {
+    "country": "hu",
+    "title": "Budapest University of Technology and Economics（BME）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/bme-guide-20261005.jpg",
+    "summary": "ブダペスト工科経済大学（BME）の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-bme.html"
+  },
+  {
+    "country": "hu",
+    "title": "Eötvös Loránd University（ELTE）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/elte-guide-20261005.jpg",
+    "summary": "エトヴェシュ・ロラーンド大学（ELTE）の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-elte.html"
+  },
+  {
+    "country": "hu",
+    "title": "Corvinus University of Budapest（コルヴィヌス大学）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/corvinus-guide-20261005.jpg",
+    "summary": "ブダペスト・コルヴィヌス大学の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-corvinus.html"
+  },
+  {
+    "country": "hu",
+    "title": "University of Debrecen（デブレツェン大学）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/debrecen-guide-2025.jpg",
+    "summary": "デブレツェン大学の英語課程、学費、出願、寮と学生生活、QS・THEランキングを大学公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-debrecen.html"
+  },
+  {
+    "country": "hu",
+    "title": "Budapest University of Economics and Business（BUEB）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-05",
+    "image": "/images/guides/bueb-guide-20261005.jpg",
+    "summary": "ブダペスト経済商科大学（BUEB）の英語学位課程、学費、出願、学生生活とQS・THEランキングを、公式資料の写真とともに紹介します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/university-bueb.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー大学ランキング",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-03-19",
+    "image": "/images/guides/university-ranking.jpg",
+    "summary": "大学を探すときの参考として、ランキングや大学比較の見方を整理します。",
+    "tags": [
+      "ガイド",
+      "大学"
+    ],
+    "url": "/guide-university-ranking.html"
+  },
+  {
+    "country": "hu",
+    "title": "ブダペスト23区とは？留学生向けにエリア別でわかりやすく解説",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-12",
+    "image": "/images/guides/budapest-districts.jpg",
+    "summary": "ブダペストの23区を、ブダ側・ペスト側・観光エリア・留学生向けエリアに分けて整理。どこに住むべきか一発でわかるように解説します。",
+    "tags": [
+      "ガイド",
+      "生活情報"
+    ],
+    "url": "/guide-budapest-districts.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー大学の学費まとめ｜主要6大学×プログラム別",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-06",
+    "image": "/images/guides/hungary-university-cost-detail.jpg",
+    "summary": "Corvinus・ELTE・BME・Debrecen・Szeged・Pécsの学費をプログラム単位で整理。大学選びに必要な費用感を比較しやすくまとめました。",
+    "tags": [
+      "ガイド",
+      "費用"
+    ],
+    "url": "/guide-hungary-university-cost.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー vs 日本｜主要都市の物価比較",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-12",
+    "image": "/images/guides/hungary-cost-compare.jpg",
+    "summary": "ブダペスト・ペーチ・デブレツェン・セゲドと東京・大阪の生活費・家賃・外食の価格指数を比較。取得日と指数の読み方も確認できます。",
+    "tags": [
+      "ガイド",
+      "費用"
+    ],
+    "url": "/guide-hungary-cost-compare.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー奨学金の倍率は約18倍？",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-12",
+    "image": "/images/guides/scholarship-odds.jpg",
+    "summary": "倍率18倍と言われる理由と実際の難易度を解説します。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-scholarship-odds.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー奨学金はどの国が多い？",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-12",
+    "image": "/images/guides/scholarship-nationality.jpg",
+    "summary": "国籍データから競争環境をわかりやすく解説。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-scholarship-nationality.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー奨学金はどの大学に多い？",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-12",
+    "image": "/images/guides/scholarship-university.jpg",
+    "summary": "受け入れ大学ランキングから、奨学生がどこに集中しているのかを解説します。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-scholarship-university.html"
+  },
+  {
+    "country": "hu",
+    "title": "日本と比べてハンガリーは安全？治安をデータで比較",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-13",
+    "image": "/images/guides/hungary-safety.jpg",
+    "summary": "Global Peace IndexとNumbeoをもとに、日本とハンガリーの治安を比較し、留学前に知っておきたい安全性をわかりやすく整理します。",
+    "tags": [
+      "ガイド",
+      "生活情報"
+    ],
+    "url": "/guide-hungary-safety.html"
+  },
+  {
+    "country": "hu",
+    "title": "スティペンディウム・ハンガリカムは厳しい？継続条件と落ちる理由",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-04-27",
+    "image": "/images/guides/stipendium-requirements.jpg",
+    "summary": "ハンガリー奨学金の継続条件を高校生でもわかるように解説。必要な単位数や落ちる理由、実際の難易度まで整理します。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/stipendium-hungaricum-requirements.html"
+  },
+  {
+    "country": "hu",
+    "title": "海外大学進学前に確認したい住民票・健康保険・国民年金の手続きまとめ",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-06-10",
+    "image": "/images/guides/juminhyo-insurance.jpg",
+    "summary": "海外大学進学時の住民票、健康保険、国民健康保険、国民年金、マイナンバーカードの手続きを高校生や保護者向けにわかりやすく解説します。",
+    "tags": [
+      "ガイド",
+      "生活情報"
+    ],
+    "url": "/guide-juminhyo-insurance.html"
+  },
+  {
+    "country": "hu",
+    "title": "日本の大学受験が苦手でも海外大学という選択肢がある",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-06-27",
+    "image": "/images/guides/japan-vs-hungary-university-exam.jpg",
+    "summary": "日本とハンガリーの大学入試を比較。必要な試験科目や英語力、面接、モチベーションレター、返済不要の奨学金まで現役大学院生がわかりやすく解説します。",
+    "tags": [
+      "ガイド",
+      "出願準備"
+    ],
+    "url": "/guide-japan-vs-hungary-university-exam.html"
+  },
+  {
+    "country": "hu",
+    "title": "Dビザとは？ハンガリー留学前に知っておきたいビザ・滞在許可を解説",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-07-04",
+    "image": "/images/guides/guide-hungary-d-visa-hero.jpg",
+    "summary": "ハンガリー留学に必要なDビザとは何か、日本人は取得する必要があるのか、滞在許可証との違い、実際の申請体験をわかりやすく解説します。",
+    "tags": [
+      "ガイド",
+      "出願準備"
+    ],
+    "url": "/guide-hungary-d-visa.html"
+  },
+  {
+    "country": "hu",
+    "title": "【考察】ELTE・BMEへの集中で、日本人同士が共倒れしている？",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-07-12",
+    "image": "/images/guides/guide-elte-bme-concentration.jpg",
+    "summary": "Stipendium Hungaricumでは応募先は2校まで。ELTEやBMEへの応募集中が日本人同士の競争を激しくしている可能性や、大学選びの考え方について解説します。",
+    "tags": [
+      "ガイド",
+      "出願準備"
+    ],
+    "url": "/guide-elte-bme-concentration.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学で個人的に用意した方が良かったもの",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-08-27",
+    "image": "/images/guides/hungary-packing-list-personal.jpg",
+    "summary": "変換プラグ、PC、薬、南京錠、耳栓、自炊用品、重要書類など、実際のハンガリー留学生活で「日本から用意しておけばよかった」と感じた持ち物を体験談ベースでまとめます。",
+    "tags": [
+      "ガイド",
+      "体験談"
+    ],
+    "url": "/guide-hungary-packing-list-personal.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーの食品・日用品はいくら？4店154品の価格表",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-16",
+    "image": "/images/guides/hungary-food-prices.svg",
+    "summary": "Tesco・SPAR・Lidl・ALDIの食品と日用品154品を、商品写真・容量・フォリント価格・日本円の目安付きで確認できます。",
+    "tags": [
+      "ガイド",
+      "費用"
+    ],
+    "url": "/guide-hungary-food-prices.html"
+  },
+  {
+    "country": "hu",
+    "title": "日本の大学進学か、海外か。奨学金と卒業後の自由を考える",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-07-19",
+    "image": "/images/guides/guide-student-debt-hero.png",
+    "summary": "日本の貸与型奨学金の返済、金利上昇、長期ローンが卒業後の仕事や人生に与える影響を整理し、返済不要のハンガリー政府奨学金という選択肢を紹介します。",
+    "tags": [
+      "ガイド",
+      "奨学金"
+    ],
+    "url": "/guide-student-debt-overseas-scholarship.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学の生活準備｜住居・交通・気候・持ち物",
+    "author": "カネコ",
+    "university": "",
+    "date": "",
+    "image": "/images/apartment.jpg",
+    "summary": "住まい・移動・持ち物。ハンガリーでの生活に向けた住居探し、公共交通、気候や電源などの基本情報を紹介します。",
+    "tags": [
+      "ガイド",
+      "生活情報"
+    ],
+    "url": "/guide-hungary-living.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリー留学での友達作りと人間関係｜国籍バランスからリアルな付き合い方まで",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-09-30",
+    "image": "/images/columns/hungary-friendship-debrecen.png",
+    "summary": "デブレツェン大学CS専攻の現役生が、多国籍な同級生、日本人コミュニティ、最初の友達ができたきっかけ、英語への不安と文化の違いを紹介します。",
+    "tags": [
+      "ガイド",
+      "体験談"
+    ],
+    "url": "/guide-hungary-friendship-debrecen.html"
+  },
+  {
+    "country": "de",
+    "title": "バイロイト大学",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Campus-bayreuth-1.jpg",
+    "summary": "食品・栄養・健康を学ぶ英語修士課程の一例として、Global Food, Nutrition and Healthを確認します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-bayreuth.html"
+  },
+  {
+    "country": "de",
+    "title": "ミュンヘン工科大学（TUM）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Universit%C3%A4tsbibliothek_der_Technischen_Universit%C3%A4t_M%C3%BCnchen.jpg/1280px-Universit%C3%A4tsbibliothek_der_Technischen_Universit%C3%A4t_M%C3%BCnchen.jpg",
+    "summary": "非EU学生向けの授業料とキャンパス別生活費を、出願前に確認したい大学です。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-tum.html"
+  },
+  {
+    "country": "de",
+    "title": "ハイデルベルク大学",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "/germany/images/basic-old-university.jpg",
+    "summary": "授業料と学期納付金を分け、留学生向けの公式入学案内で準備を進めましょう。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-heidelberg.html"
+  },
+  {
+    "country": "de",
+    "title": "ハンブルク工科大学（TUHH）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Blick_%C3%BCber_den_TUHH_Campus.jpg/1280px-Blick_%C3%BCber_den_TUHH_Campus.jpg",
+    "summary": "Engineering Scienceなど、課程ごとの言語要件と履修内容を確認します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-tuhh.html"
+  },
+  {
+    "country": "de",
+    "title": "IU Internationale Hochschule",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/IU_Internationale_Hochschule_Cologne.jpg",
+    "summary": "デュアル、オンライン等の学習形態と契約条件を分けて検討する私立大学です。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-iu.html"
+  },
+  {
+    "country": "de",
+    "title": "オスナブリュック大学",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-11",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Schloss_Osnabr%C3%BCck_R%C3%BCckansicht_vom_Schlosspark._Universit%C3%A4t_Osnabr%C3%BCck._UOS._Foto_Clemens_Ratte-Polle._2015.08.30.DSC07575.JPG",
+    "summary": "修士課程は専攻との関連、言語、選考を課程単位で確認しましょう。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-osnabrueck.html"
+  },
+  {
+    "country": "de",
+    "title": "ボン大学",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/Universit%C3%A4t_Bonn.jpg",
+    "summary": "留学生向けの資金計画と出願案内から、正規留学の条件を確認します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-bonn.html"
+  },
+  {
+    "country": "de",
+    "title": "DHBW（バーデン＝ヴュルテンベルク州立デュアル大学）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/090321_DHBW_MA_Infotag2.JPG",
+    "summary": "企業等との契約と大学の入学資格を組み合わせて進学するデュアル課程です。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-dhbw.html"
+  },
+  {
+    "country": "de",
+    "title": "ミュンヘン大学（LMU）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hauptgeb%C3%A4ude_LMU_Eingangsfassade.jpg/1280px-Hauptgeb%C3%A4ude_LMU_Eingangsfassade.jpg",
+    "summary": "幅広い専攻と英語修士課程を持つ大学。出願先窓口と専攻の選考を分けて確認します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-lmu.html"
+  },
+  {
+    "country": "de",
+    "title": "ベルリン自由大学",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/FU-Campus_FU_WiWi-u-JurFak.jpg",
+    "summary": "外国の学位で修士へ出願する場合は、VPDの取得と大学への申請の両方を準備します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-fu-berlin.html"
+  },
+  {
+    "country": "de",
+    "title": "アーヘン工科大学（RWTH）",
+    "author": "カネコ",
+    "university": "",
+    "date": "2026-10-09",
+    "dateLabel": "確認日",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/RWTH_Aachen_Hauptgeb%C3%A4ude.jpg",
+    "summary": "通常の学位課程とInternational Academyの有料修士を区別して、費用と入学条件を確認します。",
+    "tags": [
+      "ガイド",
+      "大学",
+      "出願準備"
+    ],
+    "url": "/germany/guide-rwth.html"
+  },
+  {
+    "country": "hu",
+    "title": "ハンガリーのペーチってどんな町？日本人留学生が実際に暮らして感じた魅力と治安",
+    "author": "タマミ",
+    "university": "ペーチ大学",
+    "date": "2027-01-01",
+    "image": "/images/columns/tamami-pecs-2.webp",
+    "summary": "ペーチ大学の現役留学生タマミが、ハンガリー南部のペーチの街並み、治安、生活のしやすさを実体験から紹介します。",
+    "tags": [
+      "コラム",
+      "ペーチ",
+      "治安",
+      "留学生活"
+    ],
+    "url": "/column-tamami-pecs.html"
   }
 ]

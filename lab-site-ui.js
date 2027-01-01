@@ -9,6 +9,8 @@ const lineURL=(country,id)=>'/europe-line.html?'+new URLSearchParams({country,..
 const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 function link(text,href){const a=node('a','',text);a.href=href;return a}
 function countryBranch(){const d=node('details','country-menu-branch lab-country-branch'),s=node('summary','','各国の留学ラボ'),v=node('div','country-menu-children');countries.forEach(([id,name,url])=>v.append(link(name+(url?'留学ラボ':'の現役留学生'),url||'/students.html?country='+id)));v.append(link('全ての参加国を見る','/countries.html'));d.append(s,v);return d}
+function authorConsultation(){if(!/^\/column-yugo-/.test(location.pathname))return;for(const a of document.querySelectorAll('a[href*="calendly.com"]')){if(!/ユウゴに相談する/.test(a.textContent)||a.closest('.lab-author-actions'))continue;const wrap=node('div','lab-author-actions');const zoom=link('Zoom相談',a.href);zoom.target='_blank';zoom.rel='noopener';const line=link('LINE相談',lineURL('hu','okada'));for(const [el,brand] of [[zoom,'zoom'],[line,'line']]){const img=node('img');img.src='/images/brand/'+brand+'.svg';img.alt='';el.prepend(img)}wrap.append(zoom,line);a.replaceWith(wrap)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',authorConsultation);else authorConsultation();
 function menu(){
  const countryHome=['/hungary.html','/germany/','/germany/index.html','/italy/','/italy/index.html','/poland/','/poland/index.html'].includes(location.pathname);
  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='ご意見箱')a.remove()});

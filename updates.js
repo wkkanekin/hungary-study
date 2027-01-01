@@ -57,6 +57,12 @@
     } catch (_) { return null; }
   }
 
+  const countryFlags = [['ハンガリー','🇭🇺','hu',/ハンガリー|hungary|stipendium|budapest|ペーチ|デブレツェン/i],['ドイツ','🇩🇪','de',/ドイツ|germany/i],['イタリア','🇮🇹','it',/イタリア|italy/i],['ポーランド','🇵🇱','pl',/ポーランド|poland/i],['チェコ','🇨🇿','cz',/チェコ|czech/i],['オーストリア','🇦🇹','at',/オーストリア|austria/i],['ルーマニア','🇷🇴','ro',/ルーマニア|romania/i],['フランス','🇫🇷','fr',/フランス|france|eiffel/i],['スペイン','🇪🇸','es',/スペイン|spain/i]];
+  function relevantCountries(raw,group,title,link){
+    const explicit=[group.country,raw.country,...(Array.isArray(raw.countries)?raw.countries:[])].filter(Boolean);
+    const url=new URL(link.href);
+    return countryFlags.filter(([name,flag,code,pattern])=>explicit.includes(name)||explicit.includes(code)||pattern.test(title)||pattern.test(url.pathname)||url.searchParams.get('country')===code||((group.type==='コラム'||group.type==='ガイド')&&!group.regional&&!/erasmus/i.test(url.pathname)&&code==='hu')).map(([name,flag])=>({name,flag}));
+  }
   function buildItems(groups, now, base) {
     const items = [];
     for (const group of groups) {
@@ -78,7 +84,7 @@
         const image = typeof raw.image === 'string' && (group.regional ? /^images\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i : /^images\/students\/[a-z0-9_-]+\.(?:jpe?g|png|webp|svg)$/i).test(raw.image) ? new URL(raw.image,groupBase).pathname : '';
         const deadlineText = typeof raw.deadlineText === 'string' && raw.deadlineText.trim() && title.includes(raw.deadlineText) ? raw.deadlineText : '';
         const highlightTexts = Array.isArray(raw.highlightTexts) ? raw.highlightTexts.filter(value => typeof value === 'string' && value.trim() && title.includes(value)) : [];
-        items.push({ title, type, time, date, isUpdate, ...link, image, deadlineText, highlightTexts, country:group.country||'',
+        items.push({ title, type, time, date, isUpdate, ...link, image, deadlineText, highlightTexts, country:group.country||'', countries:relevantCountries(raw,group,title,link),
           isPinned: group.customType === true && now < parseDate(raw.pinnedUntil),
           isNew: dayKey(now) - dayKey(time) >= 0 && dayKey(now) - dayKey(time) < 7 });
       }
@@ -128,7 +134,7 @@
         const date = document.createElement('time');
         date.className = 'updatesDate'; date.dateTime = item.date; date.textContent = item.date.replace(/-/g, '/');
         const type = document.createElement('span');
-        type.className = 'updatesType'; type.textContent = item.country ? item.country+'・'+item.type : item.type;
+        type.className = 'updatesType'; type.textContent = item.type; if(item.countries.length){const flags=document.createElement('span');flags.className='updatesCountryFlags';flags.style.cssText='display:inline-flex;gap:3px;margin-right:6px;font-size:16px;line-height:1.2';flags.textContent=item.countries.map(c=>c.flag).join(' ');flags.setAttribute('aria-label',item.countries.map(c=>c.name).join('・'));type.prepend(flags);}
         const title = document.createElement('span');
         title.className = 'updatesTitle';
         const displayTitle = ['ガイド', 'コラム', 'YouTube'].includes(item.type) ? `「${item.title}」を${item.isUpdate ? '更新' : '公開'}しました` : item.title;

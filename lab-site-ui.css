@@ -84,3 +84,13 @@ html body #join-students article,html body #arrivalSupport .arrivalIntroCard,htm
 html body #join-students h2,html body #arrivalSupport h2{font-size:clamp(25px,2.7vw,36px)!important;font-weight:700!important;line-height:1.45!important}
 html body #arrivalSupport .arrivalCatch,html body #arrivalSupport .arrivalServiceHead h3{font-size:20px!important;font-weight:600!important;line-height:1.45!important}
 html body #arrivalSupport .arrivalServicePrice,html body #join-students .btn,html body #arrivalSupport .btn{font-weight:700!important}
+
+/* One consultation-button design in every student profile detail. */
+body .lab-consult-actions{box-sizing:border-box!important;width:100%!important;max-width:100%!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;margin:18px 0 4px!important;padding:0!important}
+body .lab-consult-actions > .lab-consult-button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:50px!important;padding:12px 10px!important;border:0!important;border-radius:8px!important;box-shadow:none!important;color:#fff!important;font-size:16px!important;font-weight:800!important;line-height:1.45!important;text-align:center!important;white-space:normal!important;text-decoration:none!important;opacity:1!important;cursor:pointer}
+body .lab-consult-actions > .lab-consult-zoom{background:#15345a!important}
+body .lab-consult-actions > .lab-consult-line{background:#15803d!important}
+body .lab-consult-actions > .lab-consult-button > .booking-brand{box-sizing:border-box!important;width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;flex:0 0 24px!important;object-fit:contain!important;background:#fff!important;border-radius:4px!important;padding:3px!important;margin:0!important}
+body .lab-consult-actions > .lab-consult-button:is(:disabled,[aria-disabled="true"]){cursor:not-allowed!important}
+body .lab-consult-actions > .lab-consult-button:focus-visible{outline:3px solid var(--lab-gold)!important;outline-offset:3px}
+body .lab-consult-actions > .lab-consult-note{font-size:12px!important;line-height:1.6!important;color:#546779!important;margin:0!important;text-align:center!important}

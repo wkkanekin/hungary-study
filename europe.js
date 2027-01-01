@@ -159,7 +159,7 @@
             if(!url)continue;const link=el('a','btn '+(icon==='line'?'outline':'primary')),image=el('img','booking-brand');image.src='/images/brand/'+icon+'.svg';image.alt='';image.width=24;image.height=24;link.append(image,document.createTextNode(label));link.href=url;if(icon==='zoom'){link.target='_blank';link.rel='noopener noreferrer'}bookings.append(link)
           }
           if(bookings.children.length)det.append(bookings);else if(a.consultationStatus==='相談準備中'){actions.append(el('small','student-status','相談準備中'))}else actions.append(el('p','student-status','相談受付準備中'))}}
-        card.append(actions);grid.append(card);
+        card.append(actions);if(s.bio)card.append(el('p','pickup-preview-bio',s.bio.trim().replace(/^プロフィール\s*/,'')));grid.append(card);
       }
       for(const a of document.querySelectorAll('[data-filter]')){a.classList.toggle('active',a.dataset.filter===country);if(a.dataset.filter===country)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
     }

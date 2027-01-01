@@ -347,6 +347,7 @@
   {
     "id": "hayato",
     "name": "Hayato",
+    "scholarship": "なし",
     "photo": "hayato.webp",
     "university": "ミュンヘン工科大学（TUM）",
     "major": "持続可能な資源管理（修士）",
@@ -377,6 +378,10 @@
       "英語力の伸ばし方"
     ],
     "links": [
+      [
+        "大学公式サイト",
+        "https://www.tum.de/"
+      ],
       [
         "専攻公式サイト",
         "https://www.ls.tum.de/en/ls/studies/courses-and-programs/sustainable-resource-management-msc/"

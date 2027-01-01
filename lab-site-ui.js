@@ -1,0 +1,304 @@
+(()=>{
+'use strict';
+const countries=[['hu','ハンガリー','/hungary.html'],['de','ドイツ','/germany/'],['it','イタリア','/italy/'],['pl','ポーランド','/poland/'],['cz','チェコ'],['fr','フランス'],['es','スペイン'],['at','オーストリア'],['ro','ルーマニア']];
+const countryFor=p=>p.startsWith('/germany/')?'de':p.startsWith('/italy/')?'it':p.startsWith('/poland/')?'pl':'hu';
+const lineURL=(country,id)=>'/europe-line.html?'+new URLSearchParams({country,...(id?{student:id}:{})});
+const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+function link(text,href){const a=node('a','',text);a.href=href;return a}
+function countryBranch(){const d=node('details','country-menu-branch lab-country-branch'),s=node('summary','','各国の留学ラボ'),v=node('div','country-menu-children');countries.forEach(([id,name,url])=>v.append(link(name+(url?'留学ラボ':'の現役留学生'),url||'/students.html?country='+id)));v.append(link('全ての参加国を見る','/countries.html'));d.append(s,v);return d}
+function menu(){
+ document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='ご意見箱')a.remove()});
+ let menus=[...document.querySelectorAll('.portal-mobile-menu nav,.lab-portal-menu nav,.lab-portal-menu .lab-portal-menu-panel')];
+ if(!menus.length){
+  const head=node('header','lab-shared-header');const brand=link('ヨーロッパ留学ラボ','/');brand.className='lab-shared-brand';const img=node('img');img.src='/images/europe-study-lab-logo.webp';img.alt='';brand.prepend(img);const d=node('details','lab-shared-menu'),s=node('summary','','☰ メニュー'),nav=node('nav');nav.setAttribute('aria-label','サイトメニュー');nav.append(link('全ての現役留学生','/students.html'),link('私たちの理念','/philosophy.html'),link('運営者について','/about.html'),link('お問い合わせ','/#contact'));d.append(s,nav);head.append(brand,d);document.body.prepend(head);menus=[nav];
+ }
+ for(const m of menus){const existing=m.querySelector('.country-menu-branch,.lab-country-branch');const branch=countryBranch();if(existing)existing.remove();m.prepend(branch)}
+}
+function lineLinks(root=document){
+ for(const a of root.querySelectorAll('a[href]')){
+  let url;try{url=new URL(a.getAttribute('href'),location.href)}catch{continue}
+  if(url.origin!==location.origin||!url.pathname.endsWith('/arrival-support.html'))continue;
+  const country=countryFor(url.pathname),id=url.searchParams.get('student');
+  // The Hungarian no-student arrival page is also the airport pickup service.
+  if(country==='hu'&&!id&&!/LINE|ライン/i.test(a.textContent)&&!a.classList.contains('lineConsultBtn'))continue;
+  a.href=lineURL(country,id);
+ }
+}
+const path=location.pathname;
+if(/\/(?:germany|italy|poland)\/arrival-support\.html$/.test(path)||path==='/arrival-support.html'&&new URLSearchParams(location.search).has('student')){
+ location.replace(lineURL(countryFor(path),new URLSearchParams(location.search).get('student')));return;
+}
+function esc(str) {
+ return String(str ?? "")
+ .replaceAll("&", "&amp;")
+ .replaceAll("<", "&lt;")
+ .replaceAll(">", "&gt;")
+ .replaceAll('"', "&quot;")
+ .replaceAll("'", "&#039;");
+ }
+
+
+ function isLinkReady(linkObj) {
+ if (typeof linkObj?.ready === "boolean") return linkObj.ready;
+ return true;
+ }
+
+ function toStr(v) {
+ return String(v ?? "").trim();
+ }
+
+ function toNumOrBlank(v) {
+ if (v === null || v === undefined) return "";
+ if (v === "") return "";
+ const n = Number(v);
+ if (Number.isNaN(n)) return "";
+ return n;
+ }
+
+ function metaRowHtml(label, value) {
+ const v = toStr(value);
+ if (!v) return "";
+ return `<div class="metaRow"><span class="metaK">${esc(label)}：</span><span class="metaV">${esc(v)}</span></div>`;
+ }
+
+ function metaRowNumHtml(label, value, suffix = "") {
+ const n = toNumOrBlank(value);
+ if (n === "") return "";
+ const v = `${n}${suffix}`;
+ return `<div class="metaRow"><span class="metaK">${esc(label)}：</span><span class="metaV">${esc(v)}</span></div>`;
+ }
+
+ function renderResourceSection(title, items) {
+ if (!Array.isArray(items) || !items.length) return "";
+
+ const pills = items
+ .filter((x) => x && (x.label || x.url))
+ .map((x) => {
+ const label = toStr(x.label) || "リンク";
+ const ready = isLinkReady(x);
+ const url = toStr(x.url) || "#";
+
+ if (!ready) {
+ return `<span class="linkPill disabled" aria-disabled="true">${esc(label)}（準備中）</span>`;
+ }
+ if (!x.url) {
+ return `<span class="linkPill disabled" aria-disabled="true">${esc(label)}（設定中）</span>`;
+ }
+ return `<a class="linkPill" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+ })
+ .join("");
+
+ if (!pills) return "";
+
+ return `
+ <div class="materialBox" aria-label="${esc(title)}">
+ <p class="materialTitle">${esc(title)}</p>
+ <div class="materialList">${pills}</div>
+ </div>
+ `;
+ }
+
+
+function isEnabled(stu){return !!stu.enabled}
+function createHungaryCard(stu){
+ const disabled = !isEnabled(stu);
+
+ const stipBadge = stu?.stipendium?.has
+ ? `<span class="badgeMini">奨学金：${esc(stu?.stipendium?.name || "取得")}</span>`
+ : "";
+
+ const tagsHtml = (stu.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+
+ const linksHtml = (stu.links || [])
+ .filter((l) => l && l.label)
+ .map((l) => {
+ const label = String(l.label || "");
+ const ready = isLinkReady(l);
+ const url = String(l.url || "#");
+
+ if (!ready) {
+ return `<span class="linkPill disabled" aria-disabled="true">${esc(label)}（準備中）</span>`;
+ }
+ if (!l.url) {
+ return `<span class="linkPill disabled" aria-disabled="true">${esc(label)}（設定中）</span>`;
+ }
+ return `<a class="linkPill" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+ })
+ .join("");
+
+ const bookingBtn = stu.paused ? `<button type="button" disabled style="background:#b42332;color:white;border:0;border-radius:7px;padding:10px;width:100%;font-weight:700">${esc(stu.consultationStatus || "相談休止中")}</button>` : disabled
+ ? `
+   <a class="btn" href="#" aria-disabled="true" onclick="return false;">
+     <img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談（準備中）
+   </a>
+
+   <a class="btn" href="#" aria-disabled="true" onclick="return false;">
+     <img class="booking-brand" src="/images/brand/line.svg" alt="">LINE相談（準備中）
+   </a>
+ `
+ : `
+   ${stu.bookingUrl
+     ? `<a class="btn primary" href="${esc(stu.bookingUrl)}" target="_blank" rel="noopener"><img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談</a>`
+     : `<a class="btn" href="#" aria-disabled="true" onclick="return false;"><img class="booking-brand" src="/images/brand/zoom.svg" alt="">Zoom相談（準備中）</a>`}
+
+   <a class="btn lineConsultBtn" href="arrival-support.html?student=${encodeURIComponent(stu.id)}">
+     <img class="booking-brand" src="/images/brand/line.svg" alt="">LINE相談
+   </a>
+ `;
+ // 追加メタ行（存在するものだけ表示）
+ const metaHtml = [
+ metaRowHtml("大学", stu.university),
+ metaRowHtml("地域", stu.region),
+ metaRowHtml("分野", stu.course),
+ metaRowHtml("専攻", stu.major),
+ metaRowHtml("入学年", stu.entryYear),
+ metaRowHtml("学年", stu.year),
+ metaRowHtml("合格時英語力", stu.admissionEnglish),
+ metaRowHtml("選考形式", stu.selectionFormat),
+ metaRowHtml("合格までの期間", stu.timeToPass),
+ metaRowHtml("最終学歴", stu.previousEducation),
+ metaRowNumHtml("社会人経験", stu.workYears, "年"),
+ metaRowHtml("語学", stu.language),
+ metaRowHtml("面談", stu.meeting),
+ ]
+ .filter(Boolean)
+ .join("");
+
+ // アフィリエイト導線：専用ブロック
+ const onlineConvSection = renderResourceSection("合格までに使ったオンライン英会話", stu.onlineConversation);
+ const materialsSection = renderResourceSection("合格までに使った教材", stu.studyMaterials);
+
+ const card = document.createElement("article");
+ card.className = `studentCard${disabled ? " disabled" : ""}`;
+card.id = `student-${stu.id}`;
+
+ card.innerHTML = `
+ <div class="studentTop">
+ <div class="avatar" aria-label="アバター">
+ ${stu.avatar ? `<img src="${esc(stu.avatar)}" alt="${esc(stu.name)} のアバター" />` : `<span aria-label="プロフィール写真準備中" style="display:grid;width:100%;height:100%;place-items:center;background:#edf2f7;color:#64748b;font-size:14px">写真準備中</span>`}
+ </div>
+ <div>
+ <p class="studentName">${esc(stu.name)}</p>
+ </div>
+ </div>
+
+ ${stipBadge ? `<div>${stipBadge}</div>` : ""}
+
+ <div class="metaBox" aria-label="プロフィール情報">
+ ${metaHtml}
+ </div>
+
+ ${onlineConvSection || materialsSection ? `<div class="materialWrap">${onlineConvSection}${materialsSection}</div>` : ""}
+
+ <p class="bio">${esc(stu.bio)}</p>
+
+ ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+
+ ${linksHtml ? `<div class="linkList" aria-label="外部リンク">${linksHtml}</div>` : ""}
+
+ 
+${
+Array.isArray(stu.reviews) && stu.reviews.length
+? `
+<div class="studentReviews">
+  <button
+    type="button"
+    class="reviewToggleBtn"
+    onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden"
+  >
+    レビューを見る（${stu.reviews.length}件）
+  </button>
+
+  <div class="studentReviewPanel" hidden>
+    ${stu.reviews.map((review) => `
+      <article class="studentReviewItem">
+        <div class="studentReviewHead">
+          <span class="studentReviewReviewer">
+              ${esc(String(review.reviewer || "").trim() || "匿名")}
+          </span>
+
+          ${
+            review.date
+            ? `<span class="studentReviewDate">${esc(review.date)}</span>`
+            : ``
+          }
+        </div>
+
+        <p class="studentReviewText">
+          ${esc(review.text || "")}
+        </p>
+      </article>
+    `).join("")}
+  </div>
+</div>
+`
+: ""
+}
+
+
+<div class="hu-booking-actions">${bookingBtn}</div>
+ `;
+
+
+return card;
+}
+window.labCreateHungaryCard=createHungaryCard;
+let dialog,content,trigger,token=0;
+function modal(){
+ if(dialog)return;
+ dialog=node('dialog','lab-profile-dialog');dialog.setAttribute('aria-labelledby','lab-profile-title');
+ const bar=node('div','lab-profile-bar'),title=node('h2','','プロフィール・相談詳細');title.id='lab-profile-title';const close=node('button','lab-profile-close','閉じる ×');close.type='button';close.addEventListener('click',()=>dialog.close());bar.append(title,close);content=node('div','lab-profile-content');dialog.append(bar,content);document.body.append(dialog);
+ dialog.addEventListener('close',()=>{token++;document.body.classList.remove('lab-modal-open');if(trigger?.isConnected)trigger.focus({preventScroll:true})});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+}
+function start(t){modal();trigger=t;content.replaceChildren(node('p','','プロフィールを読み込み中です。'));if(!dialog.open){dialog.showModal();document.body.classList.add('lab-modal-open')}content.scrollTop=0;return ++token}
+function cleanCard(original,base){
+ const card=original.cloneNode(true);
+ card.classList.remove('compact-profile');card.classList.add('lab-modal-card');
+ card.removeAttribute('tabindex');
+ card.querySelectorAll('.compact-profile-details').forEach(e=>{e.hidden=false;e.removeAttribute('style')});
+ card.querySelectorAll('.compact-detail-toggle').forEach(e=>e.remove());const top=card.querySelector('.studentTop');if(top&&!top.querySelector('.profileUniversity')){const vals=[...card.querySelectorAll('.metaRow')].filter(r=>/^(大学|専攻)[：:]?$/.test(r.querySelector('.metaK')?.textContent.trim()||'')).map(r=>r.querySelector('.metaV')?.textContent.trim()).filter(Boolean);if(vals.length)(top.querySelector('.studentName')?.parentElement||top).append(node('p','profileUniversity',vals.join(' ／ ')))}
+ card.querySelectorAll('script').forEach(e=>e.remove());
+ card.querySelectorAll('details').forEach(e=>e.open=true);card.querySelectorAll('.profile-actions details > summary').forEach(e=>e.remove());
+ card.querySelectorAll('[id]').forEach(e=>e.id='lab-modal-'+e.id);if(card.id)card.id='lab-modal-'+card.id;
+ card.querySelectorAll('[aria-controls],[aria-labelledby]').forEach(e=>{for(const k of ['aria-controls','aria-labelledby'])if(e.hasAttribute(k))e.setAttribute(k,e.getAttribute(k).split(' ').map(v=>'lab-modal-'+v).join(' '))});
+ for(const e of card.querySelectorAll('[href],[src]'))for(const k of ['href','src'])if(e.hasAttribute(k)){const val=e.getAttribute(k);if(val==='#')continue;try{e.setAttribute(k,new URL(val,base).href)}catch{}}
+ lineLinks(card);return card;
+}
+function showCard(card,base,n){if(n!==token||!dialog.open)return;content.replaceChildren(cleanCard(card,base));content.scrollTop=0}
+function fail(n,href){if(n!==token||!dialog.open)return;const p=node('p','','プロフィールを読み込めませんでした。時間を置いて再度お試しください。');content.replaceChildren(p,link('元のプロフィールページを開く',href))}
+async function openLink(a,u){
+ const n=start(a),id=decodeURIComponent(u.hash.slice(1));const local=u.pathname===location.pathname||u.pathname===location.pathname.replace(/index\.html$/,'');
+ const existing=local&&document.getElementById(id);if(existing){showCard(existing,location.href,n);return}
+ try{
+  if(u.pathname==='/hungary.html'){
+   const response=await fetch('/students.json',{cache:'no-cache'});if(!response.ok)throw Error('profile');
+   const list=await response.json(),student=list.find(s=>'student-'+s.id===id&&s.enabled===true);
+   if(!student)throw Error('not found');
+   showCard(createHungaryCard(student),u.href,n);
+  }else{
+   const r=await fetch(u.pathname,{cache:'no-cache'});if(!r.ok)throw Error('profile');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const card=doc.getElementById(id);if(!card)throw Error('not found');showCard(card,u.href,n);
+  }
+ }catch{fail(n,u.href)}
+}
+function openLocal(t,card){const n=start(t);showCard(card,location.href,n)}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const recent=e.target.closest('.recentProfileBtn[data-student-id]');if(recent&&!dialog?.contains(recent)){e.preventDefault();e.stopImmediatePropagation();openLink(recent,new URL('/hungary.html#student-'+encodeURIComponent(recent.dataset.studentId),location.origin));return}
+ const toggle=e.target.closest('.compact-detail-toggle');if(toggle&&!dialog?.contains(toggle)){const card=toggle.closest('.studentCard');if(card){e.preventDefault();e.stopImmediatePropagation();openLocal(toggle,card);return}}
+ const summary=e.target.closest('.student-card .profile-actions details > summary');if(summary&&!dialog?.contains(summary)){e.preventDefault();e.stopImmediatePropagation();openLocal(summary,summary.closest('.student-card'));return}
+ const a=e.target.closest('a[href]');if(!a||dialog?.contains(a))return;
+ let u;try{u=new URL(a.href)}catch{return}
+ if(u.origin!==location.origin||!/^#(?:student-|zoom-)/.test(u.hash)||!/^\/(?:hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)$/.test(u.pathname))return;
+ e.preventDefault();e.stopImmediatePropagation();openLink(a,u);
+},true);
+function update(){
+ menu();lineLinks();
+ const body=document.body;
+ // Country landing pages keep their existing photo-based hero.
+ if(!/^\/(?:index\.html|hungary\.html|(?:germany|italy|poland)\/(?:index\.html)?)?$/.test(path))body.classList.add('lab-subpage');
+ const obs=new MutationObserver(records=>{for(const r of records)for(const added of r.addedNodes)if(added.nodeType===1){if(added.matches('a[href]'))lineLinks(added.parentNode);else lineLinks(added)}});
+ obs.observe(body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();
+})();

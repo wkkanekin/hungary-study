@@ -61,3 +61,8 @@ body .portal-mobile-menu nav>.lab-country-branch{display:block!important;grid-co
 #service .service-card-cta{box-sizing:border-box!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;max-width:100%!important;width:min(100%,320px)!important;min-height:48px!important;padding:12px 16px!important;border:1px solid var(--lab-navy)!important;border-radius:8px!important;background:var(--lab-navy)!important;color:#fff!important;font-weight:700!important;font-size:clamp(15px,1.5vw,18px)!important;line-height:1.5!important;text-align:center!important;text-decoration:none!important;white-space:normal!important}
 #service .service-card-cta:hover{background:#244b76!important;border-color:#244b76!important}
 #service .service-card-cta:focus-visible{outline:3px solid var(--lab-gold);outline-offset:3px}
+
+/* Common top-page link at the beginning of every menu. */
+body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-home-menu-link{box-sizing:border-box;display:block!important;grid-column:1/-1;width:100%;min-width:0;margin:0 0 8px!important;padding:12px 14px!important;border:1px solid var(--lab-line)!important;border-radius:8px;background:#f3f7fa;color:var(--lab-navy)!important;font-size:15px!important;font-weight:750!important;line-height:1.5!important;text-align:left;text-decoration:none!important;white-space:normal!important}
+body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-home-menu-link:hover{background:#e7eff7}
+body :is(.portal-mobile-menu,.lab-portal-menu,.lab-shared-menu) .lab-home-menu-link:focus-visible{outline:3px solid var(--lab-gold);outline-offset:2px}

@@ -8,11 +8,22 @@ function link(text,href){const a=node('a','',text);a.href=href;return a}
 function countryBranch(){const d=node('details','country-menu-branch lab-country-branch'),s=node('summary','','各国の留学ラボ'),v=node('div','country-menu-children');countries.forEach(([id,name,url])=>v.append(link(name+(url?'留学ラボ':'の現役留学生'),url||'/students.html?country='+id)));v.append(link('全ての参加国を見る','/countries.html'));d.append(s,v);return d}
 function menu(){
  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='ご意見箱')a.remove()});
- let menus=[...document.querySelectorAll('.portal-mobile-menu nav,.lab-portal-menu nav,.lab-portal-menu .lab-portal-menu-panel')];
+ let menus=[...document.querySelectorAll('.portal-mobile-menu nav,.lab-portal-menu nav,.lab-portal-menu .lab-portal-menu-panel,.lab-shared-menu nav')];
+ menus=menus.filter(m=>!menus.some(other=>other!==m&&m.contains(other)));
  if(!menus.length){
   const head=node('header','lab-shared-header');const brand=link('ヨーロッパ留学ラボ','/');brand.className='lab-shared-brand';const img=node('img');img.src='/images/europe-study-lab-logo.webp';img.alt='';brand.prepend(img);const d=node('details','lab-shared-menu'),s=node('summary','','☰ メニュー'),nav=node('nav');nav.setAttribute('aria-label','サイトメニュー');nav.append(link('全ての現役留学生','/students.html'),link('私たちの理念','/philosophy.html'),link('運営者について','/about.html'),link('お問い合わせ','/#contact'));d.append(s,nav);head.append(brand,d);document.body.prepend(head);menus=[nav];
  }
- for(const m of menus){const existing=m.querySelector('.country-menu-branch,.lab-country-branch');const branch=countryBranch();if(existing)existing.remove();m.prepend(branch)}
+ for(const m of menus){
+  // Keep only one direct home link inside each menu (the header logo is untouched).
+  for(const a of m.querySelectorAll('a[href]')){
+   let url;try{url=new URL(a.getAttribute('href'),location.href)}catch{continue}
+   if(url.origin===location.origin&&['/','/index.html'].includes(url.pathname)&&!url.search&&!url.hash)a.remove();
+  }
+  m.querySelectorAll('.country-menu-branch,.lab-country-branch').forEach(e=>e.remove());
+  const home=link('ヨーロッパ留学ラボ TOP','/');home.className='lab-home-menu-link';
+  if(location.pathname==='/'||location.pathname==='/index.html')home.setAttribute('aria-current','page');
+  m.prepend(home,countryBranch());
+ }
 }
 function lineLinks(root=document){
  for(const a of root.querySelectorAll('a[href]')){

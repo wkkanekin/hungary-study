@@ -16,7 +16,7 @@
   };
   function scheduleHelp(region, name = "") {
     const emails = {"ハンガリー":"info@hungarystudy.org","ドイツ":"germany.info@hungarystudy.org","イタリア":"italy.info@hungarystudy.org","ポーランド":"poland.info@hungarystudy.org"};
-    const email = emails[region] || script.dataset.email;
+    const email = emails[region] || script.dataset.email || "info@hungarystudy.org";
     const box = document.createElement("aside");
     box.style.cssText = "margin:12px 0 18px;padding:12px 16px;background:#f1f6fb;border:1px solid #dce6ef;border-radius:8px;color:#15345a;line-height:1.65;font-size:14px;overflow-wrap:anywhere";
     box.innerHTML = `<strong>ご希望の相談日時が見つからない場合</strong>
@@ -84,6 +84,7 @@
   }
 
 
+  if (script.dataset.country && !script.dataset.central) return;
   const students = [
     ["ハンガリー","カネコ","ブダペスト商科大学 BUEB","観光経営","KANEKO10","kinya-40min"],
     ["ハンガリー","ユウゴ","デブレツェン大学","コンピュータ科学","YUGO10","yugo-40min"],
@@ -173,7 +174,7 @@
       </summary>
       <section><h3>LINE相談 ｜ 全担当者が対象</h3>
       <p>お申し込み時に「10％OFFキャンペーンを見ました」にチェックを入れてください。</p>
-      <a href="arrival-support.html">LINE相談を申し込む →</a></section>
+      <a href="/europe-line.html">LINE相談を申し込む →</a></section>
       <section><h3>Zoom相談 ｜ 割引コードを探す</h3>
       <input type="search" aria-label="現役生を検索" placeholder="国・名前・大学・専攻で検索">
       <select aria-label="国"><option value="">すべての国</option><option>ハンガリー</option><option>ドイツ</option><option>イタリア</option><option>ポーランド</option></select>

@@ -1,5 +1,25 @@
 [
   {
+    "title": "ハンガリー政府奨学金（Stipendium Hungaricum）2027年秋入学：応募締切が2月1日22時（日本時間）まで延長されました。",
+    "type": "お知らせ",
+    "date": "2027-01-01",
+    "url": "/guide-stipendium-hungaricum-2027.html",
+    "enabled": true,
+    "pinnedUntil": "2027-02-01T22:00:00+09:00",
+    "source": "Tempus Public Foundation／JASSO（2026年12月28日更新）",
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "title": "フランス政府奨学金（France Excellence Eiffel 2027）：修士課程の大学推薦提出期限は1月6日（学生の学内応募締切は大学ごとに異なります）。",
+    "type": "お知らせ",
+    "date": "2027-01-01",
+    "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "enabled": true,
+    "pinnedUntil": "2027-01-07T00:00:00+01:00",
+    "source": "Campus France",
+    "checkedAt": "2027-01-01"
+  },
+  {
     "title": "チェコ留学ラボの代表運営者としてTaroさん（マサリク大学／多様性とインクルージョン教育）が参加しました。現在、相談準備中です。",
     "type": "お知らせ",
     "date": "2026-12-29",
@@ -38,14 +58,6 @@
     "url": "/rebranding-2026.html",
     "enabled": true,
     "pinnedUntil": "2027-01-23"
-  },
-  {
-    "title": "ハンガリー政府奨学金（Stipendium Hungaricum）2027年秋入学：募集受付中（日本時間1月15日22時締切）",
-    "type": "お知らせ",
-    "date": "2026-12-23",
-    "url": "/guide-stipendium-hungaricum-2027.html",
-    "enabled": true,
-    "pinnedUntil": "2027-01-16"
   },
   {
     "title": "フランスの現役留学生・ヒロヤさん（建築デザイン・都市計画）が参加しました。",

@@ -77,3 +77,10 @@ body .topBar.card :is(a,.topLink){color:#15345a!important;background:#fff!import
 body .blog-hero a{color:#15345a!important;background:#fff!important;display:inline-block;padding:4px 10px;border-radius:5px;font-size:13px}
 
 .lab-author-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin:14px 0}.lab-author-actions a{display:flex!important;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 12px;box-sizing:border-box;border-radius:8px;background:#1948cf!important;color:#fff!important;font-size:15px!important;font-weight:700;text-decoration:none!important;white-space:nowrap}.lab-author-actions a:nth-child(2){background:#167a3d!important}.lab-author-actions img{display:block!important;width:25px!important;height:25px!important;object-fit:contain!important;background:white;padding:2px;box-sizing:border-box;border-radius:4px;margin:0!important;box-shadow:none!important}
+
+/* Portal typography for recruitment and arrival services */
+html body #join-students,html body #arrivalSupport{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:16px;line-height:1.75;font-weight:400!important}
+html body #join-students article,html body #arrivalSupport .arrivalIntroCard,html body #arrivalSupport .arrivalServiceItem,html body #join-students p,html body #arrivalSupport p{font-weight:400!important;font-size:16px!important;line-height:1.75!important}
+html body #join-students h2,html body #arrivalSupport h2{font-size:clamp(25px,2.7vw,36px)!important;font-weight:700!important;line-height:1.45!important}
+html body #arrivalSupport .arrivalCatch,html body #arrivalSupport .arrivalServiceHead h3{font-size:20px!important;font-weight:600!important;line-height:1.45!important}
+html body #arrivalSupport .arrivalServicePrice,html body #join-students .btn,html body #arrivalSupport .btn{font-weight:700!important}

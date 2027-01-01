@@ -10,6 +10,7 @@ const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.classNam
 function link(text,href){const a=node('a','',text);a.href=href;return a}
 function countryBranch(){const d=node('details','country-menu-branch lab-country-branch'),s=node('summary','','各国の留学ラボ'),v=node('div','country-menu-children');countries.forEach(([id,name,url])=>v.append(link(name+(url?'留学ラボ':'の現役留学生'),url||'/students.html?country='+id)));v.append(link('全ての参加国を見る','/countries.html'));d.append(s,v);return d}
 function menu(){
+ const countryHome=['/hungary.html','/germany/','/germany/index.html','/italy/','/italy/index.html','/poland/','/poland/index.html'].includes(location.pathname);
  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='ご意見箱')a.remove()});
  let menus=[...document.querySelectorAll('.portal-mobile-menu nav,.lab-portal-menu nav,.lab-portal-menu .lab-portal-menu-panel,.lab-shared-menu nav')];
  menus=menus.filter(m=>!menus.some(other=>other!==m&&m.contains(other)));
@@ -26,7 +27,7 @@ function menu(){
   const home=link('ヨーロッパ留学ラボ TOP','/');home.className='lab-home-menu-link';
   if(location.pathname==='/'||location.pathname==='/index.html')home.setAttribute('aria-current','page');
   const blog=link('留学ブログ',blogURL(blogCountryFor(location.pathname)));blog.className='lab-blog-menu-link';
-  m.prepend(home,countryBranch(),blog);
+  if(countryHome){m.querySelectorAll('a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(u.origin===location.origin&&(/\/(?:notes|guide|column|blog)\.html$/.test(u.pathname)||/^#(?:note-hub|columns|articles|featured-guides)$/.test(u.hash)))a.remove()});m.prepend(home,countryBranch());}else{m.prepend(home,countryBranch(),blog);}
  }
 }
 function lineLinks(root=document){

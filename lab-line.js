@@ -9,6 +9,52 @@ const get=async(p,format='json')=>{const r=await fetch(p,{cache:'no-cache'});if(
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const huIds={'ソウイチロウ':'souichiro','コウタ':'kota','カネコ':'kaneko','ユキナ':'yukina','サクラコ':'sakurako','ユリ':'yuri','ユウゴ':'okada','ナナ':'nana','タマミ':'tamami'};
 const pathByCountry={hu:'/arrival-support.html',it:'/italy/arrival-support.html',pl:'/poland/arrival-support.html'};
+// Japanese display labels; keep original names in the source profiles.
+const universityJP={
+ "IU | University of Applied Sciences for International Students": "IU国際応用科学大学",
+ "Technical University of Hamburg": "ハンブルク工科大学",
+ "University of Bayreuth（バイロイト大学）": "バイロイト大学",
+ "Ostfalia Hochschule für angewandte Wissenschaften": "オストファリア応用科学大学",
+ "ゲーテ大学フランクフルト（Goethe-Universität Frankfurt am Main）": "フランクフルト・ゲーテ大学",
+ "Universität Regensburg": "レーゲンスブルク大学",
+ "Ludwig-Maximilians-Universität München": "ミュンヘン大学（LMU）",
+ "Masaryk University マサリク大学": "マサリク大学",
+ "École Nationale Supérieure d’Architecture de Saint-Étienne": "サンテティエンヌ国立建築大学"
+};
+const majorJP={
+ "Soziale Arbeit (B.A.)／社会福祉・社会教育 デュアル学士": "社会福祉・社会教育（デュアル学士）",
+ "Conflict Studies and Peacebuilding 修士課程": "紛争研究・平和構築（修士）",
+ "B.Sc. Engineering Science": "工学科学（学士）",
+ "M.Sc. Global Food, Nutrition and Health": "国際食料・栄養・健康（修士）",
+ "Informatik im Praxisverbund（Bachelor of Science）": "情報科学（実践連携型学士）",
+ "M.Sc. Management Science（経済・経営）": "経営科学（修士）",
+ "B.Sc.Chemie": "化学（学士）",
+ "M.A. Empirische Kulturwissenschaft und Europäische Ethnologie": "実証文化学・ヨーロッパ民俗学（修士）"
+};
+const legacyStudyJP={
+ "it": {
+  "yuyuka": "シエナ大学／公共外交（修士）",
+  "rio": "食科学大学／食と地球の健康（修士）",
+  "saku": "フィレンツェ大学／都市地理学（修士）",
+  "daisuke": "フィレンツェ大学／歴史学"
+ },
+ "pl": {
+  "yuyuka": "ヤゲヴォ大学での留学経験／国際関係学・公共外交（修士・ダブルディグリー）",
+  "riko": "アダム・ミツキェヴィチ大学／グローバルコミュニケーション（学士）",
+  "akane": "マリー・キュリー・スクウォドフスカ大学／国際関係学（修士）",
+  "sara": "ヤゲヴォ大学／ヨーロッパ研究（学士）",
+  "nanako": "ヤゲヴォ大学・シエナ大学／国際関係学・公共外交（修士・ダブルディグリー）",
+  "tomoki": "ワルシャワ経済大学／国際ビジネス・金融・ガバナンス（修士）",
+  "hirami": "ヤゲヴォ大学／東欧研究（学士）"
+ }
+};
+function studyLabel(s){
+ const university=universityJP[s.university]||s.university||'';
+ let major=majorJP[s.major]||s.major||'';
+ if(major&&s.degree&&!major.includes(s.degree))major+='（'+s.degree+'）';
+ return [university,major].filter(Boolean).join('／');
+}
+function personLabel(name,study){return study?name+'（'+study+'）':name}
 async function oldChoices(country){
  const path=pathByCountry[country],doc=new DOMParser().parseFromString(await get(path,'text'),'text/html');
  const hu=country==='hu'?await get('/students.json'):null;
@@ -16,11 +62,11 @@ async function oldChoices(country){
   const id=input.dataset.student||(country==='hu'?huIds[input.value.split('（')[0]]:null);
   const s=hu?.find(x=>x.id===id&&x.enabled===true&&!x.paused);if(country==='hu'&&!s||!id)return null;
   const src=s?.avatar||input.closest('label')?.querySelector('img')?.getAttribute('src');
-  return {country,id,name:input.value,photo:src?new URL(src,location.origin+path).href:'',profile:country==='hu'?'/hungary.html#student-'+id:'/'+({it:'italy',pl:'poland'})[country]+'/#'+(country==='pl'&&['riko','hirami'].includes(id)?'zoom-':'student-')+id};
+  return {country,id,name:personLabel(input.value.split('（')[0],s?studyLabel(s):(legacyStudyJP[country]?.[id]||input.value.slice(input.value.indexOf('（')+1,-1))),photo:src?new URL(src,location.origin+path).href:'',profile:country==='hu'?'/hungary.html#student-'+id:'/'+({it:'italy',pl:'poland'})[country]+'/#'+(country==='pl'&&['riko','hirami'].includes(id)?'zoom-':'student-')+id};
  }).filter(Boolean);
 }
-function german(){if(!Array.isArray(window.GERMANY_STUDENTS))throw Error('germany');return window.GERMANY_STUDENTS.filter(s=>s.enabled!==false&&s.consultationAvailable!==false).map(s=>({country:'de',id:s.id,name:s.name+'（'+s.university+'）',photo:'/germany/images/'+s.photo,profile:'/germany/#student-'+s.id}))}
-async function newer(){return (await get('/data/europe-students.json')).filter(s=>s.enabled===true&&labels[s.country]&&((!s.paused&&s.lineConsult===true)||['at','ro'].includes(s.country))).map(s=>({country:s.country,id:s.id,name:s.name+'（'+s.university+'）',available:!s.paused&&s.lineConsult===true,photo:s.photo,profile:'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name)}))}
+function german(){if(!Array.isArray(window.GERMANY_STUDENTS))throw Error('germany');return window.GERMANY_STUDENTS.filter(s=>s.enabled!==false&&s.consultationAvailable!==false).map(s=>({country:'de',id:s.id,name:personLabel(s.name,studyLabel(s)),photo:'/germany/images/'+s.photo,profile:'/germany/#student-'+s.id}))}
+async function newer(){return (await get('/data/europe-students.json')).filter(s=>s.enabled===true&&labels[s.country]&&((!s.paused&&s.lineConsult===true)||['at','ro'].includes(s.country))).map(s=>({country:s.country,id:s.id,name:personLabel(s.name,studyLabel(s)),available:!s.paused&&s.lineConsult===true,photo:s.photo,profile:'/students.html?country='+s.country+'&q='+encodeURIComponent(s.name)}))}
 let choices=[];
 const selected=()=>choices.filter(item=>item.input.checked);
 const selectedCountries=list=>[...new Set(list.map(s=>s.country))];

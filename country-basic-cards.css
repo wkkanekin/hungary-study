@@ -28,3 +28,13 @@
 .lab-cost-panel h3{margin:24px 0 10px}
 .lab-cost-sources summary{cursor:pointer;font-weight:600}
 @media(max-width:760px){.lab-basic-grid{grid-template-columns:1fr;gap:14px}.lab-basic-section{margin-block:24px}.lab-basic-card .lab-basic-body{padding:16px}.lab-basic-card a{width:100%;box-sizing:border-box}.lab-basic-cta,.lab-cost-panel{padding:15px}.lab-cost-table th,.lab-cost-table td{padding:8px 6px;font-size:13px}}
+
+/* Topic photos: heading, photo, then supporting text. Scoped, no scroll scripts. */
+.lab-basic-card .lab-basic-card-title{padding:16px 20px 12px;margin:0;font-size:clamp(18px,1.65vw,23px);line-height:1.4;color:#153654}
+.lab-topic-photo{display:block!important;width:100%;max-width:760px;margin:12px 0 20px!important;padding:0!important;overflow:hidden;border-radius:10px;line-height:0;background:#edf2f7}
+.lab-topic-photo img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:2.4 / 1;object-fit:cover;object-position:50% 50%;border-radius:0!important;margin:0!important;padding:0!important}
+.lab-topic-photo img[src$="/euro-dorm.jpg"]{object-fit:contain;background:#eef2f6;aspect-ratio:2.4 / 1}
+.lab-topic-photo img[src$="/language.jpg"]{object-position:50% 58%}
+.lab-rights-link{display:inline-block;font-size:11px;color:#64748b;margin:8px 0;text-decoration:underline}
+.lab-basic-filter[hidden]{display:none!important}
+@media(max-width:760px){.lab-basic-card .lab-basic-card-title{padding:14px 16px 10px}.lab-topic-photo{margin:10px 0 16px!important}.lab-topic-photo img{aspect-ratio:16/9}.lab-topic-photo img[src$="/euro-dorm.jpg"]{aspect-ratio:16/9}}

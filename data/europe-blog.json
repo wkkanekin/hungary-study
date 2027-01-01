@@ -1,6 +1,24 @@
 [
   {
     "country": "hu",
+    "title": "なぜ日本人はヨーロッパの大学に進学しないのか？",
+    "author": "金子欣哉",
+    "university": "ブダペスト商科大学",
+    "date": "2027-01-01",
+    "image": "/images/columns/europe-degree/hero.webp",
+    "summary": "魅力的な大学や制度があるのに、なぜ知られていないのか。Eurostatの統計、東京での一人暮らしとの費用比較、正規留学の情報格差から考えます。",
+    "tags": [
+      "コラム",
+      "ヨーロッパ留学",
+      "海外進学",
+      "正規留学",
+      "留学費用",
+      "奨学金"
+    ],
+    "url": "/column-kaneko-why-europe-degree.html"
+  },
+  {
+    "country": "hu",
     "title": "ベンチャー・カップ CHIBAで優秀賞をいただきました",
     "author": "金子欣哉",
     "university": "ブダペスト商科大学",
